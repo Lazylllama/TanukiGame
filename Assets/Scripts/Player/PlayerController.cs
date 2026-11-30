@@ -147,7 +147,7 @@ namespace Player {
 			var currentFacingDirection = IsLookingRight ? 1 : -1;
 			var dashLengthTimer        = dashLength;
 			PlayerRb.gravityScale = 0f;
-			CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
+			CameraManager.Instance.ShakeCamera(0.7f, CameraManager.CameraShakeType.Bounce);
 			Lib.Feel.TimeStop(0.3f);
 
 			while (dashLengthTimer > 0) {

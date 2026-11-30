@@ -10,6 +10,7 @@ namespace Effects {
 		private static readonly int Charge       = Shader.PropertyToID("_Charge");
 		private static readonly int UnscaledTime = Shader.PropertyToID("_UnscaledTime");
 
+		[SerializeField] private float     maxRange;
 		[SerializeField] private int       maxSteps = 90;
 		[SerializeField] private LayerMask groundMask;
 

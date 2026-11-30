@@ -203,5 +203,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrowObject
   damage: 2
-  knockbackForce: 5
+  knockbackForce: 2
   knockbackLength: 0.2

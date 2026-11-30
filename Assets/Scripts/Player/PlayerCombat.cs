@@ -53,7 +53,8 @@ namespace Player {
 
 		public bool    IsChargingThrow => throwAttackCoroutine != null;
 		public float   ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
-		public Vector2 ThrowImpulse    => ((Vector2)(mouseVector - transform.position).normalized) * currentThrowForce;
+		public Vector2 ThrowImpulse => ((mouseVector - transform.position).normalized) * currentThrowForce;
+		//public Vector2 ThrowImpulse    => transform.position.normalized                   * currentThrowForce;
 
 		//? Private floats
 		private float slashTimer;
@@ -157,7 +158,7 @@ namespace Player {
 			var recoilDirection = new Vector2(PlayerController.Instance.IsLookingRight ? -1 : 1, 0f);
 			StartCoroutine(ExtraForce(slashRecoilForce, recoilDirection, slashRecoilDuration));
 
-			CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
+			CameraManager.Instance.ShakeCamera(0.8f, CameraManager.CameraShakeType.Bounce);
 
 			var playerDamage = GameManager.Instance.PlayerStats.Get(Stat.MeleeDamage, slashDamage);
 			foreach (var enemy in enemies) {
@@ -205,10 +206,10 @@ namespace Player {
 			var     instantiatedObject   = Instantiate(throwObject, transform.position, Quaternion.identity);
 			var     instantiatedObjectRb = instantiatedObject.GetComponent<Rigidbody2D>();
 			Vector2 direction            = (mouseVector - transform.position);
-			direction.Normalize();
+			direction = direction.normalized;
 
-			instantiatedObjectRb.AddForce(ThrowImpulse, ForceMode2D.Impulse);
-			StartCoroutine(ExtraForce(throwRecoilForce, direction * -1, throwRecoilLength));
+			instantiatedObjectRb.AddForce(currentThrowForce * direction, ForceMode2D.Impulse);
+			//StartCoroutine(ExtraForce(throwRecoilForce, direction * -1, throwRecoilLength));
 			throwTimer = throwCooldown;
 
 			throwAttackCoroutine = null;
