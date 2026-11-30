@@ -75,7 +75,7 @@ namespace Enemy {
 		}
 
 		private void Update() {
-			//Hover();
+			Hover();
 			Shooting();
 			HandleCooldowns();
 			SpriteFlip();
@@ -91,14 +91,7 @@ namespace Enemy {
 		#region Functions
 
 		private void Hover() {
-			time += curveSpeed * Time.deltaTime;
-
-			var curveValueY = Mathf.PerlinNoise(time * -1, 0) * curveScale;
-
-			var curveY = curveValueY * hoverSpeed;
-
-
-			lanternRb.AddForce(curveY * Vector2.up);
+			
 		}
 
 		private void Movement() {

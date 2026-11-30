@@ -301,7 +301,12 @@
         "preventRotation": false
     },
     "m_Path": "Shader Graphs",
+    "m_DeprecateSubgraph": false,
+    "m_DeprecateSubgraphMessage": "",
     "m_GraphPrecision": 1,
+    "m_CustomPragmas": [],
+    "m_CustomDefines": [],
+    "m_CustomIncludes": [],
     "m_PreviewMode": 2,
     "m_OutputNode": {
         "m_Id": ""
@@ -329,7 +334,7 @@
             "x": -2042.999755859375,
             "y": 571.0,
             "width": 208.0,
-            "height": 325.99993896484377
+            "height": 325.99993896484375
         }
     },
     "m_Slots": [
@@ -778,7 +783,7 @@
             "x": -661.93212890625,
             "y": 48.46781921386719,
             "width": 208.0,
-            "height": 430.39996337890627
+            "height": 430.39996337890625
         }
     },
     "m_Slots": [
@@ -1368,7 +1373,7 @@
             "x": -1819.999755859375,
             "y": 443.9999694824219,
             "width": 143.9998779296875,
-            "height": 33.999969482421878
+            "height": 33.999969482421875
         }
     },
     "m_Slots": [
@@ -1515,7 +1520,7 @@
         "m_Position": {
             "serializedVersion": "2",
             "x": -1103.1630859375,
-            "y": 419.56793212890627,
+            "y": 419.56793212890625,
             "width": 0.0,
             "height": 0.0
         }
