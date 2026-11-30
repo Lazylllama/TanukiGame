@@ -146,7 +146,8 @@ namespace Player {
 				            transform.position.y);
 
 			var spawnedVfx = Instantiate(slashVFX, slashPosition, slashVFX.transform.rotation);
-			spawnedVfx.transform.parent = transform;
+			spawnedVfx.transform.parent     = transform;
+			spawnedVfx.transform.localScale = new Vector3(slashRadius, slashRadius, slashRadius);
 			spawnedVfx.SetActive(true);
 			Destroy(spawnedVfx, 0.1f);
 
@@ -162,6 +163,7 @@ namespace Player {
 			foreach (var enemy in enemies) {
 				Debug.Log($"Dealing {playerDamage} to {enemy.name}");
 				enemy.GetComponent<EnemyHealth>().ChangeHealth(-playerDamage);
+				CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
 				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);
 				StartCoroutine(Lib.Combat.PreformedKnockback(enemy.GetComponent<Rigidbody2D>(), enemy.gameObject,
 				                                             knockbackDirection,
@@ -182,7 +184,7 @@ namespace Player {
 			while (throwInputHeld) {
 				inAriTimeSlowTimer -= Time.unscaledDeltaTime;
 				if (Time.timeScale > 0.1 && !stopTimeScaling) {
-					Time.timeScale = Mathf.Max( Time.timeScale - Time.unscaledDeltaTime * 10f, 0.01f) ;
+					Time.timeScale = Mathf.Max(Time.timeScale - Time.unscaledDeltaTime * 10f, 0.01f);
 				} else if (inAriTimeSlowTimer <= 0f) {
 					stopTimeScaling = true;
 				}
@@ -200,8 +202,8 @@ namespace Player {
 
 			Time.timeScale = 1f;
 
-			var instantiatedObject   = Instantiate(throwObject, transform.position, Quaternion.identity);
-			var instantiatedObjectRb = instantiatedObject.GetComponent<Rigidbody2D>();
+			var     instantiatedObject   = Instantiate(throwObject, transform.position, Quaternion.identity);
+			var     instantiatedObjectRb = instantiatedObject.GetComponent<Rigidbody2D>();
 			Vector2 direction            = (mouseVector - transform.position);
 			direction.Normalize();
 
@@ -238,8 +240,11 @@ namespace Player {
 
 			while (parryLengthTimer > 0f) {
 				parryLengthTimer -= Time.deltaTime;
-				var parriedColliders = Physics2D.OverlapCircleAll(transform.position, parryRadius, parriableLayer);
-				if (parriedColliders.Length > 0) {
+				var parriedColliders = Physics2D.OverlapCircleAll(transform.position, parryRadius);
+
+				foreach (var parriedCollider in parriedColliders) {
+					if (parriedCollider.GetComponent<IParriable>() == null) continue;
+					if (parriedColliders.Length                    <= 0) continue;
 					GameManager.Instance.GameData.Parry();
 					CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
 					Instantiate(parryShockwavePrefab, transform.position, Quaternion.identity);
@@ -247,10 +252,7 @@ namespace Player {
 					parryHit         = true;
 					parryLengthTimer = 0f;
 
-					foreach (var parriedCollider in parriedColliders) {
-						if (parriedCollider.TryGetComponent(out ParryOrb orb)) orb.OnParry();
-						else Destroy(parriedCollider.gameObject);
-					}
+					parriedCollider.GetComponent<IParriable>().OnParry();
 				}
 
 				yield return null;

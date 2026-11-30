@@ -206,14 +206,6 @@ namespace Enemy {
 				yield return new WaitForEndOfFrame();
 			}
 
-			/*LeanTween.value(gameObject, 0f, force, duration / 2)
-			         .setEaseInQuad().setOnUpdate(val => { forceToApply = val; });
-			lanternRb.linearVelocity = Vector2.zero;
-			while (LeanTween.isTweening(gameObject)) {
-				lanternRb.linearVelocity = -direction * forceToApply;
-				yield return new WaitForEndOfFrame();
-			}*/
-
 			yield return null;
 		}
 

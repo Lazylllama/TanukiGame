@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 namespace Player {
-	public class ParryOrb : MonoBehaviour {
+	public class ParryOrb : MonoBehaviour, IParriable {
 		[SerializeField] private float spawnDelay            = 2f;
 		[SerializeField] private bool  requirePlayerGrounded = true;
 

@@ -3,7 +3,7 @@ using Player;
 using UnityEngine;
 
 namespace Enemy {
-	public class LanternFireBall : MonoBehaviour {
+	public class LanternFireBall : MonoBehaviour, IParriable {
 		[Header("Fireball Settings")]
 		[SerializeField] private float damage;
 		[SerializeField] private float knockbackForce;
@@ -20,6 +20,10 @@ namespace Enemy {
 				                                              knockbackDirection,
 				                                              knockbackForce, knockbackLength));
 			GameManager.Instance.DamagePlayer(damage, "Lantern");
+			Destroy(gameObject);
+		}
+
+		public void OnParry() {
 			Destroy(gameObject);
 		}
 	}

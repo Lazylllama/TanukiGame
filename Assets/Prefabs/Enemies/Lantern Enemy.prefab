@@ -142,8 +142,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 6.42191, y: 1.84747, z: 0}
-  m_LocalScale: {x: 1.12, y: 1.42, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.59, y: 2.015893, z: 1.4196429}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4483108408631602121}
   - {fileID: 760077360841188530}
@@ -235,7 +235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e47a7543a3dbe945af467c392ab9767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyHealth
-  maxEnemyHealth: 2
+  maxEnemyHealth: 229.06
   flashDuration: 0.15
   damageIndicatorPrefab: {fileID: 4553332119397363268, guid: 6a48a68b1e865df42aa821f2d450f878, type: 3}
 --- !u!114 &4777245734712846369
@@ -256,8 +256,18 @@ MonoBehaviour:
   detectionRange: 10
   attackPointTransform: {fileID: 4483108408631602121}
   fireBall: {fileID: 4659032325528672141, guid: 7a1d727d4e9a93d44aa5045ad8828884, type: 3}
-  hoverSpeed: 3
-  hoverLimit: 0.2
+  moveSpeed: 140
+  acceleration: 120
+  deceleration: 0.06
+  velPower: 2
+  followRadius: 13
+  fleeRadius: 6
+  following: 0
+  fleeing: 0
+  hoverSpeed: 4
+  curveScale: 1
+  curveSpeed: 1
+  time: 0
   recoilForce: 5
   recoilLength: 0.2
   returnSpeed: 5

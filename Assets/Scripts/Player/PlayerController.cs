@@ -146,7 +146,9 @@ namespace Player {
 			dashActive  = true;
 			var currentFacingDirection = IsLookingRight ? 1 : -1;
 			var dashLengthTimer        = dashLength;
-			Lib.Feel.TimeStop(0.1f);
+			PlayerRb.gravityScale = 0f;
+			CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
+			Lib.Feel.TimeStop(0.3f);
 
 			while (dashLengthTimer > 0) {
 				dashLengthTimer -= Time.deltaTime;
@@ -155,6 +157,8 @@ namespace Player {
 				PlayerRb.linearVelocityY = 0f;
 				yield return null;
 			}
+
+			Lib.Feel.TimeStop(0.3f);
 
 			PlayerRb.gravityScale = normalGravity;
 			dashActive            = false;
@@ -206,10 +210,10 @@ namespace Player {
 			if (!KnockbackActive) {
 				if (Mathf.Abs(PlayerRb.linearVelocity.x) < 0.01f && IsGrounded()) MovingState  = MovingStates.Idle;
 				if (Mathf.Abs(PlayerRb.linearVelocity.x) > 0.01f && IsGrounded()) MovingState  = MovingStates.Moving;
-				if (PlayerRb.linearVelocity.y > 0f  && !IsGrounded()) MovingState = MovingStates.Jumping;
-				if (PlayerRb.linearVelocity.y < 0f  && !IsGrounded()) MovingState = MovingStates.Falling;
-				if (dashActive) MovingState                                       = MovingStates.Dashing;
-				if (PlayerCombat.Instance.IsParrying) MovingState                 = MovingStates.Parrying;
+				if (PlayerRb.linearVelocity.y            > 0f    && !IsGrounded()) MovingState = MovingStates.Jumping;
+				if (PlayerRb.linearVelocity.y            < 0f    && !IsGrounded()) MovingState = MovingStates.Falling;
+				if (dashActive) MovingState                                                    = MovingStates.Dashing;
+				if (PlayerCombat.Instance.IsParrying) MovingState                              = MovingStates.Parrying;
 			} else MovingState = MovingStates.Knockback;
 		}
 
