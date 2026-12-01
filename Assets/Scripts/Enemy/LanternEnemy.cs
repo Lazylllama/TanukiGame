@@ -49,13 +49,14 @@ namespace Enemy {
 		public                         bool        IsKnockbackActive { get; set; }
 
 		//? Private floats
-		private float attackTimer;
-		private float bobTimer;
+		private                  float attackTimer;
+		[SerializeField] private float bobTimer;
 
 		//? Private bools
 		private bool isLookingRight;
 		private bool isAwakened;
 		private bool isShooting;
+		private bool playerDetected;
 
 		//? Private vectors
 		private Vector2 hoverPosition;
@@ -81,6 +82,7 @@ namespace Enemy {
 			HandleCooldowns();
 			SpriteFlip();
 			StateChanger();
+			PlayerDetection();
 		}
 
 		private void FixedUpdate() {
@@ -97,32 +99,28 @@ namespace Enemy {
 
 			if ((Vector2.Distance(transform.position, playerTransform.position) > followRadius)) {
 				following = true;
-				Debug.Log("Following");
 			} else following = false;
 
 			if (Vector2.Distance(transform.position, playerTransform.position) < followRadius &&
 			    Vector2.Distance(transform.position, playerTransform.position) > fleeRadius) {
 				playerDirection = Vector2.zero;
-				Debug.Log("Chill zone");
 			}
 
 			if ((Vector2.Distance(transform.position, playerTransform.position) < fleeRadius)) {
 				fleeing         =  true;
 				playerDirection *= -1;
-				Debug.Log("Fleeing");
 			} else fleeing = false;
 
-			var bobbingVector = new Vector2(XYAccelDeccel(RandomBobbing().x, true,  hoverSpeed),
-			                                XYAccelDeccel(RandomBobbing().y, false, hoverSpeed));
-			lanternRb.AddForce(bobbingVector);
 
-			if (!fleeing && !following) return;
-			var movementVector = new Vector2(XYAccelDeccel(playerDirection.x, true,  moveSpeed),
-			                                 XYAccelDeccel(playerDirection.y, false, moveSpeed));
-			lanternRb.AddForce(movementVector);
+			var bobbingVector = new Vector2(PhysicsController(RandomBobbing().x, true,  hoverSpeed),
+			                                PhysicsController(RandomBobbing().y, false, hoverSpeed));
+
+			var movementVector = new Vector2(PhysicsController(playerDirection.x, true,  moveSpeed),
+			                                 PhysicsController(playerDirection.y, false, moveSpeed));
+			lanternRb.AddForce(movementVector + bobbingVector);
 		}
 
-		private float XYAccelDeccel(float playerDirection, bool xMovement, float speed) {
+		private float PhysicsController(float playerDirection, bool xMovement, float speed) {
 			var targetSpeed = playerDirection * speed;
 
 			var speedDif = targetSpeed - (xMovement ? lanternRb.linearVelocity.x : lanternRb.linearVelocity.y);
@@ -134,14 +132,13 @@ namespace Enemy {
 		}
 
 		private Vector2 RandomBobbing() {
-			bobTimer = -Time.deltaTime;
 			if (bobTimer <= 0f) bobTimer = bobChangeTime;
-			if (bobTimer == bobChangeTime) {
-				randomPosition = new Vector2(UnityEngine.Random.Range(minPosition, maxPosition),
-				                             UnityEngine.Random.Range(minPosition, maxPosition));
-			}
+			if (!Mathf.Approximately(bobTimer, bobChangeTime)) return randomPosition;
+			Debug.Log("Bob direction change");
+			randomPosition = new Vector2(UnityEngine.Random.Range(minPosition, maxPosition),
+			                             UnityEngine.Random.Range(minPosition, maxPosition));
 
-			return randomPosition.normalized;
+			return randomPosition;
 		}
 
 
@@ -153,7 +150,7 @@ namespace Enemy {
 		}
 
 		private void SpriteFlip() {
-			if (!PlayerDetected()) return;
+			if (!isAwakened) return;
 			var playerDirectionX = playerTransform.position.x - transform.position.x;
 			isLookingRight = playerDirectionX switch {
 				> 0 => true,
@@ -166,6 +163,7 @@ namespace Enemy {
 
 		private void HandleCooldowns() {
 			attackTimer -= Time.deltaTime;
+			bobTimer    -= Time.deltaTime;
 		}
 
 		private IEnumerator Shoot() {
@@ -203,14 +201,14 @@ namespace Enemy {
 			if (IsKnockbackActive) CurrentEnemyState = EnemyStates.Knockback;
 		}
 
-		private bool PlayerDetected() {
-			if (!playerTransform || !transform) return false; // idk wierd edge case thing
-			if (!(Vector2.Distance(transform.position, playerTransform.position) < detectionRange)) return false;
+		private void PlayerDetection() {
+			if (!playerTransform) return; // idk wierd edge case thing
+			if (!(Vector2.Distance(transform.position, playerTransform.position) < detectionRange)) return;
 			var hit = Physics2D.Linecast(transform.position, playerTransform.position,
 			                             LayerMask.GetMask("Ground", "Player"));
 			isAwakened = true;
 
-			return hit.collider && hit.collider.gameObject.layer == LayerMask.NameToLayer("Player");
+			playerDetected = hit.collider && hit.collider.gameObject.layer == LayerMask.NameToLayer("Player");
 		}
 
 		#endregion

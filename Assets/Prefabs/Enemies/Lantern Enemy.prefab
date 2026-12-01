@@ -235,7 +235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e47a7543a3dbe945af467c392ab9767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyHealth
-  maxEnemyHealth: 229.06
+  maxEnemyHealth: 1
   flashDuration: 0.15
   damageIndicatorPrefab: {fileID: 4553332119397363268, guid: 6a48a68b1e865df42aa821f2d450f878, type: 3}
 --- !u!114 &4777245734712846369
@@ -250,7 +250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b821adcdcc26346418e63cb642f732a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LanternEnemy
-  attackCooldown: 3
+  attackCooldown: 5
   fireBallSpeed: 8
   attackWindup: 0.5
   detectionRange: 10
@@ -264,14 +264,16 @@ MonoBehaviour:
   fleeRadius: 6
   following: 0
   fleeing: 0
-  hoverSpeed: 4
-  curveScale: 1
-  curveSpeed: 1
-  time: 0
-  recoilForce: 5
+  hoverSpeed: 50
+  bobChangeTime: 0.5
+  minPosition: -1
+  maxPosition: 1
+  randomPosition: {x: 0, y: 0}
+  recoilForce: 300
   recoilLength: 0.2
   returnSpeed: 5
   <CurrentEnemyState>k__BackingField: 0
+  bobTimer: 0
 --- !u!114 &6697899821449793935
 MonoBehaviour:
   m_ObjectHideFlags: 0
