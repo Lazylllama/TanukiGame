@@ -1477,8 +1477,28 @@ PrefabInstance:
       value: Lantern Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
+      propertyPath: maxPosition
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
+      propertyPath: minPosition
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
+      propertyPath: recoilForce
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
+      propertyPath: recoilLength
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
+      propertyPath: bobChangeTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
       propertyPath: attackCooldown
-      value: 10000
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
       propertyPath: m_LocalPosition.x

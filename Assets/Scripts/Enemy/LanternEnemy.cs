@@ -31,11 +31,12 @@ namespace Enemy {
 		[SerializeField] private bool  following;
 		[SerializeField] private bool  fleeing;
 
-		[Header("Hover Settings")]
+		[Header("Bobbing Settings")]
 		[SerializeField] private float hoverSpeed;
-		[SerializeField] private float curveScale;
-		[SerializeField] private float curveSpeed;
-		[SerializeField] private float time;
+		[SerializeField] private float   bobChangeTime;
+		[SerializeField] private float   minPosition;
+		[SerializeField] private float   maxPosition;
+		[SerializeField] private Vector2 randomPosition;
 
 
 		[Header("Recoil Settings")]
@@ -49,6 +50,7 @@ namespace Enemy {
 
 		//? Private floats
 		private float attackTimer;
+		private float bobTimer;
 
 		//? Private bools
 		private bool isLookingRight;
@@ -75,7 +77,6 @@ namespace Enemy {
 		}
 
 		private void Update() {
-			Hover();
 			Shooting();
 			HandleCooldowns();
 			SpriteFlip();
@@ -89,10 +90,6 @@ namespace Enemy {
 		#endregion
 
 		#region Functions
-
-		private void Hover() {
-			
-		}
 
 		private void Movement() {
 			if (!isAwakened || CurrentEnemyState == EnemyStates.Knockback) return;
@@ -115,15 +112,18 @@ namespace Enemy {
 				Debug.Log("Fleeing");
 			} else fleeing = false;
 
+			var bobbingVector = new Vector2(XYAccelDeccel(RandomBobbing().x, true,  hoverSpeed),
+			                                XYAccelDeccel(RandomBobbing().y, false, hoverSpeed));
+			lanternRb.AddForce(bobbingVector);
 
-			var movementVector = new Vector2(XYAccelDeccel(playerDirection.x, true),
-			                                 XYAccelDeccel(playerDirection.y, false));
-			Debug.Log(movementVector);
+			if (!fleeing && !following) return;
+			var movementVector = new Vector2(XYAccelDeccel(playerDirection.x, true,  moveSpeed),
+			                                 XYAccelDeccel(playerDirection.y, false, moveSpeed));
 			lanternRb.AddForce(movementVector);
 		}
 
-		private float XYAccelDeccel(float playerDirection, bool xMovement) {
-			var targetSpeed = playerDirection * moveSpeed;
+		private float XYAccelDeccel(float playerDirection, bool xMovement, float speed) {
+			var targetSpeed = playerDirection * speed;
 
 			var speedDif = targetSpeed - (xMovement ? lanternRb.linearVelocity.x : lanternRb.linearVelocity.y);
 
@@ -131,6 +131,17 @@ namespace Enemy {
 
 			var movement = Mathf.Abs(speedDif) * accelRate * Mathf.Sign(speedDif);
 			return movement;
+		}
+
+		private Vector2 RandomBobbing() {
+			bobTimer = -Time.deltaTime;
+			if (bobTimer <= 0f) bobTimer = bobChangeTime;
+			if (bobTimer == bobChangeTime) {
+				randomPosition = new Vector2(UnityEngine.Random.Range(minPosition, maxPosition),
+				                             UnityEngine.Random.Range(minPosition, maxPosition));
+			}
+
+			return randomPosition.normalized;
 		}
 
 
@@ -168,53 +179,23 @@ namespace Enemy {
 			var projectileRb = projectile.GetComponent<Rigidbody2D>();
 			projectileRb.linearVelocity = shootDirection * fireBallSpeed;
 			isShooting                  = false;
-
-			//StartCoroutine(EnemyExtraForce(recoilForce, -shootDirection, recoilLength));
-			//StartCoroutine(LanternRecoil(recoilForce, -shootDirection, recoilLength));
+			StartCoroutine(EnemyExtraForce(recoilForce, -shootDirection, recoilLength));
 
 
 			shootCoroutine = null;
 		}
 
-		private IEnumerator LanternRecoil(float force, Vector2 direction, float duration) {
-			var forceToApply = 0f;
-			var timer        = duration;
-			Debug.Log("Entered recoil coroutine");
-			var oldPosition = transform.position;
-			LeanTween.value(gameObject, 0f, force, duration)
-			         .setEaseOutQuart().setOnUpdate(val => { forceToApply = val; });
-
-			while ((transform.position != oldPosition || timer > 0f) && timer > -1f) {
-				timer -= Time.deltaTime;
-
-				while (LeanTween.isTweening(gameObject)) {
-					lanternRb.linearVelocity = direction * forceToApply;
-					yield return new WaitForEndOfFrame();
-				}
-
-				timer -= Time.deltaTime;
-				gameObject.transform.position =
-					Vector2.MoveTowards(transform.position, oldPosition, returnSpeed * Time.deltaTime);
-
-				yield return new WaitForEndOfFrame();
-			}
-
-			yield return null;
-		}
-
-		/*private IEnumerator EnemyExtraForce(float force, Vector2 direction, float duration) {
-			lanternRb.linearVelocity = Vector2.zero;
+		private IEnumerator EnemyExtraForce(float force, Vector2 direction, float duration) {
 			while (duration > 0) {
 				duration -= Time.deltaTime;
 
-				lanternRb.linearVelocity = force * direction;
+				lanternRb.AddForce(force * direction, ForceMode2D.Impulse);
 
 				yield return null;
 			}
 
-			lanternRb.linearVelocity = Vector2.zero;
 			yield return null;
-		}*/
+		}
 
 		private void StateChanger() {
 			CurrentEnemyState = isAwakened ? EnemyStates.AwakenedIdle : EnemyStates.Idle;
