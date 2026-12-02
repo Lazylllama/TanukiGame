@@ -7,6 +7,7 @@ namespace Enemy {
 		public enum EnemyStates {
 			Idle,
 			AwakenedIdle,
+			Moving,
 			Shooting,
 			Knockback
 		}
@@ -117,7 +118,7 @@ namespace Enemy {
 
 			var movementVector = new Vector2(PhysicsController(playerDirection.x, true,  moveSpeed),
 			                                 PhysicsController(playerDirection.y, false, moveSpeed));
-			lanternRb.AddForce(movementVector + bobbingVector);
+			lanternRb.AddForce(movementVector + bobbingVector * 0.2f);
 		}
 
 		private float PhysicsController(float playerDirection, bool xMovement, float speed) {
@@ -205,8 +206,9 @@ namespace Enemy {
 
 		private void StateChanger() {
 			CurrentEnemyState = isAwakened ? EnemyStates.AwakenedIdle : EnemyStates.Idle;
-			if (isShooting) CurrentEnemyState        = EnemyStates.Shooting;
-			if (IsKnockbackActive) CurrentEnemyState = EnemyStates.Knockback;
+			if (following || fleeing) CurrentEnemyState = EnemyStates.Moving;
+			if (isShooting) CurrentEnemyState           = EnemyStates.Shooting;
+			if (IsKnockbackActive) CurrentEnemyState    = EnemyStates.Knockback;
 		}
 
 		private void PlayerDetection() {

@@ -16857,6 +16857,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CrawlEnemyPackage
       objectReference: {fileID: 0}
+    - target: {fileID: 5801310125846424219, guid: 9e56170c099be404ba176a73f86aa1b4, type: 3}
+      propertyPath: moveSpeed
+      value: 0.1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

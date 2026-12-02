@@ -264,7 +264,7 @@ MonoBehaviour:
   fleeRadius: 6
   following: 0
   fleeing: 0
-  hoverSpeed: 50
+  hoverSpeed: 300
   bobChangeTime: 0.5
   minPosition: -1
   maxPosition: 1
