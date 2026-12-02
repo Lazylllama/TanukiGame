@@ -39,6 +39,10 @@ public static class Lib {
 
 			yield return null;
 		}
+		
+		public static void CollisionDamage() {
+			GameManager.Instance.DamagePlayer(0.5f, "CollisionDamage");
+		}
 	}
 
 	public static class UI {
@@ -84,4 +88,6 @@ public static class Lib {
 			                      });
 		}
 	}
+	
+	
 }

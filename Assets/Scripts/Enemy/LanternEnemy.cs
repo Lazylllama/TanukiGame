@@ -166,6 +166,14 @@ namespace Enemy {
 			bobTimer    -= Time.deltaTime;
 		}
 
+		private void OnCollisionEnter2D(Collision2D other) {
+			if (!other.gameObject.CompareTag("Player")) return;
+			Lib.Combat.CollisionDamage();
+			StartCoroutine(Lib.Combat.PreformedKnockback(other.gameObject.GetComponent<Rigidbody2D>(), other.gameObject,
+			                                             Mathf.Sign(other.transform.position.x - transform.position.x),
+			                                             10, 0.2f));
+		}
+
 		private IEnumerator Shoot() {
 			isShooting = true;
 			yield return new WaitForSeconds(attackWindup);
