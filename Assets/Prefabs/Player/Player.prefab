@@ -187,7 +187,7 @@ MonoBehaviour:
   slashKnockbackLength: 0.2
   slashDamage: 1
   throwChargeSpeed: 6
-  throwMinForce: 10
+  throwMinForce: 20
   throwMaxForce: 50
   throwCooldown: 1
   throwInputActivationAmount: 0.25
@@ -407,6 +407,7 @@ LineRenderer:
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.3
@@ -477,6 +478,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff40cdc13fca423782215d82eb7d32c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Effects.ThrowArc
+  maxRange: 0
   maxSteps: 30
   groundMask:
     serializedVersion: 2
@@ -523,6 +525,7 @@ GameObject:
   - component: {fileID: 8782658129629636267}
   - component: {fileID: 5487667762091309205}
   - component: {fileID: 6478899056330383519}
+  - component: {fileID: 8703657593609978767}
   m_Layer: 7
   m_Name: Player_Art
   m_TagString: Untagged
@@ -811,3 +814,25 @@ MonoBehaviour:
     - rid: 1683305065085403445
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
+--- !u!95 &8703657593609978767
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7511610431537667436}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9fd3b5a614f8c644796ce25d93075729, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
