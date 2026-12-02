@@ -345,7 +345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70fc69c72dccc844a8e0765170fc1ae1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrawlEnemy
-  moveSpeed: 0.2
+  moveSpeed: 0.1
   waypoints:
   - {fileID: 2362792542829818731}
   - {fileID: 7684812026454884998}

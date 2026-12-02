@@ -3,7 +3,7 @@ using Logic;
 using UnityEngine;
 
 namespace Player {
-	public class PlayerKnife : MonoBehaviour {
+	public class SakeBottle : MonoBehaviour {
 		[Header("ThrowObject Settings")]
 		[SerializeField] private float damage;
 		[SerializeField] private float knockbackForce;
@@ -11,7 +11,7 @@ namespace Player {
 
 		private void OnTriggerEnter2D(Collider2D enemy) {
 			if (enemy.gameObject.layer == LayerMask.NameToLayer("Enemy")) {
-				Debug.Log("Enemy hit with ranged knife");
+				Debug.Log("Enemy hit with sake bottle");
 				enemy.GetComponent<EnemyHealth>().ChangeHealth(-GameManager.Instance.PlayerStats.Get(Stat.ThrowDamage, damage));
 				GameManager.Instance.GameData.DealDamage(-damage, true);
 
