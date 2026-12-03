@@ -12,7 +12,8 @@ namespace Player {
 		private void OnTriggerEnter2D(Collider2D enemy) {
 			if (enemy.gameObject.layer == LayerMask.NameToLayer("Enemy")) {
 				Debug.Log("Enemy hit with sake bottle");
-				enemy.GetComponent<EnemyHealth>().ChangeHealth(-GameManager.Instance.PlayerStats.Get(Stat.ThrowDamage, damage));
+				enemy.GetComponent<EnemyHealth>()
+				     .ChangeHealth(-GameManager.Instance.PlayerStats.Get(Stat.ThrowDamage, damage));
 				GameManager.Instance.GameData.DealDamage(-damage, true);
 
 				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);
@@ -20,6 +21,10 @@ namespace Player {
 					.StartCoroutine(Lib.Combat.PreformedKnockback(enemy.GetComponent<Rigidbody2D>(), enemy.gameObject,
 					                                              knockbackDirection,
 					                                              knockbackForce, knockbackLength));
+				ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SakeBottleParticle, transform, 0);
+				Destroy(gameObject);
+			} else {
+				ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SakeBottleParticle, transform, 0);
 				Destroy(gameObject);
 			}
 		}

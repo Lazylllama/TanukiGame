@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 6560348723337771833}
   - component: {fileID: 5405272626075945229}
   m_Layer: 10
-  m_Name: RangedKnife
+  m_Name: SakeBottle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

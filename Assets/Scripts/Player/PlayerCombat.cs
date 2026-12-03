@@ -53,7 +53,7 @@ namespace Player {
 
 		public bool    IsChargingThrow => throwAttackCoroutine != null;
 		public float   ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
-		public Vector2 ThrowImpulse => ((mouseVector - transform.position).normalized) * currentThrowForce;
+		public Vector2 ThrowImpulse    => ((mouseVector - transform.position).normalized) * currentThrowForce;
 		//public Vector2 ThrowImpulse    => transform.position.normalized                   * currentThrowForce;
 
 		//? Private floats
@@ -169,6 +169,8 @@ namespace Player {
 				StartCoroutine(Lib.Combat.PreformedKnockback(enemy.GetComponent<Rigidbody2D>(), enemy.gameObject,
 				                                             knockbackDirection,
 				                                             slashKnockbackForce, slashKnockbackLength));
+				ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SlashHitParticle, enemy.transform,
+				                                            PlayerController.Instance.IsLookingRight ? 0 : 180);
 			}
 		}
 
