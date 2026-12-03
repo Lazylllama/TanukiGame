@@ -25,6 +25,7 @@ namespace Logic {
 		[SerializeField] public  float         invulnerabilityDuration = 0.5f;
 		[SerializeField] private int           xpPerEnemyHealth        = 10;
 		[SerializeField] private bool          useDeathShatter;
+		[SerializeField] private int           rerollAmount;
 
 		// state
 		public  bool  inRoom, dead;
@@ -85,10 +86,10 @@ namespace Logic {
 				                                           "PreGameScene",
 				                                           () => {
 					                                           Time.timeScale = 1f; //? in case we died mid throw-slowmo
-					                                           PlayerStats    = new PlayerStats();
+					                                           PlayerStats = new PlayerStats();
 					                                           PlayerStats.OnStatsChanged += OnStatsChangedHandler;
 					                                           playerHealth = MaxHearts;
-					                                           cardCount    = 0;
+					                                           cardCount = 0;
 					                                           GameUIManager.Instance
 					                                                        .UpdateScratchCardUI();
 

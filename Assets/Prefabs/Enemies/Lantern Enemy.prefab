@@ -235,7 +235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e47a7543a3dbe945af467c392ab9767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyHealth
-  maxEnemyHealth: 200
+  maxEnemyHealth: 3
   flashDuration: 0.15
   damageIndicatorPrefab: {fileID: 4553332119397363268, guid: 6a48a68b1e865df42aa821f2d450f878, type: 3}
 --- !u!114 &4777245734712846369
@@ -269,7 +269,7 @@ MonoBehaviour:
   minPosition: -1
   maxPosition: 1
   randomPosition: {x: 0, y: 0}
-  recoilForce: 300
+  recoilForce: 200
   recoilLength: 0.2
   returnSpeed: 5
   <CurrentEnemyState>k__BackingField: 0
