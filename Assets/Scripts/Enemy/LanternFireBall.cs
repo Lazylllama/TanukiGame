@@ -14,7 +14,7 @@ namespace Enemy {
 		private void OnTriggerEnter2D(Collider2D player) {
 			if (player.gameObject.layer != LayerMask.NameToLayer("Player")) return;
 
-			var knockbackDirection = Mathf.Sign(player.transform.position.x - transform.position.x);
+			var knockbackDirection = Mathf.Sign(GetComponent<Rigidbody2D>().linearVelocity.x);
 			FindAnyObjectByType<PlayerController>()
 				.StartCoroutine(Lib.Combat.PreformedKnockback(player.GetComponent<Rigidbody2D>(), player.gameObject,
 				                                              knockbackDirection,
