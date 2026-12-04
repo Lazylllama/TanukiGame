@@ -16,6 +16,8 @@ namespace Room {
 
 		[SerializeField] private RoomConfigurations roomConfigurations;
 
+		[Header("UI Elements")]
+		[SerializeField] private GameObject rerollCanvasGameObject;
 		[SerializeField] private TextMeshProUGUI roomName;
 		[SerializeField] private TextMeshProUGUI roomDescription;
 		[SerializeField] private RawImage        roomIcon;
@@ -31,6 +33,8 @@ namespace Room {
 			roomDescription.text = selectedRoomConfiguration.description;
 			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
 
+			GameUIManager.Instance.uiCanvas.gameObject.SetActive(false);
+
 			if (Instance != null && Instance != this) {
 				Destroy(gameObject);
 				return;
@@ -39,18 +43,9 @@ namespace Room {
 			Instance = this;
 		}
 
-		private void Start() {
-			/*var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
-			                                  Quaternion.identity);
-			selectedRoomRefs = levelGameObject.GetComponent<RoomRefs>();
-
-			GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
-
-			PlayerController.Instance.transform.position = selectedRoomRefs.playerSpawnPoint.transform.position;
-			GameManager.Instance.roomTimeLeft            = selectedRoomConfiguration.secondLimit;*/
-		}
-
 		public void OnRoomReroll() {
+			if (GameManager.Instance.rerollAmount <= 0) return;
+			GameManager.Instance.rerollAmount--;
 			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
 			Debug.Log($"Selected room configuration: {selectedRoomConfiguration.difficulty}");
 
@@ -68,6 +63,8 @@ namespace Room {
 
 			PlayerController.Instance.transform.position = selectedRoomRefs.playerSpawnPoint.transform.position;
 			GameManager.Instance.roomTimeLeft            = selectedRoomConfiguration.secondLimit;
+			rerollCanvasGameObject.SetActive(false);
+			GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
 		}
 
 		public void OnEnemyDeath() {

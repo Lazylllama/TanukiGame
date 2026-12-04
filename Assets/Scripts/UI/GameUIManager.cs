@@ -19,6 +19,12 @@ namespace UI {
 		[SerializeField] private TextMeshProUGUI timerText;
 		[SerializeField] private Image[]         heartBorderImages;
 		[SerializeField] private Image[]         heartFillImages;
+		[SerializeField] public  GameObject      uiCanvas;
+		[SerializeField] public  Slider          parryBarSlider;
+
+		[Header("Reroll")]
+		[SerializeField] private Image rerollImage;
+		[SerializeField] private TextMeshProUGUI rerollAmount;
 
 		[Header("Card counter")]
 		[SerializeField] private GameObject cardParent;
@@ -55,6 +61,7 @@ namespace UI {
 			timerText.enabled  = false;
 			defaultTimerColor  = timerText.color;
 			UpdateHeartsUI(false);
+			UpdateRerollUI();
 			UpdateScratchCardUI();
 			ShowBanner("Training Grounds", 3f);
 		}
@@ -106,6 +113,10 @@ namespace UI {
 
 				Lib.Feel.Punch(image.transform.parent, Vector3.one, heartPunch);
 			}
+		}
+
+		public void UpdateRerollUI() {
+			rerollAmount.text = GameManager.Instance.rerollAmount.ToString();
 		}
 
 		public void UpdateTimerUI(float timeLeft) {

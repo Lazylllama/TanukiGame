@@ -25,12 +25,12 @@ namespace Logic {
 		[SerializeField] public  float         invulnerabilityDuration = 0.5f;
 		[SerializeField] private int           xpPerEnemyHealth        = 10;
 		[SerializeField] private bool          useDeathShatter;
-		[SerializeField] private int           rerollAmount;
 
 		// state
 		public  bool  inRoom, dead;
 		public  float roomTimeLeft;
 		public  float playerHealth;
+		public  int   rerollAmount;
 		public  int   cardCount;
 		private float invulnerabilityTimer;
 

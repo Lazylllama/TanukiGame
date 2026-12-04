@@ -1,6 +1,7 @@
 using System.Collections;
 using Enemy;
 using Logic;
+using UI;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -44,6 +45,7 @@ namespace Player {
 		[SerializeField] private float parryCooldown;
 		[SerializeField] private float parryRecoilForce;
 		[SerializeField] private float parryRecoilDuration;
+		[SerializeField] private float parryBarFillAmount;
 
 
 		[Header("Drag and Drop")]
@@ -248,6 +250,7 @@ namespace Player {
 				foreach (var parriedCollider in parriedColliders) {
 					if (parriedCollider.GetComponent<IParriable>() == null) continue;
 					if (parriedColliders.Length                    <= 0) continue;
+					GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
 					GameManager.Instance.GameData.Parry();
 					CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
 					Instantiate(parryShockwavePrefab, transform.position, Quaternion.identity);
