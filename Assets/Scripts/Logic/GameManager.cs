@@ -125,7 +125,7 @@ namespace Logic {
 			if (dead) return;
 			cardCount = 0;
 			GameUIManager.Instance.UpdateScratchCardUI();
-			SceneTransition.Instance.TransitionToScene("RoomScene", () => { inRoom = true; });
+			SceneTransition.Instance.TransitionToScene("RoomSelectorScene", () => { inRoom = true; });
 		}
 
 		public void FinishRoom() {

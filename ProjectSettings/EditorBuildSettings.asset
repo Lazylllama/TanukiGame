@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Skilltree.unity
     guid: 105dabd2e6ad1ca459f11de740a4a5d8
+  - enabled: 1
+    path: Assets/Scenes/RoomSelectorScene.unity
+    guid: 70eb3a5e3e09fa142940f8d4d0af6f14
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
