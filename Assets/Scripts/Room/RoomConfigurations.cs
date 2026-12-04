@@ -5,6 +5,8 @@ namespace Room {
 	[Serializable]
 	public struct RoomConfigurationData {
 		public string         name;
+		public string         description;
+		public Texture        roomIcon;
 		public GameObject     levelPrefab;
 		public RoomDifficulty difficulty;
 		public RoomType       type;
