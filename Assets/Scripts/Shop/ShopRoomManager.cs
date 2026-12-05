@@ -1,20 +1,21 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Cards;
 using Logic;
 using Player;
 using UnityEngine;
 
-public class ShopRoomManager : MonoBehaviour {
-	[SerializeField] private List<Upgrade> possibleUpgrades;
+namespace Shop {
+	public class ShopRoomManager : MonoBehaviour {
+		private Upgrade[] rawAllUpgrades;
+		private Upgrade[] unlockableUpgrades;
 
 
-	private void Awake() {
-		possibleUpgrades = GameManager.Instance.PlayerStats.GetAllUpgrades();
-		foreach (var upgrade in possibleUpgrades) {
-			if (!GameManager.Instance.PlayerStats.HasUpgrade(upgrade)) {
-			}
+		private void Awake() {
+			var userUpgrades = GameManager.Instance.PlayerStats.GetAllUpgrades();
+			rawAllUpgrades = Enum.GetValues(typeof(Upgrade)) as Upgrade[];
+
+			unlockableUpgrades = rawAllUpgrades.Where(upgrade => !userUpgrades.Contains(upgrade)).ToArray();
 		}
 	}
 }
