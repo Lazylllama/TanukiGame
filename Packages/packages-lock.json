@@ -13,6 +13,16 @@
       "source": "embedded",
       "dependencies": {}
     },
+    "com.singularitygroup.hotreload": {
+      "version": "git+https://gitlab.hotreload.net/root/hot-reload-releases.git#1.13.26",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      },
+      "hash": "db8488330a97bc1b7c2c93541b832eb877d30f9f"
+    },
     "com.unity.2d.animation": {
       "version": "16.0.1",
       "depth": 0,
