@@ -161,7 +161,7 @@ namespace Logic {
 			switch (stat) {
 				case Stat.ExtraHearts: {
 					//? If they gain the extra heart, increase the health
-					playerHealth = Mathf.Min(playerHealth + 1, MaxHearts);
+					playerHealth = Mathf.Min(playerHealth + 1f, MaxHearts);
 				}
 					break;
 				case Stat.HealthBoost: {

@@ -1,11 +1,10 @@
-using System;
-using Cards;
+using Audio;
 using Effects;
 using Logic;
-using Unity.VisualScripting;
+using UI;
 using UnityEngine;
 
-namespace UI {
+namespace Cards {
 	public class CardUIHandler : MonoBehaviour {
 		public CardData selectedCard;
 		public bool     isHolographic;
@@ -14,6 +13,10 @@ namespace UI {
 
 		public void SelectCard() {
 			if (cardSelected) return;
+
+			if (selectedCard.StatModifiers is { Length: > 0 } || selectedCard.StatHoloModifiers is { Length: > 0 }) {
+			}
+
 			foreach (var modifier in (isHolographic ? selectedCard.StatHoloModifiers : selectedCard.StatModifiers)) {
 				Debug.Log($"adding {modifier.stat} with flat {modifier.flat} and percent {modifier.percent}");
 				GameManager.Instance.PlayerStats.AddStatModifier(modifier);

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace Player {
-	// DO NOT REMOVE OR ADD, THEESE ARE SAVED AS INDEX INTS CAUSE ENUM DUM DUM 
+	//! DO NOT REMOVE OR ADD, THEESE ARE SAVED AS INDEX INTS CAUSE ENUM DUM DUM 
 	public enum Stat {
 		HealthBoost, // literally just to get the stat modified call
 		XpGain,
@@ -14,6 +14,12 @@ namespace Player {
 		ThrowDamage,
 		MeleeDamage,
 	}
+
+	//! DO NOT REMOVE OR ADD, THESE ARE SAVED AS INDEX INTS CAUSE ENUM DUM DUM 
+	public enum Upgrade {
+		Molotov
+	}
+
 
 	[Serializable]
 	public struct StatModifier {
@@ -26,6 +32,8 @@ namespace Player {
 		private readonly Dictionary<Stat, float> flatModifiers    = new Dictionary<Stat, float>();
 		private readonly Dictionary<Stat, float> percentModifiers = new Dictionary<Stat, float>();
 
+		private readonly List<Upgrade> upgrades = new();
+
 		public event Action<Stat> OnStatsChanged;
 
 		public void AddStatModifier(StatModifier modifier) {
@@ -37,6 +45,10 @@ namespace Player {
 		public float Get(Stat stat, float baseValue) {
 			return (baseValue + flatModifiers.GetValueOrDefault(stat)) *
 			       (1f        + (percentModifiers.GetValueOrDefault(stat) / 100f));
+		}
+
+		public void UnlockUpgrade(Upgrade upgrade) {
+			upgrades.Add(upgrade);
 		}
 	}
 }
