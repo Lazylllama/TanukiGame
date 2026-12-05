@@ -21,6 +21,8 @@ namespace Room {
 		[SerializeField] private TextMeshProUGUI roomName;
 		[SerializeField] private TextMeshProUGUI roomDescription;
 		[SerializeField] private RawImage        roomIcon;
+		[SerializeField] private TextMeshProUGUI rerollAmount;
+
 
 		[Header("Refs")]
 		public RoomConfigurationData selectedRoomConfiguration;
@@ -32,6 +34,7 @@ namespace Room {
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
 			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
+			rerollAmount.text    = GameManager.Instance.rerollAmount.ToString();
 
 			GameUIManager.Instance.uiCanvas.gameObject.SetActive(false);
 
@@ -52,6 +55,7 @@ namespace Room {
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
 			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
+			rerollAmount.text    = GameManager.Instance.rerollAmount.ToString();
 		}
 
 		public void OnStartGame() {
