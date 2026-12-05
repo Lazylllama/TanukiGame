@@ -14,14 +14,18 @@ namespace Player {
 				Debug.Log("Enemy hit with sake bottle");
 				enemy.GetComponent<EnemyHealth>()
 				     .ChangeHealth(-GameManager.Instance.PlayerStats.Get(Stat.ThrowDamage, damage));
-				GameManager.Instance.GameData.DealDamage(-damage, true);
+				if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.Molotov)) {
+					StartCoroutine(Combat.PlayerCombatUpgrades.MolotovDamage(enemy.GetComponent<EnemyHealth>()));
+				}
 
 				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);
 				FindAnyObjectByType<PlayerController>()
 					.StartCoroutine(Lib.Combat.PreformedKnockback(enemy.GetComponent<Rigidbody2D>(), enemy.gameObject,
 					                                              knockbackDirection,
 					                                              knockbackForce, knockbackLength));
-				ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SakeBottleParticle, transform, 0);
+
+				ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SakeBottleParticle, transform,
+				                                            0);
 				Destroy(gameObject);
 			} else {
 				ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SakeBottleParticle, transform, 0);

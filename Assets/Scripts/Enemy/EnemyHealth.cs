@@ -42,11 +42,11 @@ namespace Enemy {
 			}
 		}
 
-		public void ChangeHealth(float amount) {
+		public void ChangeHealth(float difference) {
 			if (IsDead) return;
-			currentEnemyHealth += amount;
-			if (amount < 0f && damageIndicatorPrefab)
-				DamageIndicator.Spawn(damageIndicatorPrefab, transform.position, -amount);
+			currentEnemyHealth += difference;
+			if (difference < 0f && damageIndicatorPrefab)
+				DamageIndicator.Spawn(damageIndicatorPrefab, transform.position, difference);
 			flash = 1f;
 
 			if (currentEnemyHealth <= 0) {
