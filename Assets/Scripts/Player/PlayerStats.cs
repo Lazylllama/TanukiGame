@@ -50,5 +50,9 @@ namespace Player {
 		public void UnlockUpgrade(Upgrade upgrade) {
 			upgrades.Add(upgrade);
 		}
+
+		public bool HasUpgrade(Upgrade upgrade) {
+			return upgrades.Contains(upgrade);
+		}
 	}
 }
