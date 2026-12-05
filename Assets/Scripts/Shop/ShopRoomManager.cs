@@ -1,12 +1,20 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Cards;
+using Logic;
+using Player;
 using UnityEngine;
 
 public class ShopRoomManager : MonoBehaviour {
-	[SerializeField] private GameObject[] upgrades; //Change to the actual upgrades instead of gameobjects
+	[SerializeField] private List<Upgrade> possibleUpgrades;
 
 
 	private void Awake() {
-		// upgrades variabeln fylls med x antal  upgrades (max 4)
-		
+		possibleUpgrades = GameManager.Instance.PlayerStats.GetAllUpgrades();
+		foreach (var upgrade in possibleUpgrades) {
+			if (!GameManager.Instance.PlayerStats.HasUpgrade(upgrade)) {
+			}
+		}
 	}
 }

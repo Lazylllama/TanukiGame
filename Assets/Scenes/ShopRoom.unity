@@ -1130,7 +1130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c3327449fed9b74c912ee5d5c5c1b60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShopRoomManager
-  upgrades: []
+  possibleUpgrades: []
 --- !u!4 &539643751
 Transform:
   m_ObjectHideFlags: 0

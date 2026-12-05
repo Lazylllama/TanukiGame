@@ -32,7 +32,7 @@ namespace Player {
 		private readonly Dictionary<Stat, float> flatModifiers    = new Dictionary<Stat, float>();
 		private readonly Dictionary<Stat, float> percentModifiers = new Dictionary<Stat, float>();
 
-		private readonly List<Upgrade> upgrades = new();
+		private readonly List<Upgrade> playerUpgrades = new();
 
 		public event Action<Stat> OnStatsChanged;
 
@@ -48,11 +48,15 @@ namespace Player {
 		}
 
 		public void UnlockUpgrade(Upgrade upgrade) {
-			upgrades.Add(upgrade);
+			playerUpgrades.Add(upgrade);
 		}
 
 		public bool HasUpgrade(Upgrade upgrade) {
-			return upgrades.Contains(upgrade);
+			return playerUpgrades.Contains(upgrade);
+		}
+
+		public List<Upgrade> GetAllUpgrades() {
+			return playerUpgrades;
 		}
 	}
 }

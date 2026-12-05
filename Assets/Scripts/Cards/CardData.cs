@@ -21,7 +21,7 @@ namespace Cards {
 		[SerializeField]            private CardType       cardType;
 		[SerializeField]            private StatModifier[] statModifiers;
 		[SerializeField]            private StatModifier[] statHoloModifiers;
-		[SerializeField]            private Upgrade[]      upgrades;
+		[SerializeField]            private Upgrade        upgradeEnum;
 		[SerializeField]            private int            oneInEveryHolo = 100;
 
 		public string         CardName            => cardName;
@@ -31,7 +31,7 @@ namespace Cards {
 		public CardType       CardType            => cardType;
 		public StatModifier[] StatModifiers       => statModifiers;
 		public StatModifier[] StatHoloModifiers   => statHoloModifiers;
-		public Upgrade[]      Upgrades            => upgrades;
+		public Upgrade        UpgradeEnum            => upgradeEnum;
 		public int            OneInEveryHolo      => oneInEveryHolo;
 	}
 }
