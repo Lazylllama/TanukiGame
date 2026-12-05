@@ -17082,10 +17082,6 @@ PrefabInstance:
       propertyPath: mouseCircle
       value: 
       objectReference: {fileID: 1030131400}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: parryBarFillAmount
-      value: 0.2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
