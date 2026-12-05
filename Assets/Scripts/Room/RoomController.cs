@@ -31,12 +31,7 @@ namespace Room {
 		private void Awake() {
 			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
 			Debug.Log($"Selected room configuration: {selectedRoomConfiguration.difficulty}");
-			roomName.text        = selectedRoomConfiguration.name;
-			roomDescription.text = selectedRoomConfiguration.description;
-			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
-			rerollAmount.text    = GameManager.Instance.rerollAmount.ToString();
 
-			GameUIManager.Instance.uiCanvas.gameObject.SetActive(false);
 
 			if (Instance != null && Instance != this) {
 				Destroy(gameObject);
@@ -44,6 +39,14 @@ namespace Room {
 			}
 
 			Instance = this;
+		}
+
+		private void Start() {
+			roomName.text        = selectedRoomConfiguration.name;
+			roomDescription.text = selectedRoomConfiguration.description;
+			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
+			rerollAmount.text    = GameManager.Instance.rerollAmount.ToString();
+			GameUIManager.Instance.uiCanvas.gameObject.SetActive(false);
 		}
 
 		public void OnRoomReroll() {
