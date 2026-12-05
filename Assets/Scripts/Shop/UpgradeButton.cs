@@ -4,11 +4,11 @@ using UnityEngine.UI;
 
 public class UpgradeButton : MonoBehaviour {
 	[Header("UI")]
-	[SerializeField] private Image upgradeIcon;
-	[SerializeField] private TextMeshProUGUI UpgradeName;
-	[SerializeField] private TextMeshProUGUI UpgradeDescription;
+	[SerializeField] public Image upgradeIcon;
+	[SerializeField] public TextMeshProUGUI UpgradeName;
+	[SerializeField] public TextMeshProUGUI UpgradeDescription;
+	[SerializeField] public TextMeshProUGUI UpgradeCost;
+	[SerializeField] public Button          button;
 
-	[SerializeField] private int rerollCost;
-
-	[SerializeField] private GameObject upgrade; // Change to actual upgrade when it is implemented
+	[SerializeField] public int rerollCost;
 }
