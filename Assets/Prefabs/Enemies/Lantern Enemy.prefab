@@ -238,6 +238,13 @@ MonoBehaviour:
   maxEnemyHealth: 3
   flashDuration: 0.15
   damageIndicatorPrefab: {fileID: 4553332119397363268, guid: 6a48a68b1e865df42aa821f2d450f878, type: 3}
+  hitSound:
+    Guid:
+      Data1: -523983467
+      Data2: 1253406834
+      Data3: 678044859
+      Data4: 481268165
+    Path: event:/Enemies/EnemyHit
 --- !u!114 &4777245734712846369
 MonoBehaviour:
   m_ObjectHideFlags: 0

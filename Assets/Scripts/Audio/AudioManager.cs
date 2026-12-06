@@ -27,7 +27,8 @@ namespace Audio {
 		}
 
 		public enum Parameter {
-			MusicTrack
+			MusicTrack,
+			PlayerAirborne
 		}
 
 		private readonly List<EventInstance> eventInstances = new();

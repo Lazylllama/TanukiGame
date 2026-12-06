@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using FMODUnity;
 using Logic;
 using Player;
 using UnityEngine;
@@ -32,6 +33,11 @@ namespace Player {
 		[SerializeField] private float groundCheckDistance;
 		[SerializeField] private float flashDuration = 0.15f;
 
+		[Header("FMOD")]
+		[SerializeField] private EventReference dashSound;
+
+		
+		[Header("States")]
 		//? Getters and setters
 		[field: SerializeField] public MovingStates MovingState      { get; set; }
 		public                         bool         IsLookingRight   { get; private set; } = true;
@@ -147,7 +153,9 @@ namespace Player {
 			var currentFacingDirection = IsLookingRight ? 1 : -1;
 			var dashLengthTimer        = dashLength;
 			PlayerRb.gravityScale = 0f;
+
 			CameraManager.Instance.ShakeCamera(0.7f, CameraManager.CameraShakeType.Bounce);
+			RuntimeManager.PlayOneShot(dashSound, transform.position);
 			Lib.Feel.TimeStop(0.3f);
 
 			while (dashLengthTimer > 0) {
@@ -216,7 +224,7 @@ namespace Player {
 				if (PlayerCombat.Instance.IsParrying) MovingState                              = MovingStates.Parrying;
 			} else MovingState = MovingStates.Knockback;
 		}
-
+		
 		#region Input Callbacks
 
 		private void OnMove(InputValue value) {

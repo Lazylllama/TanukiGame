@@ -1,5 +1,6 @@
 using System.Collections;
 using Enemy;
+using FMODUnity;
 using Logic;
 using UI;
 using Unity.VisualScripting;
@@ -47,16 +48,18 @@ namespace Player {
 		[SerializeField] private float parryRecoilDuration;
 		[SerializeField] private float parryBarFillAmount;
 
-
 		[Header("Drag and Drop")]
 		[SerializeField] private GameObject slashVFX;
 		[SerializeField] private Camera     mainCamera;
 		[SerializeField] public  GameObject throwObject;
 
-		public bool  IsChargingThrow => throwAttackCoroutine != null;
-		public float ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
-		public Vector2 ThrowImpulse =>
-			((Vector2)(mouseVector - transform.position)).normalized * currentThrowForce;
+		[Header("FMOD")]
+		[SerializeField] private EventReference meleeSound, throwSound;
+
+
+		public bool    IsChargingThrow => throwAttackCoroutine != null;
+		public float   ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
+		public Vector2 ThrowImpulse    => ((Vector2)(mouseVector - transform.position)).normalized * currentThrowForce;
 		//public Vector2 ThrowImpulse    => transform.position.normalized                   * currentThrowForce;
 
 		//? Private floats
@@ -143,6 +146,8 @@ namespace Player {
 		#region Attack
 
 		private void SlashAttack() {
+			RuntimeManager.PlayOneShot(meleeSound, transform.position);
+
 			var slashPosition =
 				new Vector2((PlayerController.Instance.IsLookingRight
 					             ? slashDistance
@@ -208,9 +213,10 @@ namespace Player {
 
 			Time.timeScale = 1f;
 
-			var     instantiatedObject   = Instantiate(throwObject, transform.position, Quaternion.identity);
-			var     instantiatedObjectRb = instantiatedObject.GetComponent<Rigidbody2D>();
+			var instantiatedObject   = Instantiate(throwObject, transform.position, Quaternion.identity);
+			var instantiatedObjectRb = instantiatedObject.GetComponent<Rigidbody2D>();
 
+			RuntimeManager.PlayOneShot(throwSound, transform.position);
 			instantiatedObjectRb.AddForce(ThrowImpulse, ForceMode2D.Impulse);
 			//StartCoroutine(ExtraForce(throwRecoilForce, direction * -1, throwRecoilLength));
 			throwTimer = throwCooldown;

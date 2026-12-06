@@ -50,7 +50,7 @@ namespace Effects {
 			}
 		}
 
-		IEnumerator StrikeRoutine() {
+		private IEnumerator StrikeRoutine() {
 			while (true) {
 				yield return new WaitForSeconds(Random.Range(minDelay, maxDelay));
 

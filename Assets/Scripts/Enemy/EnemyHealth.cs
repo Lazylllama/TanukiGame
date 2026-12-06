@@ -1,5 +1,6 @@
 using System;
 using Effects;
+using FMODUnity;
 using Logic;
 using Player;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace Enemy {
 		[SerializeField] private float flashDuration = 0.15f;
 
 		[SerializeField] private DamageIndicator damageIndicatorPrefab;
+		[SerializeField] private EventReference  hitSound;
 
 		public  Action                OnDeathEvent;
 		private SpriteRenderer[]      spriteRenderers;
@@ -48,6 +50,8 @@ namespace Enemy {
 			if (difference < 0f && damageIndicatorPrefab)
 				DamageIndicator.Spawn(damageIndicatorPrefab, transform.position, difference);
 			flash = 1f;
+
+			RuntimeManager.PlayOneShot(hitSound, transform.position);
 
 			if (currentEnemyHealth <= 0) {
 				GameManager.Instance.OnEnemyDeath(maxEnemyHealth);
