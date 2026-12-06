@@ -53,9 +53,10 @@ namespace Player {
 		[SerializeField] private Camera     mainCamera;
 		[SerializeField] public  GameObject throwObject;
 
-		public bool    IsChargingThrow => throwAttackCoroutine != null;
-		public float   ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
-		public Vector2 ThrowImpulse    => ((mouseVector - transform.position).normalized) * currentThrowForce;
+		public bool  IsChargingThrow => throwAttackCoroutine != null;
+		public float ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
+		public Vector2 ThrowImpulse =>
+			((Vector2)(mouseVector - transform.position)).normalized * currentThrowForce;
 		//public Vector2 ThrowImpulse    => transform.position.normalized                   * currentThrowForce;
 
 		//? Private floats
@@ -209,10 +210,8 @@ namespace Player {
 
 			var     instantiatedObject   = Instantiate(throwObject, transform.position, Quaternion.identity);
 			var     instantiatedObjectRb = instantiatedObject.GetComponent<Rigidbody2D>();
-			Vector2 direction            = (mouseVector - transform.position);
-			direction = direction.normalized;
 
-			instantiatedObjectRb.AddForce(currentThrowForce * direction, ForceMode2D.Impulse);
+			instantiatedObjectRb.AddForce(ThrowImpulse, ForceMode2D.Impulse);
 			//StartCoroutine(ExtraForce(throwRecoilForce, direction * -1, throwRecoilLength));
 			throwTimer = throwCooldown;
 

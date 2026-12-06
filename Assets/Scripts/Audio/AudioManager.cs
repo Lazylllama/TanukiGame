@@ -23,16 +23,10 @@ namespace Audio {
 			UI
 		}
 
-		public enum FootstepSurface {
-			Grass,
-			Dirt
-		}
-
 		public enum MusicTrack {
 		}
 
 		public enum Parameter {
-			FootstepSurface,
 			MusicTrack
 		}
 
@@ -96,19 +90,16 @@ namespace Audio {
 			return
 				value / 10f; //? Return value should be between 0 and 1, so divide by 10 because setting value is 0-10 :)
 		}
-		
+
 		#region Parameters
 
-		public void SetParameter(Parameter parameter, int value) {
+		public void SetGlobalParameter(Parameter parameter, int value) {
 			RuntimeManager.StudioSystem.setParameterByName(parameter.ToString(), value);
 		}
 
-		public void SetParameter(Parameter parameter, bool value) => SetParameter(parameter, value ? 1 : 0);
+		public void SetGlobalParameter(Parameter parameter, bool value) => SetGlobalParameter(parameter, value ? 1 : 0);
 
-		public void SetFootstepSurface(FootstepSurface surface) =>
-			SetParameter(Parameter.FootstepSurface, (int)surface);
-
-		public void SetMusicTrack(MusicTrack track) => SetParameter(Parameter.MusicTrack, (int)track);
+		public void SetMusicTrack(MusicTrack track) => SetGlobalParameter(Parameter.MusicTrack, (int)track);
 
 		#endregion
 

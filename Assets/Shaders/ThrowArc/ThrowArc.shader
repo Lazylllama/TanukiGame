@@ -18,7 +18,7 @@ Shader "Custom/ThrowArc"
         _ChargeGlow ("Charge Glow", Float) = 2
     }
 
-    
+
     SubShader
     {
         Tags
@@ -87,7 +87,7 @@ Shader "Custom/ThrowArc"
             half4 frag(Varyings IN) : SV_Target
             {
                 half4 color = _Color * IN.color;
-
+                
                 float along = IN.uv.x * _ArcLength - _UnscaledTime * _MarchSpeed;
                 float across = (IN.uv.y - 0.5) * _LineWidth;
 
@@ -97,6 +97,7 @@ Shader "Custom/ThrowArc"
                 float halfLength = max(_DotFill * _DotSpacing * 0.5 - radius, 0.0);
 
                 float distance = length(float2(max(abs(x) - halfLength, 0.0), across)) - radius;
+                
 
                 float soft = _EdgeSoftness * radius;
                 float shape = 1.0 - smoothstep(-soft, 0.0, distance);
@@ -104,10 +105,8 @@ Shader "Custom/ThrowArc"
                 float fadeStart = smoothstep(0.0, _FadeStart, IN.uv.x);
                 float fadeEnd = 1.0 - smoothstep(1.0 - _FadeEnd, 1.0, IN.uv.x);
 
-
                 color.a *= shape * fadeStart * fadeEnd;
                 color.rgb *= 1.0 + _Charge * _ChargeGlow;
-
 
                 return color;
                 //return half4(IN.uv.x, IN.uv.y, 0, 1);
