@@ -62,17 +62,24 @@ namespace Room {
 		}
 
 		public void OnStartGame() {
-			var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
-			                                  Quaternion.identity);
-			selectedRoomRefs = levelGameObject.GetComponent<RoomRefs>();
+			if (selectedRoomConfiguration.type != RoomType.Shop) {
+				var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
+				                                  Quaternion.identity);
+				selectedRoomRefs = levelGameObject.GetComponent<RoomRefs>();
 
-			GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
+				GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
 
-			PlayerController.Instance.transform.position = selectedRoomRefs.playerSpawnPoint.transform.position;
-			GameManager.Instance.CurrentRoomConfiguration = selectedRoomConfiguration;
-			GameManager.Instance.roomTimeLeft            = selectedRoomConfiguration.secondLimit;
-			rerollCanvasGameObject.SetActive(false);
-			GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
+				PlayerController.Instance.transform.position  = selectedRoomRefs.playerSpawnPoint.transform.position;
+				GameManager.Instance.CurrentRoomConfiguration = selectedRoomConfiguration;
+				GameManager.Instance.roomTimeLeft             = selectedRoomConfiguration.secondLimit;
+				rerollCanvasGameObject.SetActive(false);
+				GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
+				GameUIManager.Instance.UpdateRerollUI();
+			} else {
+				rerollCanvasGameObject.SetActive(false);
+				Instantiate(selectedRoomConfiguration.specificManager);
+				Instantiate(selectedRoomConfiguration.specificUI);
+			}
 		}
 
 		public void OnEnemyDeath() {

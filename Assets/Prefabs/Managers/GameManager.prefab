@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6755849522623271346
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4909901729515201716}
+  - component: {fileID: 2634086881203651437}
+  - component: {fileID: 2493115001292612545}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4909901729515201716
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6755849522623271346}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -65.10995, y: 9.37368, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2634086881203651437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6755849522623271346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1c82ba2274890845948f6796be0ced6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  currentRoomConfiguration:
+    name: 
+    description: 
+    roomIcon: {fileID: 0}
+    levelPrefab: {fileID: 0}
+    difficulty: 0
+    type: 0
+    secondLimit: 0
+  skillObjects:
+  - {fileID: 11400000, guid: e0e63ce43c17a7444a3122e807bf52ea, type: 2}
+  - {fileID: 11400000, guid: 3239a494d5b094e42bb6e8fdf99e670e, type: 2}
+  - {fileID: 11400000, guid: 8e20e02eb3cc38f40b99c4d271829bb2, type: 2}
+  - {fileID: 11400000, guid: 0b63fc4afab994f46a259d80b1405cf9, type: 2}
+  rngTables: {fileID: 11400000, guid: e792056e1a2a22d46bf754087d67e3c9, type: 2}
+  defaultHearts: 3
+  invulnerabilityDuration: 0.5
+  xpPerEnemyHealth: 10
+  useDeathShatter: 1
+  rerollsPerRoom: 1
+  maxExtraRerolls: 3
+  inRoom: 0
+  dead: 0
+  roomTimeLeft: 0
+  playerHealth: 3
+  rerollAmount: 0
+  cardCount: 0
+--- !u!114 &2493115001292612545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6755849522623271346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7068479783b20f4b928d7ee68534fc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeepOnLoad
+  checkForDuplicates: 1

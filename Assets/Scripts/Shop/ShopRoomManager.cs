@@ -16,7 +16,9 @@ namespace Shop {
 		private void Start() {
 			var userUpgrades = GameManager.Instance.PlayerStats.GetAllUpgrades();
 			unlockableUpgrades = rawAllUpgrades.Where(upgrade => !userUpgrades.Contains(upgrade.UpgradeEnum)).ToArray();
-			
+
+			upgradeButtons = FindObjectsOfType<UpgradeButton>();
+
 
 			for (var i = 0; i < upgradeButtons.Length; i++) {
 				var upgradeButton = upgradeButtons[i];
@@ -43,7 +45,7 @@ namespace Shop {
 			}
 		}
 
-		private void PurchaseUpgrade(Upgrade upgrade, CardData data, UpgradeButton upgradeButton ) {
+		private void PurchaseUpgrade(Upgrade upgrade, CardData data, UpgradeButton upgradeButton) {
 			if (GameManager.Instance.rerollAmount < data.RerollCost) {
 				Debug.Log("FattigLapp");
 				return;

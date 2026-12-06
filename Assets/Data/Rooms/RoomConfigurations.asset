@@ -17,6 +17,8 @@ MonoBehaviour:
     description: Combatttttttttt
     roomIcon: {fileID: 2800000, guid: 62bea6cc1b647604483babb41c0bd737, type: 3}
     levelPrefab: {fileID: 3933742463068306061, guid: 3fcbfff86930e6d4ea6e3da35f73b314, type: 3}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
     difficulty: 0
     type: 1
     secondLimit: 323
@@ -24,6 +26,17 @@ MonoBehaviour:
     description: Parkourrrrrrr
     roomIcon: {fileID: 2800000, guid: f9f0c9ea8265efc478088885e275fb57, type: 3}
     levelPrefab: {fileID: 3933742463068306061, guid: 2a919e607c20aaa4abb018526341437d, type: 3}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
     difficulty: 0
     type: 0
     secondLimit: 232
+  - name: Shop room
+    description: Perfect place for a drink or a molotov..
+    roomIcon: {fileID: 2800000, guid: b51fb4a44ae024c479b12e9b63e6d264, type: 3}
+    levelPrefab: {fileID: 0}
+    specificManager: {fileID: 2345840172269616789, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
+    specificUI: {fileID: 6287834683924490722, guid: bd512734c630028409ae612406cbcacd, type: 3}
+    difficulty: 0
+    type: 2
+    secondLimit: 0

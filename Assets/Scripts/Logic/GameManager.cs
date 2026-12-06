@@ -145,6 +145,7 @@ namespace Logic {
 				return;
 			}*/
 			rerollAmount += RerollRewardHandler();
+			GameUIManager.Instance.UpdateRerollUI();
 
 			inRoom = false;
 			GameUIManager.Instance.ShowCardUI(LoadRoom);
@@ -163,7 +164,7 @@ namespace Logic {
 
 		private int RerollRewardHandler() {
 			var flatRerollsToGive  = rerollsPerRoom;
-			var extraRerollsToGive = UnityEngine.Random.Range(0, maxExtraRerolls);
+			var extraRerollsToGive = UnityEngine.Random.Range(1, maxExtraRerolls);
 			flatRerollsToGive *= currentRoomConfiguration.difficulty switch {
 				RoomDifficulty.Easy   => 1,
 				RoomDifficulty.Medium => 2,

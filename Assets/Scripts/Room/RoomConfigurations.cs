@@ -8,6 +8,8 @@ namespace Room {
 		public string         description;
 		public Texture        roomIcon;
 		public GameObject     levelPrefab;
+		public GameObject     specificManager;
+		public GameObject     specificUI;
 		public RoomDifficulty difficulty;
 		public RoomType       type;
 		public int            secondLimit;
@@ -21,7 +23,8 @@ namespace Room {
 
 	public enum RoomType {
 		Parkour,
-		Combat
+		Combat,
+		Shop
 	}
 
 	[Serializable]
