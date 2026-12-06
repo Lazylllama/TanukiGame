@@ -9,6 +9,4 @@ public class UpgradeButton : MonoBehaviour {
 	[SerializeField] public TextMeshProUGUI UpgradeDescription;
 	[SerializeField] public TextMeshProUGUI UpgradeCost;
 	[SerializeField] public Button          button;
-
-	[SerializeField] public int rerollCost;
 }

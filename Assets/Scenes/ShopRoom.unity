@@ -731,6 +731,17 @@ Transform:
   - {fileID: 1662697737}
   m_Father: {fileID: 55112213}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &431949204 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5183898689282346027, guid: bd512734c630028409ae612406cbcacd, type: 3}
+  m_PrefabInstance: {fileID: 7442603604451568445}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &435525074
 GameObject:
   m_ObjectHideFlags: 0
@@ -17335,6 +17346,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 707866649558098867, guid: bd512734c630028409ae612406cbcacd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 859635304709916575, guid: bd512734c630028409ae612406cbcacd, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1352528348763989345, guid: bd512734c630028409ae612406cbcacd, type: 3}
+      propertyPath: rerollCost
+      value: 
+      objectReference: {fileID: 431949204}
+    - target: {fileID: 3169246870824566305, guid: bd512734c630028409ae612406cbcacd, type: 3}
+      propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6287834683924490722, guid: bd512734c630028409ae612406cbcacd, type: 3}
