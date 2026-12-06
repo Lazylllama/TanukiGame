@@ -16,28 +16,43 @@ namespace Shop {
 		private void Start() {
 			var userUpgrades = GameManager.Instance.PlayerStats.GetAllUpgrades();
 			unlockableUpgrades = rawAllUpgrades.Where(upgrade => !userUpgrades.Contains(upgrade.UpgradeEnum)).ToArray();
+			
 
 			for (var i = 0; i < upgradeButtons.Length; i++) {
-				var generatedUpgrade = unlockableUpgrades[UnityEngine.Random.Range(0, unlockableUpgrades.Length)];
-				Debug.Log(generatedUpgrade.UpgradeEnum);
-				//Lägg till så att generatedUpgrade försvinner från unlockableUpgrades så du inte råkar få samma upgrade i shoppen samtidigt
 				var upgradeButton = upgradeButtons[i];
+				if (unlockableUpgrades.Length <= 0) {
+					Debug.Log("All upgrades are unlocked");
+					upgradeButton.UpgradeName.text        = "Sold out";
+					upgradeButton.UpgradeDescription.text = "Thank you for playing Tanuki game!";
+					upgradeButton.UpgradeCost.text        = "X";
+					return;
+				}
+
+				var generatedUpgrade = unlockableUpgrades[Random.Range(0, unlockableUpgrades.Length)];
+				Debug.Log(generatedUpgrade.UpgradeEnum);
 				upgradeButton.UpgradeName.text        = generatedUpgrade.CardName;
 				upgradeButton.UpgradeDescription.text = generatedUpgrade.CardDescription;
 				upgradeButton.UpgradeCost.text        = generatedUpgrade.RerollCost.ToString();
 
 				upgradeButton.button.onClick.AddListener(() => PurchaseUpgrade(generatedUpgrade.UpgradeEnum,
-				                                                               generatedUpgrade));
+				                                                               generatedUpgrade, upgradeButton));
+
+				unlockableUpgrades = rawAllUpgrades
+				                     .Where(upgrade => (!userUpgrades.Contains(upgrade.UpgradeEnum)) &&
+				                                       !generatedUpgrade).ToArray();
 			}
 		}
 
-		private void PurchaseUpgrade(Upgrade upgrade, CardData data) {
+		private void PurchaseUpgrade(Upgrade upgrade, CardData data, UpgradeButton upgradeButton ) {
 			if (GameManager.Instance.rerollAmount < data.RerollCost) {
 				Debug.Log("FattigLapp");
 				return;
 			}
 
 			GameManager.Instance.PlayerStats.UnlockUpgrade(upgrade);
+			upgradeButton.UpgradeName.text        = "Sold out";
+			upgradeButton.UpgradeDescription.text = "Thank you for playing Tanuki game!";
+			upgradeButton.UpgradeCost.text        = "X";
 			Debug.Log("Bought" + upgrade);
 		}
 	}
