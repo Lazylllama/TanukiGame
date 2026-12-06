@@ -35,6 +35,7 @@ namespace Effects {
 			line.enabled = combat && combat.IsChargingThrow;
 			if (!line.enabled) return;
 
+			Debug.Log(combat.ThrowImpulse);
 			var arcLength = DrawArc(combat.transform.position, combat.ThrowImpulse / throwableRb.mass);
 
 			line.GetPropertyBlock(materialPropertyBlock);

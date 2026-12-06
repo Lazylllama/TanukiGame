@@ -10,7 +10,7 @@ namespace RNG {
 		[SerializeField] public CardType name;
 		[SerializeField] public int      weight;
 	}
-
+	
 	[Serializable]
 	public struct ItemTable {
 		[SerializeField] public string name;
