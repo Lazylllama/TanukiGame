@@ -69,6 +69,7 @@ namespace Room {
 			GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
 
 			PlayerController.Instance.transform.position = selectedRoomRefs.playerSpawnPoint.transform.position;
+			GameManager.Instance.CurrentRoomConfiguration = selectedRoomConfiguration;
 			GameManager.Instance.roomTimeLeft            = selectedRoomConfiguration.secondLimit;
 			rerollCanvasGameObject.SetActive(false);
 			GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);

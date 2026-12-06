@@ -6,6 +6,7 @@ using Room;
 using Scratch;
 using UI;
 using UnityEngine;
+using Random = System.Random;
 
 namespace Logic {
 	public class GameManager : MonoBehaviour {
@@ -19,12 +20,19 @@ namespace Logic {
 		public  float MaxHearts      => PlayerStats.Get(Stat.ExtraHearts, defaultHearts);
 		private bool  IsInvulnerable => invulnerabilityTimer > 0;
 
+		[SerializeField] private RoomConfigurationData currentRoomConfiguration;
+		public RoomConfigurationData CurrentRoomConfiguration {
+			get => currentRoomConfiguration;
+			set => currentRoomConfiguration = value;
+		}
 		[SerializeField] private SkillObject[] skillObjects;
 		[SerializeField] private RngTables     rngTables;
 		[SerializeField] public  int           defaultHearts           = 3;
 		[SerializeField] public  float         invulnerabilityDuration = 0.5f;
 		[SerializeField] private int           xpPerEnemyHealth        = 10;
 		[SerializeField] private bool          useDeathShatter;
+		[SerializeField] private int           rerollsPerRoom;
+		[SerializeField] private int           maxExtraRerolls;
 
 		// state
 		public  bool  inRoom, dead;
@@ -130,12 +138,13 @@ namespace Logic {
 
 		public void FinishRoom() {
 			if (dead) return;
-			if (cardCount > 0 && ScratchCard.Instance) {
+			/*if (cardCount > 0 && ScratchCard.Instance) {
 				cardCount--;
 				GameUIManager.Instance.UpdateScratchCardUI();
 				ScratchCard.Instance.ShowScratchCard(FinishRoom);
 				return;
-			}
+			}*/
+			rerollAmount += RerollRewardHandler();
 
 			inRoom = false;
 			GameUIManager.Instance.ShowCardUI(LoadRoom);
@@ -151,6 +160,19 @@ namespace Logic {
 		#endregion
 
 		//? handlers
+
+		private int RerollRewardHandler() {
+			var flatRerollsToGive  = rerollsPerRoom;
+			var extraRerollsToGive = UnityEngine.Random.Range(0, maxExtraRerolls);
+			flatRerollsToGive *= currentRoomConfiguration.difficulty switch {
+				RoomDifficulty.Easy   => 1,
+				RoomDifficulty.Medium => 2,
+				RoomDifficulty.Hard   => 3,
+				_                     => throw new ArgumentOutOfRangeException()
+			};
+			return flatRerollsToGive + extraRerollsToGive;
+		}
+
 		public void OnEnemyDeath(float enemyMaxHealth) {
 			Progression.AddXp(Mathf.RoundToInt(PlayerStats.Get(Stat.XpGain, xpPerEnemyHealth * enemyMaxHealth)));
 			if (RoomController.Instance) RoomController.Instance.OnEnemyDeath();

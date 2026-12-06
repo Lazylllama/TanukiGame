@@ -16638,6 +16638,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1c82ba2274890845948f6796be0ced6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  currentRoomConfiguration:
+    name: 
+    description: 
+    roomIcon: {fileID: 0}
+    levelPrefab: {fileID: 0}
+    difficulty: 0
+    type: 0
+    secondLimit: 0
   skillObjects:
   - {fileID: 11400000, guid: e0e63ce43c17a7444a3122e807bf52ea, type: 2}
   - {fileID: 11400000, guid: 3239a494d5b094e42bb6e8fdf99e670e, type: 2}
@@ -16648,6 +16656,8 @@ MonoBehaviour:
   invulnerabilityDuration: 0.5
   xpPerEnemyHealth: 10
   useDeathShatter: 1
+  rerollsPerRoom: 1
+  maxExtraRerolls: 5
   inRoom: 0
   dead: 0
   roomTimeLeft: 0
