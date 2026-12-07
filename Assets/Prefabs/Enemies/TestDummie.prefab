@@ -124,9 +124,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e47a7543a3dbe945af467c392ab9767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Health
-  maxEnemyHealth: 3
+  maxEnemyHealth: 10
   flashDuration: 0.15
   damageIndicatorPrefab: {fileID: 4553332119397363268, guid: 6a48a68b1e865df42aa821f2d450f878, type: 3}
+  hitSound:
+    Guid:
+      Data1: -523983467
+      Data2: 1253406834
+      Data3: 678044859
+      Data4: 481268165
+    Path: event:/Enemies/EnemyHit
 --- !u!1 &1316573059449897477
 GameObject:
   m_ObjectHideFlags: 0
@@ -467,7 +474,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1

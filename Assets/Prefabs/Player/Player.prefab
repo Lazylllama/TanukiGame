@@ -161,6 +161,13 @@ MonoBehaviour:
   dashLength: 0.2
   groundCheckDistance: 0.001
   flashDuration: 0.15
+  dashSound:
+    Guid:
+      Data1: -800580728
+      Data2: 1125604177
+      Data3: 796830370
+      Data4: -904407976
+    Path: event:/Player/PlayerDash
   <MovingState>k__BackingField: 0
   <KnockbackActive>k__BackingField: 0
   jumpBufferTimer: 0
@@ -203,6 +210,20 @@ MonoBehaviour:
   slashVFX: {fileID: 3125316258531813285}
   mainCamera: {fileID: 0}
   throwObject: {fileID: 8682484999659087556, guid: df013557a559fb84a8432477b23041a6, type: 3}
+  meleeSound:
+    Guid:
+      Data1: 1153779833
+      Data2: 1307567176
+      Data3: -1853670991
+      Data4: 1895159696
+    Path: event:/Player/PlayerMelee
+  throwSound:
+    Guid:
+      Data1: -1804168738
+      Data2: 1337411514
+      Data3: 1509142967
+      Data4: 348156933
+    Path: event:/Player/PlayerThrow
 --- !u!114 &3323223644452939853
 MonoBehaviour:
   m_ObjectHideFlags: 0

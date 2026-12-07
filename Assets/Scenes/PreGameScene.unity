@@ -915,30 +915,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: TestDummie
       objectReference: {fileID: 0}
-    - target: {fileID: 4366512722152716426, guid: d85d3e4930af3ba41a10f358fb9ff0bc, type: 3}
-      propertyPath: hitSound.Path
-      value: event:/Enemies/EnemyHit
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366512722152716426, guid: d85d3e4930af3ba41a10f358fb9ff0bc, type: 3}
-      propertyPath: maxEnemyHealth
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366512722152716426, guid: d85d3e4930af3ba41a10f358fb9ff0bc, type: 3}
-      propertyPath: hitSound.Guid.Data1
-      value: -523983467
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366512722152716426, guid: d85d3e4930af3ba41a10f358fb9ff0bc, type: 3}
-      propertyPath: hitSound.Guid.Data2
-      value: 1253406834
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366512722152716426, guid: d85d3e4930af3ba41a10f358fb9ff0bc, type: 3}
-      propertyPath: hitSound.Guid.Data3
-      value: 678044859
-      objectReference: {fileID: 0}
-    - target: {fileID: 4366512722152716426, guid: d85d3e4930af3ba41a10f358fb9ff0bc, type: 3}
-      propertyPath: hitSound.Guid.Data4
-      value: 481268165
-      objectReference: {fileID: 0}
     - target: {fileID: 6623577260490844222, guid: d85d3e4930af3ba41a10f358fb9ff0bc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.7699995
@@ -17325,46 +17301,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: dashSound.Path
-      value: event:/Player/PlayerDash
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: footstepSound.Path
-      value: event:/Player/PlayerFootstep
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: dashSound.Guid.Data1
-      value: -800580728
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: dashSound.Guid.Data2
-      value: 1125604177
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: dashSound.Guid.Data3
-      value: 796830370
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: dashSound.Guid.Data4
-      value: -904407976
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: footstepSound.Guid.Data1
-      value: -2132346256
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: footstepSound.Guid.Data2
-      value: 1179135435
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: footstepSound.Guid.Data3
-      value: 314006686
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: footstepSound.Guid.Data4
-      value: -1397432516
-      objectReference: {fileID: 0}
     - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
       propertyPath: mainCamera
       value: 
@@ -17373,46 +17309,6 @@ PrefabInstance:
       propertyPath: mouseCircle
       value: 
       objectReference: {fileID: 1030131400}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: meleeSound.Path
-      value: event:/Player/PlayerMelee
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: throwSound.Path
-      value: event:/Player/PlayerThrow
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: meleeSound.Guid.Data1
-      value: 1153779833
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: meleeSound.Guid.Data2
-      value: 1307567176
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: meleeSound.Guid.Data3
-      value: -1853670991
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: meleeSound.Guid.Data4
-      value: 1895159696
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: throwSound.Guid.Data1
-      value: -1804168738
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: throwSound.Guid.Data2
-      value: 1337411514
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: throwSound.Guid.Data3
-      value: 1509142967
-      objectReference: {fileID: 0}
-    - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: throwSound.Guid.Data4
-      value: 348156933
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
