@@ -3,62 +3,59 @@ using System.Collections.Generic;
 using Cards;
 using Player;
 using Room;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 
 namespace Logic {
 	[Serializable]
-	public struct RoomDetails {
+	public struct RoomDataStats {
 		public RoomConfigurationData roomConfiguration;
+		public float                 timeSpent;
+		public RoomData              roomData;
 
-		public int   roomIndex;
-		public float timeSpent;
+
+		public string deathReason;
 	}
 
-	[Serializable]
-	public struct GameDataStats {
-		public List<RoomDetails> roomDetails;
-		public List<CardData>    unlockedCards;
-
+	public struct RoomData {
 		public int   experienceGained;
 		public int   lastClearedRoom;
 		public int   totalParries;
 		public float totalDamageTaken;
 		public float totalDamageDealt;
-
-		public string deathReason;
 	}
 
 	public class GameData {
-		private GameDataStats Stats = new GameDataStats {
-			roomDetails      = new List<RoomDetails>(),
-			unlockedCards    = new List<CardData>(),
-			experienceGained = 0,
-			lastClearedRoom  = 0,
-			totalParries     = 0,
-			totalDamageTaken = 0f,
-			totalDamageDealt = 0f,
-			deathReason      = ""
-		};
+		public int    currentRoom;
+		public string deathReason;
 
-		public GameDataStats GetStats() {
-			return Stats;
+		public  List<CardData>  unlockedCards;
+		private RoomDataStats[] GameStats;
+
+		public RoomDataStats GetStats(int roomIndex) {
+			return GameStats[roomIndex];
 		}
 
 		public void PlayerDied(string reason) {
-			Stats.deathReason = reason;
+			deathReason = reason;
 		}
 
 		public void FinishRoom(RoomConfigurationData roomConfiguration, float timeSpent) {
-			Stats.roomDetails.Add(new RoomDetails {
-				roomConfiguration = roomConfiguration,
-				roomIndex         = Stats.lastClearedRoom,
-				timeSpent         = timeSpent
-			});
+			GameStats[currentRoom].timeSpent         = timeSpent;
+			GameStats[currentRoom].roomConfiguration = roomConfiguration;
 
-			Stats.lastClearedRoom++;
+			currentRoom++;
+			GameStats[currentRoom] = new RoomDataStats {
+				roomConfiguration = new RoomConfigurationData(),
+				roomData = new RoomData() {
+					totalParries     = 0,
+					totalDamageTaken = 0f,
+					totalDamageDealt = 0f
+				},
+			};
 		}
 
 		public void SelectCard(CardData cardData) {
-			Stats.unlockedCards.Add(cardData);
+			unlockedCards.Add(cardData);
 		}
 
 		public void DealDamage(float damage, bool isThrowDamage) {
@@ -66,19 +63,19 @@ namespace Logic {
 			                                              isThrowDamage ? Stat.ThrowDamage : Stat.MeleeDamage,
 			                                              damage
 			                                             );
-			Stats.totalDamageDealt += damage;
+			GameStats[currentRoom].roomData.totalDamageDealt += damage;
 		}
 
 		public void TakeDamage(float damage) {
-			Stats.totalDamageTaken += damage;
+			GameStats[currentRoom].roomData.totalDamageTaken += damage;
 		}
 
 		public void Parry() {
-			Stats.totalParries++;
+			GameStats[currentRoom].roomData.totalParries++;
 		}
 
 		public void GainExperience(int experience) {
-			Stats.experienceGained += experience;
+			GameStats[currentRoom].roomData.experienceGained += experience;
 		}
 	}
 }

@@ -50,6 +50,8 @@ MonoBehaviour:
     description: 
     roomIcon: {fileID: 0}
     levelPrefab: {fileID: 0}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
     difficulty: 0
     type: 0
     secondLimit: 0
@@ -69,7 +71,7 @@ MonoBehaviour:
   dead: 0
   roomTimeLeft: 0
   playerHealth: 3
-  rerollAmount: 0
+  rerollAmount: 10
   cardCount: 0
 --- !u!114 &2493115001292612545
 MonoBehaviour:

@@ -175,7 +175,7 @@ namespace Logic {
 		}
 
 		public void OnEnemyDeath(float enemyMaxHealth) {
-			Progression.AddXp(Mathf.RoundToInt(PlayerStats.Get(Stat.XpGain, xpPerEnemyHealth * enemyMaxHealth)));
+			//Progression.AddXp(Mathf.RoundToInt(PlayerStats.Get(Stat.XpGain, xpPerEnemyHealth * enemyMaxHealth)));
 			if (RoomController.Instance) RoomController.Instance.OnEnemyDeath();
 		}
 

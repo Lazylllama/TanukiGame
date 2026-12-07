@@ -89,7 +89,7 @@ namespace Room {
 				                                         selectedRoomConfiguration.secondLimit -
 				                                         GameManager.Instance.roomTimeLeft);
 				GameUIManager.Instance.ShowBanner("VICTORY");
-				Debug.Log(JsonUtility.ToJson(GameManager.Instance.GameData.GetStats()));
+				//Debug.Log(JsonUtility.ToJson(GameManager.Instance.GameData.GetStats()));
 			}
 		}
 	}
