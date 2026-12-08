@@ -37,6 +37,7 @@ namespace Enemy {
 		[SerializeField] private float   bobChangeTime;
 		[SerializeField] private float   minPosition;
 		[SerializeField] private float   maxPosition;
+		[SerializeField] private float   reactionSpeed;
 		[SerializeField] private Vector2 randomPosition;
 
 
@@ -51,6 +52,7 @@ namespace Enemy {
 
 		//? Private floats
 		private                  float attackTimer;
+		private                  float reactionSpeedTimer;
 		[SerializeField] private float bobTimer;
 
 		//? Private bools
@@ -99,26 +101,37 @@ namespace Enemy {
 			var playerDirection = (playerTransform.position - gameObject.transform.position).normalized;
 
 			if ((Vector2.Distance(transform.position, playerTransform.position) > followRadius)) {
-				following = true;
+				if (reactionSpeedTimer > 0f) {
+					reactionSpeedTimer -= Time.deltaTime;
+				} else following = true;
 			} else following = false;
 
 			if (Vector2.Distance(transform.position, playerTransform.position) < followRadius &&
 			    Vector2.Distance(transform.position, playerTransform.position) > fleeRadius) {
-				playerDirection = Vector2.zero;
+				playerDirection    = Vector2.zero;
+				reactionSpeedTimer = reactionSpeed;
 			}
 
 			if ((Vector2.Distance(transform.position, playerTransform.position) < fleeRadius)) {
-				fleeing         =  true;
-				playerDirection *= -1;
+				if (reactionSpeedTimer > 0f) {
+					reactionSpeedTimer -= Time.deltaTime;
+				} else {
+					following       =  true;
+					playerDirection *= -1;
+				}
 			} else fleeing = false;
 
 
 			var bobbingVector = new Vector2(PhysicsController(RandomBobbing().x, true,  hoverSpeed),
 			                                PhysicsController(RandomBobbing().y, false, hoverSpeed));
 
-			var movementVector = new Vector2(PhysicsController(playerDirection.x, true,  moveSpeed),
-			                                 PhysicsController(playerDirection.y, false, moveSpeed));
-			lanternRb.AddForce(movementVector + bobbingVector * 0.2f);
+			if (fleeing || following) {
+				var movementVector = new Vector2(PhysicsController(playerDirection.x, true,  moveSpeed),
+				                                 PhysicsController(playerDirection.y, false, moveSpeed));
+				lanternRb.AddForce(movementVector);
+			}
+
+			lanternRb.AddForce(bobbingVector * 0.2f);
 		}
 
 		private float PhysicsController(float playerDirection, bool xMovement, float speed) {
