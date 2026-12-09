@@ -9,9 +9,16 @@ public class KeepOnLoad : MonoBehaviour {
 	private static readonly List<GameObject> Kept = new();
 
 	private void Awake() {
-		DontDestroyOnLoad(gameObject);
+		if (checkForDuplicates) {
+			if (Kept.Any(kept => kept && kept.name == gameObject.name)) {
+				Destroy(gameObject);
+				return;
+			}
 
-		if (checkForDuplicates) Kept.Add(gameObject);
+			Kept.Add(gameObject);
+		}
+
+		DontDestroyOnLoad(gameObject);
 	}
 
 	public static void DestroyAll() {
