@@ -27,8 +27,8 @@ namespace Logic {
 		public int    currentRoom;
 		public string deathReason;
 
-		public  List<CardData>  unlockedCards;
-		private RoomDataStats[] GameStats = new RoomDataStats[100];
+		public  List<CardData>  unlockedCards = new List<CardData>();
+		private RoomDataStats[] GameStats     = new RoomDataStats[100];
 
 
 		public RoomDataStats GetStats(int roomIndex) {
