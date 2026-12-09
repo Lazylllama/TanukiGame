@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Player;
 using UnityEngine;
 
 namespace Enemy {
@@ -183,9 +184,14 @@ namespace Enemy {
 		private void OnCollisionEnter2D(Collision2D other) {
 			if (!other.gameObject.CompareTag("Player")) return;
 			Lib.Combat.CollisionDamage();
-			StartCoroutine(Lib.Combat.PreformedKnockback(other.gameObject.GetComponent<Rigidbody2D>(), other.gameObject,
-			                                             Mathf.Sign(other.transform.position.x - transform.position.x),
-			                                             10, 0.2f));
+			
+			// run on player to avoid enemy dying mid routine
+			other.gameObject.GetComponent<PlayerController>()
+			     .StartCoroutine(Lib.Combat.PreformedKnockback(other.gameObject.GetComponent<Rigidbody2D>(),
+			                                                   other.gameObject,
+			                                                   Mathf.Sign(other.transform.position.x -
+			                                                              transform.position.x),
+			                                                   10, 0.2f));
 		}
 
 		private IEnumerator Shoot() {
