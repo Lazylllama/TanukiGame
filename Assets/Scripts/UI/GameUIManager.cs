@@ -60,6 +60,7 @@ namespace UI {
 			cardUpgradeManager = FindAnyObjectByType<CardUpgradeManager>();
 			timerText.enabled  = false;
 			defaultTimerColor  = timerText.color;
+			parryBarSlider.gameObject.SetActive(false);
 			UpdateHeartsUI(false);
 			UpdateRerollUI();
 			UpdateScratchCardUI();
@@ -80,6 +81,12 @@ namespace UI {
 			cardUpgradeManager.HideCards();
 			onCardUpgrade?.Invoke();
 			onCardUpgrade = null;
+		}
+
+		public void UpdateParryBarUI() {
+			if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) {
+				parryBarSlider.gameObject.SetActive(true);
+			}
 		}
 
 		public void UpdateScratchCardUI() {

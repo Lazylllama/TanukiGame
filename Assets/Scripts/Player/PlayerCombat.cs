@@ -184,7 +184,8 @@ namespace Player {
 		}
 
 		private void ActivateParryBar() {
-			if (GameUIManager.Instance.parryBarSlider.value != 1) return;
+			if (GameUIManager.Instance.parryBarSlider.value != 1 ||
+			    !GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
 			StartCoroutine(Combat.PlayerCombatUpgrades.ParryBarActivate());
 		}
 

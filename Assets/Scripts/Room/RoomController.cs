@@ -75,6 +75,7 @@ namespace Room {
 				rerollCanvasGameObject.SetActive(false);
 				GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
 				GameUIManager.Instance.UpdateRerollUI();
+				GameUIManager.Instance.UpdateParryBarUI();
 			} else {
 				rerollCanvasGameObject.SetActive(false);
 				Instantiate(selectedRoomConfiguration.specificManager);
