@@ -19,5 +19,6 @@ MonoBehaviour:
   cardType: 0
   statModifiers: []
   statHoloModifiers: []
-  upgrades: 00000000i
+  upgradeEnum: 0
   oneInEveryHolo: 0
+  rerollCost: 1

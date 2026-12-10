@@ -70,7 +70,8 @@ namespace Player {
 		private float currentThrowForce;
 
 		//? Getters and setters
-		public bool IsParrying { get; private set; }
+		public bool IsParrying       { get; private set; }
+		public bool IsParryBarActive { get; set; }
 
 		//? Private bools
 		private bool throwInputHeld;
@@ -182,6 +183,11 @@ namespace Player {
 			}
 		}
 
+		private void ActivateParryBar() {
+			if (GameUIManager.Instance.parryBarSlider.value != 1) return;
+			StartCoroutine(Combat.PlayerCombatUpgrades.ParryBarActivate());
+		}
+
 		private void ThrowAttack() {
 			if (!(throwTimer <= 0f) || !throwReady) return;
 			throwAttackCoroutine ??= StartCoroutine(ThrowAttackIEnumerator());
@@ -255,7 +261,7 @@ namespace Player {
 				foreach (var parriedCollider in parriedColliders) {
 					if (parriedCollider.GetComponent<IParriable>() == null) continue;
 					if (parriedColliders.Length                    <= 0) continue;
-					GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
+					if (!IsParryBarActive) GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
 					GameManager.Instance.GameData.Parry();
 					CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
 					Instantiate(parryShockwavePrefab, transform.position, Quaternion.identity);
@@ -301,6 +307,9 @@ namespace Player {
 			mousePositionInput = value.Get<Vector2>();
 		}
 
+		private void OnParryBar(InputValue value) {
+			ActivateParryBar();
+		}
 
 		private void OnDrawGizmos() {
 			Gizmos.color = Color.red;

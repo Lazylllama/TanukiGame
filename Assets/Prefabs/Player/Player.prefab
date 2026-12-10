@@ -34,7 +34,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.35, y: -2.15054, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4293160759566723617}
   - {fileID: 13202171688594760}
@@ -157,9 +157,9 @@ MonoBehaviour:
   acceleration: 8
   deceleration: 9
   velPower: 1
-  dashForce: 40
+  dashForce: 60
   dashCooldown: 0.5
-  dashLength: 0.2
+  dashLength: 0.15
   groundCheckDistance: 0.001
   flashDuration: 0.15
   dashSound:

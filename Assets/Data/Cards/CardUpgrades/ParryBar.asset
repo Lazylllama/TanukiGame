@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cb3ebce1af68644f8ad18b53af27c83, type: 3}
+  m_Name: ParryBar
+  m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
+  cardName: Parry bar
+  cardDescription: Cool parry bar
+  cardHoloDescription: 
+  cardImage: {fileID: 6937817954938267909, guid: 1b05903201f45e84ebf63cc4fae96ab0, type: 3}
+  cardType: 0
+  statModifiers: []
+  statHoloModifiers: []
+  upgradeEnum: 1
+  oneInEveryHolo: 100
+  rerollCost: 1

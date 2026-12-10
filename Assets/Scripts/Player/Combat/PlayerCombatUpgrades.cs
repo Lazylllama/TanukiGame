@@ -1,14 +1,55 @@
 ﻿using System.Collections;
 using Enemy;
+using Logic;
+using UI;
 using UnityEngine;
 
 namespace Player.Combat {
 	public static class PlayerCombatUpgrades {
+		public static IEnumerator ParryBarActivate() {
+			const float effectDuration = 5f;
+			var         effectTimer    = effectDuration;
+			const float flatSpeed      = 5f;
+			const float flatDamage     = 1f;
+
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = flatSpeed,
+				percent = 1f,
+				stat    = Stat.MoveSpeed
+			});
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = flatDamage,
+				percent = 1f,
+				stat    = Stat.MeleeDamage
+			});
+
+			while (effectTimer > 0) {
+				effectTimer                                 -= Time.deltaTime;
+				PlayerCombat.Instance.IsParryBarActive      =  true;
+				GameUIManager.Instance.parryBarSlider.value =  effectTimer / effectDuration;
+				yield return null;
+			}
+
+			GameUIManager.Instance.parryBarSlider.value = 0f;
+			PlayerCombat.Instance.IsParryBarActive      = false;
+
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = -flatSpeed,
+				percent = 1f,
+				stat    = Stat.MoveSpeed
+			});
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = -flatDamage,
+				percent = 1f,
+				stat    = Stat.MeleeDamage
+			});
+		}
+
 		public static IEnumerator MolotovDamage(EnemyHealth enemyHealth) {
-			const float tickDamage   = 0.5f;
+			const float tickDamage   = 0.2f;
 			const float tickInterval = 1.5f;
 			const int   tickAmount   = 3;
-			var   tickCounter  = 0;
+			var         tickCounter  = 0;
 
 			while (tickCounter < tickAmount) {
 				yield return new WaitForSeconds(tickInterval);
