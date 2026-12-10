@@ -18,10 +18,12 @@ namespace Shop {
 			unlockableUpgrades = rawAllUpgrades.Where(upgrade => !userUpgrades.Contains(upgrade.UpgradeEnum)).ToArray();
 
 			upgradeButtons = FindObjectsOfType<UpgradeButton>();
+			Debug.Log("Upgrade buttons" + upgradeButtons.Length);
 
 
-			for (var i = 0; i < upgradeButtons.Length; i++) {
+			for (var i = 0; i <= upgradeButtons.Length; i++) {
 				var upgradeButton = upgradeButtons[i];
+				Debug.Log("Upgrades left" + unlockableUpgrades.Length);
 				if (unlockableUpgrades.Length <= 0) {
 					Debug.Log("All upgrades are unlocked");
 					upgradeButton.UpgradeName.text        = "Sold out";
