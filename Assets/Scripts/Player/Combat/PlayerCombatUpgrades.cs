@@ -60,5 +60,14 @@ namespace Player.Combat {
 				}
 			}
 		}
+
+		public static IEnumerator ParryShield() {
+			const float shieldDuration = 5f;
+
+			//Rng
+			GameManager.Instance.shieldActive = true;
+			yield return new WaitForSeconds(shieldDuration);
+			GameManager.Instance.shieldActive = false;
+		}
 	}
 }
