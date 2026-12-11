@@ -17318,6 +17318,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
+      propertyPath: dashLength
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
       propertyPath: mainCamera
       value: 

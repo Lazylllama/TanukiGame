@@ -148,6 +148,7 @@ namespace Player {
 
 		private void SlashAttack() {
 			RuntimeManager.PlayOneShot(meleeSound, transform.position);
+			PlayerController.Instance.playerAnimator.SetTrigger("IsSlashing");
 
 			var slashPosition =
 				new Vector2((PlayerController.Instance.IsLookingRight
@@ -254,6 +255,7 @@ namespace Player {
 			var parryLengthTimer = parryLength;
 
 			IsParrying = true;
+			PlayerController.Instance.playerAnimator.SetTrigger("IsParrying");
 
 			while (parryLengthTimer > 0f) {
 				parryLengthTimer -= Time.deltaTime;

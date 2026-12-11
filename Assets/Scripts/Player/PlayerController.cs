@@ -36,16 +36,17 @@ namespace Player {
 		[Header("FMOD")]
 		[SerializeField] private EventReference dashSound;
 
-		
+
 		[Header("States")]
 		//? Getters and setters
-		[field: SerializeField] public MovingStates MovingState      { get; set; }
-		public                         bool         IsLookingRight   { get; private set; } = true;
-		public                         bool         GetIsGrounded()  => IsGrounded();
-		[field: SerializeField] public bool         KnockbackActive  { get;         set; }
-		public                         Vector2      ExtraForce       { private get; set; }
-		public                         Rigidbody2D  PlayerRb         { get;         set; }
-		public                         bool         MovementDisabled { get;         set; }
+		[field: SerializeField]
+		public MovingStates MovingState { get;                             set; }
+		public                         bool        IsLookingRight   { get; private set; } = true;
+		public                         bool        GetIsGrounded()  => IsGrounded();
+		[field: SerializeField] public bool        KnockbackActive  { get;         set; }
+		public                         Vector2     ExtraForce       { private get; set; }
+		public                         Rigidbody2D PlayerRb         { get;         set; }
+		public                         bool        MovementDisabled { get;         set; }
 
 		//? Private floats
 		private                  float dashTimer;
@@ -65,6 +66,7 @@ namespace Player {
 		private CapsuleCollider2D  playerCollider;
 		private CameraFollowObject cameraFollowObject;
 		private Material[]         hitFlashMaterials;
+		public Animator           playerAnimator;
 
 		//? Private vectors
 		private Vector2 moveVector;
@@ -98,6 +100,7 @@ namespace Player {
 			playerCollider     = GetComponent<CapsuleCollider2D>();
 			cameraFollowObject = FindAnyObjectByType<CameraFollowObject>();
 			hitFlashMaterials  = GetComponentsInChildren<SpriteRenderer>().Select(sr => sr.material).ToArray();
+			playerAnimator     = GetComponentInChildren<Animator>();
 		}
 
 		private void Start() {
@@ -107,6 +110,7 @@ namespace Player {
 		private void Update() {
 			StateChanger();
 			HandleCooldowns();
+			AnimationHandler();
 
 			if (PlayerRb.linearVelocityY < fallSpeedDampingChangeThreshold) {
 				CameraManager.Instance.LerpYDamping(true);
@@ -144,6 +148,7 @@ namespace Player {
 			jumpBufferTimer          = 0f;
 			jumpPressed              = false;
 			PlayerRb.linearVelocityY = jumpForce;
+			playerAnimator.SetTrigger("IsJumping");
 		}
 
 
@@ -157,6 +162,8 @@ namespace Player {
 			CameraManager.Instance.ShakeCamera(0.7f, CameraManager.CameraShakeType.Bounce);
 			RuntimeManager.PlayOneShot(dashSound, transform.position);
 			Lib.Feel.TimeStop(0.3f);
+			playerAnimator.SetTrigger("IsDashing");
+
 
 			while (dashLengthTimer > 0) {
 				dashLengthTimer -= Time.deltaTime;
@@ -224,7 +231,14 @@ namespace Player {
 				if (PlayerCombat.Instance.IsParrying) MovingState                              = MovingStates.Parrying;
 			} else MovingState = MovingStates.Knockback;
 		}
-		
+
+		private void AnimationHandler() {
+			playerAnimator.SetBool("IsIdle",    MovingState == MovingStates.Idle);
+			playerAnimator.SetBool("IsMoving", MovingState == MovingStates.Moving);
+			playerAnimator.SetBool("IsFalling", MovingState == MovingStates.Falling);
+			
+		}
+
 		#region Input Callbacks
 
 		private void OnMove(InputValue value) {
