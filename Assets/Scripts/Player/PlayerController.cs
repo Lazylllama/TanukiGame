@@ -66,7 +66,7 @@ namespace Player {
 		private CapsuleCollider2D  playerCollider;
 		private CameraFollowObject cameraFollowObject;
 		private Material[]         hitFlashMaterials;
-		public Animator           playerAnimator;
+		public  Animator           playerAnimator;
 
 		//? Private vectors
 		private Vector2 moveVector;
@@ -151,7 +151,6 @@ namespace Player {
 			playerAnimator.SetTrigger("IsJumping");
 		}
 
-
 		private IEnumerator Dash() {
 			dashPressed = false;
 			dashActive  = true;
@@ -159,9 +158,9 @@ namespace Player {
 			var dashLengthTimer        = dashLength;
 			PlayerRb.gravityScale = 0f;
 
-			CameraManager.Instance.ShakeCamera(0.7f, CameraManager.CameraShakeType.Bounce);
+			CameraManager.Instance.ShakeCamera(new Vector3(2f * currentFacingDirection, 0f, 0f),
+			                                   CameraManager.CameraShakeType.Bounce);
 			RuntimeManager.PlayOneShot(dashSound, transform.position);
-			Lib.Feel.TimeStop(0.3f);
 			playerAnimator.SetTrigger("IsDashing");
 
 
@@ -172,8 +171,6 @@ namespace Player {
 				PlayerRb.linearVelocityY = 0f;
 				yield return null;
 			}
-
-			Lib.Feel.TimeStop(0.3f);
 
 			PlayerRb.gravityScale = normalGravity;
 			dashActive            = false;
@@ -234,9 +231,8 @@ namespace Player {
 
 		private void AnimationHandler() {
 			playerAnimator.SetBool("IsIdle",    MovingState == MovingStates.Idle);
-			playerAnimator.SetBool("IsMoving", MovingState == MovingStates.Moving);
+			playerAnimator.SetBool("IsMoving",  MovingState == MovingStates.Moving);
 			playerAnimator.SetBool("IsFalling", MovingState == MovingStates.Falling);
-			
 		}
 
 		#region Input Callbacks

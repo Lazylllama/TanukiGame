@@ -1,8 +1,6 @@
-using System;
 using System.Linq;
 using Enemy;
 using Logic;
-using Microsoft.Unity.VisualStudio.Editor;
 using Player;
 using TMPro;
 using UI;
@@ -23,15 +21,13 @@ namespace Room {
 		[SerializeField] private RawImage        roomIcon;
 		[SerializeField] private TextMeshProUGUI rerollAmount;
 
-
 		[Header("Refs")]
 		public RoomConfigurationData selectedRoomConfiguration;
 		public RoomRefs selectedRoomRefs;
 
+
 		private void Awake() {
 			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
-			Debug.Log($"Selected room configuration: {selectedRoomConfiguration.difficulty}");
-
 
 			if (Instance != null && Instance != this) {
 				Destroy(gameObject);
@@ -53,7 +49,6 @@ namespace Room {
 			if (GameManager.Instance.rerollAmount <= 0) return;
 			GameManager.Instance.rerollAmount--;
 			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
-			Debug.Log($"Selected room configuration: {selectedRoomConfiguration.difficulty}");
 
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
@@ -63,21 +58,31 @@ namespace Room {
 
 		public void OnStartGame() {
 			if (selectedRoomConfiguration.type != RoomType.Shop) {
-				var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
-				                                  Quaternion.identity);
-				selectedRoomRefs = levelGameObject.GetComponent<RoomRefs>();
+				void OnTransitionComplete() {
+					{
+						var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
+						                                  Quaternion.identity);
+						selectedRoomRefs = levelGameObject.GetComponent<RoomRefs>();
 
-				GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
+						GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
 
-				PlayerController.Instance.transform.position  = selectedRoomRefs.playerSpawnPoint.transform.position;
-				GameManager.Instance.CurrentRoomConfiguration = selectedRoomConfiguration;
-				GameManager.Instance.roomTimeLeft             = selectedRoomConfiguration.secondLimit;
-				rerollCanvasGameObject.SetActive(false);
-				GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
-				GameUIManager.Instance.UpdateRerollUI();
-				GameUIManager.Instance.UpdateParryBarUI();
+						PlayerController.Instance.transform.position =
+							selectedRoomRefs.playerSpawnPoint.transform.position;
+						GameManager.Instance.CurrentRoomConfiguration = selectedRoomConfiguration;
+						GameManager.Instance.roomTimeLeft             = selectedRoomConfiguration.secondLimit;
+
+						rerollCanvasGameObject.SetActive(false);
+
+						GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
+						GameUIManager.Instance.UpdateRerollUI();
+						GameUIManager.Instance.UpdateParryBarUI();
+					}
+				}
+
+				SceneTransition.Instance.CoverTransition(OnTransitionComplete);
 			} else {
 				rerollCanvasGameObject.SetActive(false);
+
 				Instantiate(selectedRoomConfiguration.specificManager);
 				Instantiate(selectedRoomConfiguration.specificUI);
 			}

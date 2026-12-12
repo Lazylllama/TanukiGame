@@ -56,8 +56,11 @@ namespace Logic {
 				currentPositionComposer  = currentCinemachineCamera.GetComponent<CinemachinePositionComposer>();
 				break;
 			}
+		}
 
-			normPanYAmount = currentPositionComposer.Damping.y;
+		private void Start() {
+			if (currentPositionComposer)
+				normPanYAmount = currentPositionComposer.Damping.y;
 		}
 
 		private void Update() {
@@ -102,6 +105,19 @@ namespace Logic {
 					break;
 				case CameraShakeType.Recoil:
 					recoilImpulseSource.GenerateImpulseWithForce(force);
+					break;
+				default:
+					throw new ArgumentOutOfRangeException(nameof(type), type, null);
+			}
+		}
+
+		public void ShakeCamera(Vector3 velocity, CameraShakeType type = CameraShakeType.Recoil) {
+			switch (type) {
+				case CameraShakeType.Bounce:
+					bounceImpulseSource.GenerateImpulseWithVelocity(velocity);
+					break;
+				case CameraShakeType.Recoil:
+					recoilImpulseSource.GenerateImpulseWithVelocity(velocity);
 					break;
 				default:
 					throw new ArgumentOutOfRangeException(nameof(type), type, null);

@@ -22,6 +22,7 @@ namespace Logic {
 	}
 
 
+	[DefaultExecutionOrder(101)]
 	public class ParallaxController : MonoBehaviour {
 		#region Fields
 

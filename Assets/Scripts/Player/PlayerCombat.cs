@@ -166,19 +166,21 @@ namespace Player {
 
 			if (enemies.Length == 0f) return;
 			var recoilDirection = new Vector2(PlayerController.Instance.IsLookingRight ? -1 : 1, 0f);
+
 			StartCoroutine(ExtraForce(slashRecoilForce, recoilDirection, slashRecoilDuration));
+			StartCoroutine(Lib.Feel.TimeStop(0.08f));
 
 			CameraManager.Instance.ShakeCamera(0.8f, CameraManager.CameraShakeType.Bounce);
 
 			var playerDamage = GameManager.Instance.PlayerStats.Get(Stat.MeleeDamage, slashDamage);
 			foreach (var enemy in enemies) {
-				Debug.Log($"Dealing {playerDamage} to {enemy.name}");
 				enemy.GetComponent<EnemyHealth>().ChangeHealth(-playerDamage);
 				CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
 				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);
 				StartCoroutine(Lib.Combat.PreformedKnockback(enemy.GetComponent<Rigidbody2D>(), enemy.gameObject,
 				                                             knockbackDirection,
 				                                             slashKnockbackForce, slashKnockbackLength));
+
 				ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SlashHitParticle, enemy.transform,
 				                                            PlayerController.Instance.IsLookingRight ? 0 : 180);
 			}

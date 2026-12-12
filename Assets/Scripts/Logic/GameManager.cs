@@ -119,6 +119,7 @@ namespace Logic {
 				shieldActive = false;
 				return;
 			}
+
 			playerHealth -= damage;
 
 			GameData.TakeDamage(damage);
@@ -138,17 +139,22 @@ namespace Logic {
 			if (dead) return;
 			cardCount = 0;
 			GameUIManager.Instance.UpdateScratchCardUI();
-			SceneTransition.Instance.TransitionToScene("RoomSelectorScene", () => { inRoom = true; });
+			SceneTransition.Instance.TransitionToScene("RoomSelectorScene",
+			                                           () => {
+				                                           inRoom = true;
+			                                           });
 		}
 
 		public void FinishRoom() {
 			if (dead) return;
+
 			/*if (cardCount > 0 && ScratchCard.Instance) {
 				cardCount--;
 				GameUIManager.Instance.UpdateScratchCardUI();
 				ScratchCard.Instance.ShowScratchCard(FinishRoom);
 				return;
 			}*/
+			
 			rerollAmount += RerollRewardHandler();
 			GameUIManager.Instance.UpdateRerollUI();
 
