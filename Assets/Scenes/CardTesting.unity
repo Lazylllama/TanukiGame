@@ -208,11 +208,47 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 243284433989950403, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 258119112101672145, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Knife Sharpening
+      objectReference: {fileID: 0}
+    - target: {fileID: 258119112101672145, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 258119112101672145, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.56078434
+      objectReference: {fileID: 0}
+    - target: {fileID: 258119112101672145, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.5411765
+      objectReference: {fileID: 0}
+    - target: {fileID: 964181968306863057, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Molotov Upgrade
       objectReference: {fileID: 0}
     - target: {fileID: 978444901162226883, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1581070053373280838, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Heals you half a heart, lorem ipsum dolor sit amet.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1581070053373280838, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.47843137
+      objectReference: {fileID: 0}
+    - target: {fileID: 1581070053373280838, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.7882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 1581070053373280838, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.5137255
       objectReference: {fileID: 0}
     - target: {fileID: 1642914051965957030, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_Pivot.x
@@ -294,9 +330,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1746526685832792816, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Gives you one heart, no matter how many you already have.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1746526685832792816, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.9647059
+      objectReference: {fileID: 0}
+    - target: {fileID: 1746526685832792816, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.73333335
+      objectReference: {fileID: 0}
     - target: {fileID: 1761471907561631557, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767475173836914775, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Exp Boost
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767475173836914775, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.8745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767475173836914775, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.4862745
+      objectReference: {fileID: 0}
+    - target: {fileID: 1767475173836914775, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.14901961
       objectReference: {fileID: 0}
     - target: {fileID: 2171140468829519947, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: cardCamera
@@ -310,21 +374,117 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1272440853}
+    - target: {fileID: 3305149851854564044, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Get 10% more experience points
+      objectReference: {fileID: 0}
+    - target: {fileID: 3305149851854564044, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.8901961
+      objectReference: {fileID: 0}
+    - target: {fileID: 3305149851854564044, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.69411767
+      objectReference: {fileID: 0}
+    - target: {fileID: 3305149851854564044, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.52156866
+      objectReference: {fileID: 0}
     - target: {fileID: 4157300510551488095, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: cardCamera
       value: 
       objectReference: {fileID: 1272440853}
     - target: {fileID: 4398683525088988407, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467033496549827557, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Exp Boost
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467033496549827557, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.8745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467033496549827557, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.4862745
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467033496549827557, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.14901961
       objectReference: {fileID: 0}
     - target: {fileID: 5059007179452968421, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5098180509786473207, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Health Boost
+      objectReference: {fileID: 0}
+    - target: {fileID: 5098180509786473207, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.19607843
+      objectReference: {fileID: 0}
+    - target: {fileID: 5098180509786473207, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.7411765
+      objectReference: {fileID: 0}
+    - target: {fileID: 5098180509786473207, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.25882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 5408152707359558209, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Extra Heart
+      objectReference: {fileID: 0}
+    - target: {fileID: 5408152707359558209, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.78039217
+      objectReference: {fileID: 0}
+    - target: {fileID: 5408152707359558209, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.14901961
+      objectReference: {fileID: 0}
+    - target: {fileID: 5408152707359558209, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.8745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 5455587245533233382, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Get 10% more experience points
+      objectReference: {fileID: 0}
+    - target: {fileID: 5455587245533233382, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.8901961
+      objectReference: {fileID: 0}
+    - target: {fileID: 5455587245533233382, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.69411767
+      objectReference: {fileID: 0}
+    - target: {fileID: 5455587245533233382, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.52156866
       objectReference: {fileID: 0}
     - target: {fileID: 5474347635465692499, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5810895900573774944, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Give your knife a bit of love. (+1 damage)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5810895900573774944, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.81960785
+      objectReference: {fileID: 0}
+    - target: {fileID: 5810895900573774944, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.79607844
+      objectReference: {fileID: 0}
+    - target: {fileID: 5810895900573774944, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.78431374
       objectReference: {fileID: 0}
     - target: {fileID: 5969857113912672210, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: holographicCardMaterial
@@ -342,13 +502,45 @@ PrefabInstance:
       propertyPath: m_Name
       value: CardCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7984708088050066260, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Get 10% more experience points
+      objectReference: {fileID: 0}
+    - target: {fileID: 7984708088050066260, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.8901961
+      objectReference: {fileID: 0}
+    - target: {fileID: 7984708088050066260, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.69411767
+      objectReference: {fileID: 0}
+    - target: {fileID: 7984708088050066260, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.52156866
+      objectReference: {fileID: 0}
     - target: {fileID: 8713307299438357322, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9086683674117309807, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9146589535869594237, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_text
+      value: Exp Boost
+      objectReference: {fileID: 0}
+    - target: {fileID: 9146589535869594237, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.8745098
+      objectReference: {fileID: 0}
+    - target: {fileID: 9146589535869594237, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.4862745
+      objectReference: {fileID: 0}
+    - target: {fileID: 9146589535869594237, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.14901961
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -408,6 +600,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5908191830973882079, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: m_Name
       value: Camera
@@ -446,12 +646,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1c82ba2274890845948f6796be0ced6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Logic.GameManager
+  currentRoomConfiguration:
+    name: 
+    description: 
+    roomIcon: {fileID: 0}
+    levelPrefab: {fileID: 0}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
+    difficulty: 0
+    type: 0
+    secondLimit: 0
+  skillObjects: []
   rngTables: {fileID: 11400000, guid: e792056e1a2a22d46bf754087d67e3c9, type: 2}
   defaultHearts: 3
   invulnerabilityDuration: 0.5
   xpPerEnemyHealth: 10
+  useDeathShatter: 0
+  rerollsPerRoom: 0
+  maxExtraRerolls: 0
   inRoom: 0
+  dead: 0
+  roomTimeLeft: 0
   playerHealth: 0
+  rerollAmount: 0
+  cardCount: 0
+  shieldActive: 0
 --- !u!4 &1893303126
 Transform:
   m_ObjectHideFlags: 0

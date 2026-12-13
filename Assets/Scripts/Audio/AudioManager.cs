@@ -33,7 +33,6 @@ namespace Audio {
 
 		private readonly List<EventInstance> eventInstances = new();
 		private          EventInstance       playerEventInstance, musicEventInstance;
-		private          GameObject          camControllerObject, playerObject;
 
 		[SerializeField]
 		private SliderSettings masterBusSetting, musicBusSetting, ambienceBusSetting, sfxBusSetting, uiBusSetting;
@@ -55,9 +54,6 @@ namespace Audio {
 			ambienceBus = RuntimeManager.GetBus("bus:/Ambience");
 			sfxBus      = RuntimeManager.GetBus("bus:/SFX");
 			uiBus       = RuntimeManager.GetBus("bus:/UI");
-
-			camControllerObject = FindAnyObjectByType<CameraManager>().gameObject;
-			playerObject        = FindAnyObjectByType<PlayerController>().gameObject;
 		}
 
 		#endregion
