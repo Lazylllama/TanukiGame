@@ -47,6 +47,7 @@ namespace Player {
 		public                         Vector2     ExtraForce       { private get; set; }
 		public                         Rigidbody2D PlayerRb         { get;         set; }
 		public                         bool        MovementDisabled { get;         set; }
+		public                         PlayerInput PlayerInput      { get;         private set; }
 
 		//? Private floats
 		private                  float dashTimer;
@@ -101,6 +102,7 @@ namespace Player {
 			cameraFollowObject = FindAnyObjectByType<CameraFollowObject>();
 			hitFlashMaterials  = GetComponentsInChildren<SpriteRenderer>().Select(sr => sr.material).ToArray();
 			playerAnimator     = GetComponentInChildren<Animator>();
+			PlayerInput        = GetComponent<PlayerInput>();
 		}
 
 		private void Start() {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Enemy;
 using FMODUnity;
@@ -80,6 +81,8 @@ namespace Player {
 		//? Private vectors
 		private Vector3 mousePositionInput;
 		private Vector3 mouseVector;
+		private Vector2 aimInput;
+		private Vector2 aimDirection = Vector2.right;
 
 		//? Private layers
 		private LayerMask enemyLayer;
@@ -88,6 +91,7 @@ namespace Player {
 		//? Components
 		private Rigidbody2D playerRb;
 		private Rigidbody2D rangedObjectRb;
+		private PlayerInput playerInput;
 
 		//? Coroutines
 		private Coroutine parryCoroutine;
@@ -107,14 +111,18 @@ namespace Player {
 			enemyLayer     = LayerMask.GetMask("Enemy");
 			parriableLayer = LayerMask.GetMask("Parriable");
 			playerRb       = GetComponent<Rigidbody2D>();
+			playerInput    = GetComponent<PlayerInput>();
 		}
 
 		private void Update() {
-			mouseVector                    = mainCamera.ScreenToWorldPoint(mousePositionInput);
-			mouseCircle.transform.position = mouseVector;
+			UpdateAim();
 			UpdateTimers();
 			InputHeldChecker();
 			ThrowAttack();
+		}
+
+		private void LateUpdate() {
+			mouseCircle.transform.position = mouseVector;
 		}
 
 		#endregion
@@ -187,9 +195,22 @@ namespace Player {
 		}
 
 		private void ActivateParryBar() {
-			if (GameUIManager.Instance.parryBarSlider.value != 1 ||
+			if (!Mathf.Approximately(GameUIManager.Instance.parryBarSlider.value, 1) ||
 			    !GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
 			StartCoroutine(Combat.PlayerCombatUpgrades.ParryBarActivate());
+		}
+
+		private void UpdateAim() {
+			if (playerInput.currentControlScheme != "Gamepad") {
+				mouseVector = mainCamera.ScreenToWorldPoint(mousePositionInput);
+				return;
+			}
+
+			if (aimInput.sqrMagnitude > 0.1f) aimDirection = aimInput.normalized;
+			else if (!IsChargingThrow)
+				aimDirection = PlayerController.Instance.IsLookingRight ? Vector2.right : -Vector2.right;
+
+			mouseVector = transform.position + (Vector3)aimDirection * 5f;
 		}
 
 		private void ThrowAttack() {
@@ -310,6 +331,10 @@ namespace Player {
 
 		private void OnMousePosition(InputValue value) {
 			mousePositionInput = value.Get<Vector2>();
+		}
+
+		private void OnAim(InputValue value) {
+			aimInput = value.Get<Vector2>();
 		}
 
 		private void OnParryBar(InputValue value) {
