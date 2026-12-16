@@ -160,6 +160,7 @@ namespace Player {
 			var dashLengthTimer        = dashLength;
 			PlayerRb.gravityScale = 0f;
 
+			InputHandler.Instance.Rumble(0.15f, 0.3f, 0.1f);
 			CameraManager.Instance.ShakeCamera(new Vector3(currentFacingDirection, 0f, 0f),
 			                                   CameraManager.CameraShakeType.Bounce);
 			RuntimeManager.PlayOneShot(dashSound, transform.position);

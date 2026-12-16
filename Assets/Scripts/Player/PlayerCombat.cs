@@ -179,12 +179,12 @@ namespace Player {
 			StartCoroutine(ExtraForce(slashRecoilForce, recoilDirection, slashRecoilDuration));
 			StartCoroutine(Lib.Feel.TimeStop(0.08f));
 
+			InputHandler.Instance.Rumble(0.5f, 0.5f, 0.1f);
 			CameraManager.Instance.ShakeCamera(0.8f, CameraManager.CameraShakeType.Bounce);
 
 			var playerDamage = GameManager.Instance.PlayerStats.Get(Stat.MeleeDamage, slashDamage);
 			foreach (var enemy in enemies) {
 				enemy.GetComponent<EnemyHealth>().ChangeHealth(-playerDamage);
-				CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
 				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);
 				StartCoroutine(Lib.Combat.PreformedKnockback(enemy.GetComponent<Rigidbody2D>(), enemy.gameObject,
 				                                             knockbackDirection,
@@ -285,12 +285,16 @@ namespace Player {
 				parryLengthTimer -= Time.deltaTime;
 				var parriedColliders = Physics2D.OverlapCircleAll(transform.position, parryRadius);
 
+
 				foreach (var parriedCollider in parriedColliders) {
 					if (parriedCollider.GetComponent<IParriable>() == null) continue;
 					if (parriedColliders.Length                    <= 0) continue;
 					if (!IsParryBarActive) GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
+
 					GameManager.Instance.GameData.Parry();
 					CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);
+					InputHandler.Instance.Rumble(0.7f, 0.9f, 0.15f);
+
 					Instantiate(parryShockwavePrefab, transform.position, Quaternion.identity);
 
 					parryHit         = true;

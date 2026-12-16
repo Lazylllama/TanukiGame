@@ -47,6 +47,7 @@ namespace Player {
 			//* lowkey jus feels like the game is lagging rn
 			//StartCoroutine(Lib.Feel.TimeStop(hitStopLength));
 
+			InputHandler.Instance.Rumble(0.9f, 0.5f, 0.25f);
 			CameraManager.Instance.ShakeCamera(hurtCamShakeForce);
 			CameraManager.Instance.HurtPulse();
 		}

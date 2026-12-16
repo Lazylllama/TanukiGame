@@ -209,6 +209,9 @@ MonoBehaviour:
   parryRecoilForce: 30
   parryRecoilDuration: 0.05
   parryBarFillAmount: 0.2
+  parriableLayerMask:
+    serializedVersion: 2
+    m_Bits: 512
   slashVFX: {fileID: 3125316258531813285}
   mainCamera: {fileID: 0}
   throwObject: {fileID: 8682484999659087556, guid: df013557a559fb84a8432477b23041a6, type: 3}
