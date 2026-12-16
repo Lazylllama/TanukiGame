@@ -18,7 +18,9 @@ namespace Player {
 	//! DO NOT REMOVE OR ADD, THESE ARE SAVED AS INDEX INTS CAUSE ENUM DUM DUM 
 	public enum Upgrade {
 		Molotov,
-		ParryBar
+		ParryBar,
+		ParryShield
+		
 	}
 
 

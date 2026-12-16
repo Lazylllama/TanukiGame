@@ -1,8 +1,12 @@
 using System.Collections;
+using System.Collections.Generic;
 using Enemy;
 using Logic;
 using Player;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.UI;
 using UnityEngine.UIElements;
 
 public static class Lib {
@@ -39,7 +43,7 @@ public static class Lib {
 
 			yield return null;
 		}
-		
+
 		public static void CollisionDamage() {
 			GameManager.Instance.DamagePlayer(0.5f, "CollisionDamage");
 		}
@@ -88,6 +92,19 @@ public static class Lib {
 			                      });
 		}
 	}
-	
-	
+
+	public static class Input {
+		public enum InputType {
+			PlayStation,
+			Xbox,
+			KeyboardMouse,
+		}
+
+		public static InputType RevealDevice(InputDevice inputDevice) =>
+			inputDevice switch {
+				DualShockGamepad => InputType.PlayStation,
+				Gamepad          => InputType.Xbox,
+				_                => InputType.KeyboardMouse
+			};
+	}
 }

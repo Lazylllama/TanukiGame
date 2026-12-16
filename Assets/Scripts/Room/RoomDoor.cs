@@ -1,5 +1,6 @@
 using System;
 using Logic;
+using Player;
 using UnityEngine;
 
 namespace Room {
@@ -22,6 +23,7 @@ namespace Room {
 		private void OnTriggerEnter2D(Collider2D other) {
 			if (!other.CompareTag("Player") || !isUnlocked || entered) return;
 			entered = true;
+
 			if (!GameManager.Instance.inRoom) GameManager.Instance.LoadRoom();
 			else GameManager.Instance.FinishRoom();
 		}

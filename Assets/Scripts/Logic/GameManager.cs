@@ -40,6 +40,7 @@ namespace Logic {
 		public  float playerHealth;
 		public  int   rerollAmount;
 		public  int   cardCount;
+		public  bool  shieldActive;
 		private float invulnerabilityTimer;
 
 		#region Unity Functions
@@ -114,6 +115,11 @@ namespace Logic {
 		//? player health
 		public void DamagePlayer(float damage, string source = "Unknown") {
 			if (IsInvulnerable || dead || (SceneTransition.Instance && SceneTransition.Instance.Busy)) return;
+			if (shieldActive) {
+				shieldActive = false;
+				return;
+			}
+
 			playerHealth -= damage;
 
 			GameData.TakeDamage(damage);
@@ -133,17 +139,22 @@ namespace Logic {
 			if (dead) return;
 			cardCount = 0;
 			GameUIManager.Instance.UpdateScratchCardUI();
-			SceneTransition.Instance.TransitionToScene("RoomSelectorScene", () => { inRoom = true; });
+			SceneTransition.Instance.TransitionToScene("RoomSelectorScene",
+			                                           () => {
+				                                           inRoom = true;
+			                                           });
 		}
 
 		public void FinishRoom() {
 			if (dead) return;
+
 			/*if (cardCount > 0 && ScratchCard.Instance) {
 				cardCount--;
 				GameUIManager.Instance.UpdateScratchCardUI();
 				ScratchCard.Instance.ShowScratchCard(FinishRoom);
 				return;
 			}*/
+			
 			rerollAmount += RerollRewardHandler();
 			GameUIManager.Instance.UpdateRerollUI();
 

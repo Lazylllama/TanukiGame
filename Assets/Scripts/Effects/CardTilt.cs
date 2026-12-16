@@ -10,7 +10,7 @@ namespace Effects {
 
 		[SerializeField] private float       burnDuration = 1.0f;
 		[SerializeField] private float       tiltAmount   = 8.0f;
-		[SerializeField] private float       hoverScale   = 1.08f;
+		[SerializeField] private float       hoverScale   = 1.08f;	
 		[SerializeField] private Camera      cardCamera;
 		[SerializeField] private float       flipAngle;
 		[SerializeField] private GameObject  backImage, icon;

@@ -134,7 +134,7 @@ MonoBehaviour:
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: 
+  m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &3579560135169989607
@@ -172,6 +172,7 @@ MonoBehaviour:
   <MovingState>k__BackingField: 0
   <KnockbackActive>k__BackingField: 0
   jumpBufferTimer: 0
+  playerAnimator: {fileID: 0}
 --- !u!114 &8124614188786182174
 MonoBehaviour:
   m_ObjectHideFlags: 0

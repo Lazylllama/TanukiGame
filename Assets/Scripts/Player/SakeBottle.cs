@@ -3,6 +3,7 @@ using Enemy;
 using Logic;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Player {
 	public class SakeBottle : MonoBehaviour {
@@ -10,6 +11,15 @@ namespace Player {
 		[SerializeField] private float damage;
 		[SerializeField] private float knockbackForce;
 		[SerializeField] private float knockbackLength;
+		[SerializeField] private int   rotateDirection;
+
+		private void Start() {
+			rotateDirection = PlayerController.Instance.IsLookingRight ? -1 : 1;
+		}
+
+		private void Update() {
+			transform.Rotate(1, 1, rotateDirection * 5);
+		}
 
 		private void OnTriggerEnter2D(Collider2D enemy) {
 			if (enemy.gameObject.layer == LayerMask.NameToLayer("Enemy")) {
