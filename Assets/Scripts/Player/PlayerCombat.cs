@@ -61,6 +61,7 @@ namespace Player {
 		public bool    IsChargingThrow => throwAttackCoroutine != null;
 		public float   ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
 		public Vector2 ThrowImpulse    => ((Vector2)(mouseVector - transform.position)).normalized * currentThrowForce;
+		public float   ThrowDirectionX => (mouseVector.x - transform.position.x);
 		//public Vector2 ThrowImpulse    => transform.position.normalized                   * currentThrowForce;
 
 		//? Private floats

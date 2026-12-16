@@ -11,32 +11,33 @@ namespace Player {
 		[SerializeField] private float damage;
 		[SerializeField] private float knockbackForce;
 		[SerializeField] private float knockbackLength;
-		[SerializeField] private int   rotateDirection;
+		[SerializeField] private float rotateDirection;
 
 		private void Start() {
-			rotateDirection = PlayerController.Instance.IsLookingRight ? -1 : 1;
+			rotateDirection = Mathf.Sign(PlayerCombat.Instance.ThrowDirectionX);
 		}
 
 		private void Update() {
-			transform.Rotate(1, 1, rotateDirection * 5);
+			transform.Rotate(0, 0, rotateDirection * 3 * -1);
 		}
 
-		private void OnTriggerEnter2D(Collider2D enemy) {
-			if (enemy.gameObject.layer == LayerMask.NameToLayer("Enemy")) {
-				Debug.Log("Enemy hit with sake bottle");
-				var enemyHealth = enemy.GetComponent<EnemyHealth>();
+		private void OnTriggerEnter2D(Collider2D other) {
+			if (other.gameObject.layer != LayerMask.NameToLayer("Ground") &&
+			    other.gameObject.layer != LayerMask.NameToLayer("Enemy")) return;
+			if (other.gameObject.layer == LayerMask.NameToLayer("Enemy")) {
+				var enemyHealth = other.GetComponent<EnemyHealth>();
 				enemyHealth
 					.ChangeHealth(-GameManager.Instance.PlayerStats.Get(Stat.ThrowDamage, damage));
 				if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.Molotov)) {
 					enemyHealth
 						.StartCoroutine(Combat.PlayerCombatUpgrades.MolotovDamage(enemyHealth));
+					var knockbackDirection = Mathf.Sign(other.transform.position.x - transform.position.x);
+					FindAnyObjectByType<PlayerController>()
+						.StartCoroutine(Lib.Combat.PreformedKnockback(other.GetComponent<Rigidbody2D>(),
+						                                              other.gameObject,
+						                                              knockbackDirection,
+						                                              knockbackForce, knockbackLength));
 				}
-
-				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);
-				FindAnyObjectByType<PlayerController>()
-					.StartCoroutine(Lib.Combat.PreformedKnockback(enemy.GetComponent<Rigidbody2D>(), enemy.gameObject,
-					                                              knockbackDirection,
-					                                              knockbackForce, knockbackLength));
 			}
 
 			ParticleManager.Instance.PlayParticleEffect(ParticleManager.Instance.SakeBottleParticle, transform, 0);

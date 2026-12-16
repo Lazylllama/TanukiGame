@@ -4633,32 +4633,16 @@ PrefabInstance:
       value: Lantern Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
-      propertyPath: followRadius
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
-      propertyPath: reactionSpeed
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
+      propertyPath: fireBallSpeed
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 31.31
+      value: 15.47
       objectReference: {fileID: 0}
     - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 12.29
+      value: 12.51
       objectReference: {fileID: 0}
     - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4692,10 +4676,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9011887576885901405, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 1904875949329670191, guid: 9ab0999a2b5cd894c8999fea8aa83ad3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6906,10 +6886,6 @@ PrefabInstance:
     - target: {fileID: 1971116764315696844, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3579560135169989607, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: dashLength
-      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
       propertyPath: mainCamera

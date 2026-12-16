@@ -50,6 +50,8 @@ namespace Enemy {
 		//? Getters and Setters
 		[field: SerializeField] public EnemyStates CurrentEnemyState { get; set; }
 		public                         bool        IsKnockbackActive { get; set; }
+		public                         bool        isAwakened;
+
 
 		//? Private floats
 		private                  float attackTimer;
@@ -58,7 +60,6 @@ namespace Enemy {
 
 		//? Private bools
 		private bool isLookingRight;
-		private bool isAwakened;
 		private bool isShooting;
 		private bool playerDetected;
 
@@ -184,7 +185,7 @@ namespace Enemy {
 		private void OnCollisionEnter2D(Collision2D other) {
 			if (!other.gameObject.CompareTag("Player")) return;
 			Lib.Combat.CollisionDamage();
-			
+
 			// run on player to avoid enemy dying mid routine
 			other.gameObject.GetComponent<PlayerController>()
 			     .StartCoroutine(Lib.Combat.PreformedKnockback(other.gameObject.GetComponent<Rigidbody2D>(),

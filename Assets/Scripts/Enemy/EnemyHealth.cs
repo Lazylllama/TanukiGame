@@ -47,11 +47,13 @@ namespace Enemy {
 		public void ChangeHealth(float difference) {
 			if (IsDead) return;
 			currentEnemyHealth += difference;
+
 			if (difference < 0f && damageIndicatorPrefab)
 				DamageIndicator.Spawn(damageIndicatorPrefab, transform.position, difference);
 			flash = 1f;
 
 			RuntimeManager.PlayOneShot(hitSound, transform.position);
+			if (GetComponent<LanternEnemy>()) GetComponent<LanternEnemy>().isAwakened = true;
 
 			if (currentEnemyHealth <= 0) {
 				GameManager.Instance.OnEnemyDeath(maxEnemyHealth);

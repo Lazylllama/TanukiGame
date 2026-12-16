@@ -159,7 +159,7 @@ MonoBehaviour:
   velPower: 1
   dashForce: 60
   dashCooldown: 0.5
-  dashLength: 0.15
+  dashLength: 0.1
   groundCheckDistance: 0.001
   flashDuration: 0.15
   dashSound:
