@@ -262,6 +262,7 @@ MonoBehaviour:
   damage: 2
   knockbackForce: 2
   knockbackLength: 0.2
+  rotateDirection: 0
 --- !u!70 &5990211652228599397
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

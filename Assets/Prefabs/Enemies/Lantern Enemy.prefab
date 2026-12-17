@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 760077360841188530}
   - component: {fileID: 9011887576885901405}
-  - component: {fileID: 9131046805681910693}
   m_Layer: 8
   m_Name: Lantern_Art
   m_TagString: Untagged
@@ -93,24 +92,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &9131046805681910693
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2837138750729046150}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd26da8935eae7141af11750c91d5948, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Effects.Destructible
-  debug: 0
-  shardMat: {fileID: 6200000, guid: 2c17c1252c4240841b916aa9a5192200, type: 2}
-  explosionForce: 5
-  fadeTime: 2
-  fadeDelay: 2
-  seedCount: 15
 --- !u!1 &2947608490742940785
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,7 +192,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.12}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -221,7 +202,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.54, y: 3.95}
+  m_Size: {x: 2.54, y: 3.26}
   m_EdgeRadius: 0
 --- !u!114 &8852246007819787235
 MonoBehaviour:
@@ -276,13 +257,17 @@ MonoBehaviour:
   minPosition: -1
   maxPosition: 1
   reactionSpeed: 0.5
+  upDownBobbingFrequency: 3.5
+  upDownBobbingAmount: 0.25
   randomPosition: {x: 0, y: 0}
   recoilForce: 200
   recoilLength: 0.2
   returnSpeed: 5
+  wallDetectionRadius: 1
   <CurrentEnemyState>k__BackingField: 0
   isAwakened: 0
   bobTimer: 0
+  lanternArtGameObject: {fileID: 2837138750729046150}
 --- !u!114 &6697899821449793935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -392,7 +377,7 @@ MonoBehaviour:
   m_NormalMapDistance: 3
   m_NormalMapQuality: 2
   m_UseNormalMap: 0
-  m_ShadowsEnabled: 1
+  m_ShadowsEnabled: 0
   m_ShadowIntensity: 0.75
   m_ShadowSoftness: 0.3
   m_ShadowSoftnessFalloffIntensity: 0.5
