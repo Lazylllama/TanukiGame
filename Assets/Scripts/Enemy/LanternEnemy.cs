@@ -47,6 +47,8 @@ namespace Enemy {
 		[SerializeField] private float recoilLength;
 		[SerializeField] private float returnSpeed;
 
+		[SerializeField] private float wallDetectionRadius;
+
 		//? Getters and Setters
 		[field: SerializeField] public EnemyStates CurrentEnemyState { get; set; }
 		public                         bool        IsKnockbackActive { get; set; }
@@ -88,6 +90,7 @@ namespace Enemy {
 			SpriteFlip();
 			StateChanger();
 			PlayerDetection();
+			WallDetection();
 		}
 
 		private void FixedUpdate() {
@@ -239,6 +242,11 @@ namespace Enemy {
 			isAwakened = true;
 
 			playerDetected = hit.collider && hit.collider.gameObject.layer == LayerMask.NameToLayer("Player");
+		}
+
+		private void WallDetection() {
+			var hit = Physics2D.OverlapCircle(transform.position, wallDetectionRadius, LayerMask.GetMask("Ground"));
+			
 		}
 
 		#endregion
