@@ -40,3 +40,12 @@ MonoBehaviour:
     difficulty: 0
     type: 2
     secondLimit: 0
+  - name: Parkour Room Medium
+    description: A place to test your movement.
+    roomIcon: {fileID: 2800000, guid: 1976e885109eda7469104b7f3b5b96aa, type: 3}
+    levelPrefab: {fileID: 5183458839928233618, guid: 64bc6db19daf29f4bbf4bd6aa5ce8cce, type: 3}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
+    difficulty: 1
+    type: 0
+    secondLimit: 60

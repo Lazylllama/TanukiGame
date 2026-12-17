@@ -281,6 +281,7 @@ MonoBehaviour:
   recoilLength: 0.2
   returnSpeed: 5
   <CurrentEnemyState>k__BackingField: 0
+  isAwakened: 0
   bobTimer: 0
 --- !u!114 &6697899821449793935
 MonoBehaviour:

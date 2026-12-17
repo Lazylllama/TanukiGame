@@ -15,5 +15,6 @@ namespace Room {
 				Debug.LogError($"Room door is not assigned in RoomRefs of {gameObject.name}.");
 			}
 		}
+		
 	}
 }
