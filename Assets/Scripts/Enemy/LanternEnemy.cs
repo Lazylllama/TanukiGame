@@ -39,6 +39,8 @@ namespace Enemy {
 		[SerializeField] private float   minPosition;
 		[SerializeField] private float   maxPosition;
 		[SerializeField] private float   reactionSpeed;
+		[SerializeField] private float   upDownBobbingFrequency;
+		[SerializeField] private float   upDownBobbingAmount;
 		[SerializeField] private Vector2 randomPosition;
 
 
@@ -59,6 +61,8 @@ namespace Enemy {
 		private                  float attackTimer;
 		private                  float reactionSpeedTimer;
 		[SerializeField] private float bobTimer;
+		private                  float speedCurve;
+		private                  float CosCurve => Mathf.Cos(speedCurve);
 
 		//? Private bools
 		private bool isLookingRight;
@@ -69,8 +73,9 @@ namespace Enemy {
 		private Vector2 hoverPosition;
 
 		//? Component references
-		private Rigidbody2D lanternRb;
-		private Transform   playerTransform;
+		private                  Rigidbody2D lanternRb;
+		private                  Transform   playerTransform;
+		[SerializeField] private GameObject  lanternArtGameObject;
 
 		//? Coroutines
 		private Coroutine shootCoroutine;
@@ -95,6 +100,7 @@ namespace Enemy {
 
 		private void FixedUpdate() {
 			Movement();
+			UpDownBobbing();
 		}
 
 		#endregion
@@ -158,6 +164,12 @@ namespace Enemy {
 			                             UnityEngine.Random.Range(minPosition, maxPosition));
 
 			return randomPosition;
+		}
+
+		private void UpDownBobbing() {
+			speedCurve += Time.deltaTime * upDownBobbingFrequency;
+
+			lanternArtGameObject.transform.localPosition = new Vector3(0, CosCurve * upDownBobbingAmount, 0);
 		}
 
 
@@ -246,7 +258,6 @@ namespace Enemy {
 
 		private void WallDetection() {
 			var hit = Physics2D.OverlapCircle(transform.position, wallDetectionRadius, LayerMask.GetMask("Ground"));
-			
 		}
 
 		#endregion
