@@ -36,9 +36,9 @@ Material:
     - _PatternScale: 2.5
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BottomColor: {r: 0.16470589, g: 0.101960786, b: 0.039215688, a: 1}
-    - _PatternColor: {r: 1, g: 1, b: 1, a: 0.101960786}
+    - _BottomColor: {r: 0.101960786, g: 0.04829722, b: 0, a: 1}
+    - _PatternColor: {r: 0.7735849, g: 0.7735849, b: 0.7735849, a: 0.09803922}
     - _PatternScrollSpeed: {r: 0.03, g: 0.03, b: 0, a: 0}
-    - _TopColor: {r: 0.41960785, g: 0.24313726, b: 0.07058824, a: 1}
+    - _TopColor: {r: 0.277, g: 0.16735762, b: 0.06094001, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -17,7 +17,6 @@ namespace Logic {
 
 	public struct RoomData {
 		public int   experienceGained;
-		public int   lastClearedRoom;
 		public int   totalParries;
 		public float totalDamageTaken;
 		public float totalDamageDealt;
@@ -33,6 +32,19 @@ namespace Logic {
 
 		public RoomDataStats GetStats(int roomIndex) {
 			return GameStats[roomIndex];
+		}
+
+		public RoomData GetStats() {
+			var totalData = new RoomData();
+
+			foreach (var roomDataStats in GameStats) {
+				totalData.experienceGained += roomDataStats.roomData.experienceGained;
+				totalData.totalParries     += roomDataStats.roomData.totalParries;
+				totalData.totalDamageTaken += roomDataStats.roomData.totalDamageTaken;
+				totalData.totalDamageDealt += roomDataStats.roomData.totalDamageDealt;
+			}
+
+			return totalData;
 		}
 
 		public void PlayerDied(string reason) {
