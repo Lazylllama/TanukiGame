@@ -11,7 +11,7 @@
                 <ui:VisualElement class="arrow"/>
                 <ui:Label text="Quit" class="button-title-red"/>
             </ui:Button>
-            <ui:Button name="OptionsButton" enabled="true" class="button" style="align-items: center; justify-content: space-around; align-self: auto; white-space: normal; flex-direction: row; display: none;">
+            <ui:Button name="OptionsButton" enabled="true" class="button" style="align-items: center; justify-content: space-around; align-self: auto; white-space: normal; flex-direction: row; display: flex;">
                 <ui:VisualElement class="arrow"/>
                 <ui:Label text="Options" class="button-title"/>
             </ui:Button>

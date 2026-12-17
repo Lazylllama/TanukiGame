@@ -31,14 +31,16 @@
     align-content: flex-start;
 }
 
-.button:hover {
+.button:hover,
+.button:focus{
     border-top-width: 0;
     border-right-width: 0;
     border-bottom-width: 0;
     border-left-width: 0;
 }
 
-.button:hover .arrow {
+.button:hover .arrow,
+.button:focus .arrow {
     background-color: rgb(255, 255, 255);
     scale: 1 1;
 }
@@ -51,6 +53,7 @@
     -unity-font-style: bold;
 }
 
+.button:focus .button-title,
 .button:hover .button-title {
     color: rgb(255, 255, 255);
     -unity-font-definition: url("project://database/Assets/Fonts/uglyhandwriting.ttf?fileID=12800000&guid=4f741aaafd7179141a0f00b03480749d&type=3#uglyhandwriting");
@@ -94,6 +97,7 @@
     background-color: rgba(0, 0, 0, 0);
 }
 
+.button:focus .arrow,
 .button:hover .arrow {
     width: auto;
     flex-shrink: 0;
@@ -111,6 +115,7 @@
     color: rgba(255, 109, 109, 0.6);
 }
 
+.button:focus .button-title-red,
 .button:hover .button-title-red {
     -unity-font-definition: url("project://database/Assets/Fonts/uglyhandwriting.ttf?fileID=12800000&guid=4f741aaafd7179141a0f00b03480749d&type=3#uglyhandwriting");
     font-size: 100px;

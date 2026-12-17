@@ -3,8 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Linq;
 using Logic;
+using TMPro;
 using UI.Settings;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
@@ -21,6 +23,8 @@ namespace UI {
 		private PanelRenderer     panel;
 		private TemplateContainer startScreen;
 		private TemplateContainer optionsScreen;
+		private TemplateContainer currentScreen;
+		private Button            firstButton;
 		private VisualElement     optionsContainer;
 
 		private bool isLoading;
@@ -36,6 +40,19 @@ namespace UI {
 
 		private void OnDisable() {
 			panel.UnregisterUIReloadCallback(OnUIReload);
+		}
+
+		private void LateUpdate() {
+			if (firstButton?.panel == null || !InputHandler.Instance) return;
+
+			var focused = firstButton.focusController.focusedElement as VisualElement;
+
+			if (!InputHandler.Instance.UsingGamepad) {
+				focused?.Blur();
+				return;
+			}
+
+			if (focused == null || !currentScreen.Contains(focused)) firstButton.Focus();
 		}
 
 		private void OnUIReload(PanelRenderer panelRenderer, VisualElement root) {
@@ -117,6 +134,11 @@ namespace UI {
 		}
 
 		private void ShowScreen(TemplateContainer screen) {
+			currentScreen = screen;
+			firstButton = screen == startScreen
+				              ? screen.Q<Button>("StartButton")
+				              : screen.Q<Button>("BackButton");
+			
 			startScreen.EnableInClassList("screen--hidden", screen   != startScreen);
 			optionsScreen.EnableInClassList("screen--hidden", screen != optionsScreen);
 		}
