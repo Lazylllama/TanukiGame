@@ -18,7 +18,7 @@ namespace Player {
 		}
 
 		private void Update() {
-			transform.Rotate(0, 0, rotateDirection * 3 * -1);
+			transform.Rotate(0, 0, rotateDirection * 2 * -1);
 		}
 
 		private void OnTriggerEnter2D(Collider2D other) {
