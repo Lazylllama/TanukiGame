@@ -217,7 +217,10 @@ namespace Enemy {
 
 			var shootDirection = (playerTransform.position - gameObject.transform.position).normalized;
 
-			var projectile   = Instantiate(fireBall, attackPointTransform.position, Quaternion.identity);
+
+			var angle        = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg;
+			var rotation     = Quaternion.Euler(0, 0, angle);
+			var projectile   = Instantiate(fireBall, attackPointTransform.position, rotation);
 			var projectileRb = projectile.GetComponent<Rigidbody2D>();
 			projectileRb.linearVelocity = shootDirection * fireBallSpeed;
 			isShooting                  = false;

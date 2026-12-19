@@ -1,3 +1,4 @@
+using System;
 using Logic;
 using Player;
 using UnityEngine;
@@ -6,10 +7,38 @@ namespace Enemy {
 	public class LanternFireBall : MonoBehaviour, IParriable {
 		[Header("Fireball Settings")]
 		[SerializeField] private float damage;
-		[SerializeField] private float knockbackForce;
-		[SerializeField] private float knockbackLength;
+		[SerializeField] private float       knockbackForce;
+		[SerializeField] private float       knockbackLength;
+		[SerializeField] private int         bounceTimes;
+		[SerializeField] private float       raycastLength;
+		[SerializeField] private Rigidbody2D lanternRb;
 
-		private void Start() => Destroy(gameObject, 5f);
+		private int reflectedTimes;
+
+		private Vector2 reflectedVector;
+
+		private void Start() {
+			lanternRb = GetComponent<Rigidbody2D>();
+		}
+
+		private void Update() {
+			ReflectHandler();
+		}
+
+		private void ReflectHandler() {
+			var hit = Physics2D.Raycast(transform.position, transform.right, raycastLength,
+			                            LayerMask.GetMask("Ground", "Platform"));
+			if (hit.collider != null) {
+				reflectedVector = Vector3.Reflect(transform.right, hit.normal);
+				Debug.Log(hit.collider.gameObject.name);
+				var angle    = Mathf.Atan2(reflectedVector.y, reflectedVector.x) * Mathf.Rad2Deg;
+				var rotation = Quaternion.Euler(0, 0, angle);
+				transform.rotation       = Quaternion.Euler(rotation.eulerAngles);
+				lanternRb.linearVelocity = reflectedVector * 10;
+				reflectedTimes++;
+				if (reflectedTimes >= bounceTimes) Destroy(gameObject);
+			}
+		}
 
 		private void OnTriggerEnter2D(Collider2D other) {
 			if (other.gameObject.layer == LayerMask.NameToLayer("Player")) {
@@ -23,14 +52,19 @@ namespace Enemy {
 				Destroy(gameObject);
 			}
 
-			if (other.gameObject.layer == LayerMask.NameToLayer("Ground")) {
+			if (other.gameObject.layer == LayerMask.NameToLayer("Ground") ||
+			    other.gameObject.layer == LayerMask.NameToLayer("Platform")) {
 				Debug.Log("Hit" + other.gameObject.tag);
-				Destroy(gameObject);
 			}
 		}
 
 		public void OnParry() {
 			Destroy(gameObject);
+		}
+
+		private void OnDrawGizmos() {
+			Gizmos.color = Color.red;
+			Gizmos.DrawRay(transform.position, transform.right * raycastLength);
 		}
 	}
 }

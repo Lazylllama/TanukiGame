@@ -4495,6 +4495,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lantern Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4777245734712846369, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
+      propertyPath: attackCooldown
+      value: 5.14
+      objectReference: {fileID: 0}
     - target: {fileID: 7552832617138148799, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
       propertyPath: m_LocalPosition.x
       value: 15.47
