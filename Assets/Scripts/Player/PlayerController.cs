@@ -61,11 +61,11 @@ namespace Player {
 		//? Private ints
 
 		//? Private bools
-		private bool jumpPressed;
-		private bool dashPressed;
-		private bool dashActive;
-		private bool descendPressed;
-		private bool collidingWithPlatform;
+		private                  bool jumpPressed;
+		private                  bool dashPressed;
+		private                  bool dashActive;
+		private                  bool descendPressed;
+		[SerializeField] private bool collidingWithPlatform;
 
 		//? Components
 		private CapsuleCollider2D  playerCollider;
@@ -118,6 +118,7 @@ namespace Player {
 			StateChanger();
 			HandleCooldowns();
 			AnimationHandler();
+			PlatformDetecting();
 
 			if (PlayerRb.linearVelocityY < fallSpeedDampingChangeThreshold) {
 				CameraManager.Instance.LerpYDamping(true);
@@ -255,13 +256,20 @@ namespace Player {
 			playerAnimator.SetBool("IsFalling", MovingState == MovingStates.Falling);
 		}
 
-		private void OnCollisionStay2D(Collision2D other) {
-			if (other.gameObject.layer == LayerMask.NameToLayer("Platform")) {
+
+		private void PlatformDetecting() {
+			var boxSize   = new Vector2(playerCollider.size.x, playerCollider.size.y);
+			var boxCenter = (Vector2)transform.position;
+			var hit = Physics2D.BoxCast(boxCenter, boxSize, 0, Vector2.down,
+			                            groundCheckDistance, LayerMask.GetMask("Platform"));
+			if (hit.collider) {
 				collidingWithPlatform = true;
-				if (descendPressed && descendPlatformCoroutine == null) {
-					descendPlatformCoroutine = StartCoroutine(PlatformDescend(other.collider));
+				if (descendPlatformCoroutine == null && descendPressed) {
+					descendPlatformCoroutine = StartCoroutine(PlatformDescend(hit.collider));
 				}
-			} else collidingWithPlatform = false;
+			} else {
+				collidingWithPlatform = false;
+			}
 		}
 
 		#region Input Callbacks
