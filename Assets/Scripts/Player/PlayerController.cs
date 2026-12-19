@@ -4,8 +4,10 @@ using System.Linq;
 using FMODUnity;
 using Logic;
 using Player;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 namespace Player {
 	public class PlayerController : MonoBehaviour {
@@ -62,6 +64,8 @@ namespace Player {
 		private bool jumpPressed;
 		private bool dashPressed;
 		private bool dashActive;
+		private bool descendPressed;
+		private bool collidingWithPlatform;
 
 		//? Components
 		private CapsuleCollider2D  playerCollider;
@@ -74,6 +78,7 @@ namespace Player {
 
 		//? Private coroutines
 		private Coroutine dashCoroutine;
+		private Coroutine descendPlatformCoroutine;
 
 		//? Enums
 		public enum MovingStates {
@@ -180,6 +185,18 @@ namespace Player {
 			dashCoroutine         = null;
 		}
 
+		private IEnumerator PlatformDescend(Collider2D collider) {
+			collider.isTrigger = true;
+			while (collidingWithPlatform) {
+				collider.isTrigger = true;
+				yield return null;
+			}
+
+			collider.isTrigger       = false;
+			descendPlatformCoroutine = null;
+		}
+
+
 		private void CheckSpriteFlip() {
 			if (dashActive) return;
 			var oldDirection = IsLookingRight;
@@ -217,7 +234,7 @@ namespace Player {
 			var boxSize   = new Vector2(playerCollider.size.x * 0.5f, playerCollider.size.y * 0.5f);
 			var boxCenter = (Vector2)transform.position + new Vector2(0, -playerCollider.size.y / 2);
 			var hit = Physics2D.BoxCast(boxCenter, boxSize, 0, Vector2.down,
-			                            groundCheckDistance, LayerMask.GetMask("Ground"));
+			                            groundCheckDistance, LayerMask.GetMask("Ground", "Platform"));
 			return hit.collider;
 		}
 
@@ -238,6 +255,15 @@ namespace Player {
 			playerAnimator.SetBool("IsFalling", MovingState == MovingStates.Falling);
 		}
 
+		private void OnCollisionStay2D(Collision2D other) {
+			if (other.gameObject.layer == LayerMask.NameToLayer("Platform")) {
+				collidingWithPlatform = true;
+				if (descendPressed && descendPlatformCoroutine == null) {
+					descendPlatformCoroutine = StartCoroutine(PlatformDescend(other.collider));
+				}
+			} else collidingWithPlatform = false;
+		}
+
 		#region Input Callbacks
 
 		private void OnMove(InputValue value) {
@@ -254,6 +280,10 @@ namespace Player {
 			if (!dashPressed || dashTimer > 0 || dashCoroutine != null) return;
 			dashTimer     = dashCooldown;
 			dashCoroutine = StartCoroutine(Dash());
+		}
+
+		private void OnDescend(InputValue value) {
+			descendPressed = value.isPressed;
 		}
 
 		#endregion

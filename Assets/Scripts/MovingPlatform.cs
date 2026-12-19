@@ -9,12 +9,12 @@ public class MovingPlatform : MonoBehaviour {
 
 	private                  float distanceToWaypoint;
 	private                  float smoothing;
-	[SerializeField] private int   nextWaypoint = -1;
+	[SerializeField] private int   nextWaypoint = 1;
 
 	private void FixedUpdate() {
 		distanceToWaypoint =
 			Vector2.Distance(platformObject.transform.position,
-			                 waypoints[nextWaypoint == 1 ? 0 : 1].transform.position);
+			                 waypoints[nextWaypoint == 1 ? 1 : 0].transform.position);
 		smoothing = Mathf.Clamp(distanceToWaypoint, 2, 10);
 
 

@@ -49,3 +49,12 @@ MonoBehaviour:
     difficulty: 1
     type: 0
     secondLimit: 60
+  - name: Combat Room Medium
+    description: Is your blade sharp enough for this?
+    roomIcon: {fileID: 2800000, guid: ca25e984beca7264f80418f9e21a46a0, type: 3}
+    levelPrefab: {fileID: 1303556369881979196, guid: d71b392da94200c469e215770ed940c0, type: 3}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
+    difficulty: 1
+    type: 1
+    secondLimit: 60

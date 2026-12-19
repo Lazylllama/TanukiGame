@@ -105,7 +105,6 @@ GameObject:
   - component: {fileID: 5126942290239395503}
   - component: {fileID: 8852246007819787235}
   - component: {fileID: 4777245734712846369}
-  - component: {fileID: 6697899821449793935}
   m_Layer: 8
   m_Name: Lantern Enemy
   m_TagString: Enemy
@@ -216,7 +215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e47a7543a3dbe945af467c392ab9767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyHealth
-  maxEnemyHealth: 3
+  maxEnemyHealth: 5
   flashDuration: 0.15
   damageIndicatorPrefab: {fileID: 4553332119397363268, guid: 6a48a68b1e865df42aa821f2d450f878, type: 3}
   hitSound:
@@ -239,9 +238,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LanternEnemy
   attackCooldown: 5
-  fireBallSpeed: 8
+  fireBallSpeed: 10
   attackWindup: 0.5
-  detectionRange: 10
+  detectionRange: 15
   attackPointTransform: {fileID: 4483108408631602121}
   fireBall: {fileID: 4659032325528672141, guid: 7a1d727d4e9a93d44aa5045ad8828884, type: 3}
   moveSpeed: 140
@@ -268,19 +267,6 @@ MonoBehaviour:
   isAwakened: 0
   bobTimer: 0
   lanternArtGameObject: {fileID: 2837138750729046150}
---- !u!114 &6697899821449793935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2947608490742940785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5c7e8fe6c8ba154783a03f8668ea9c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyDrop
-  dropPrefab: {fileID: 6710760927224895578, guid: 4c65769438366dd41a4515062a23616c, type: 3}
 --- !u!1 &7731098242923654429
 GameObject:
   m_ObjectHideFlags: 0

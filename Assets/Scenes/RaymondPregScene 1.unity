@@ -4535,10 +4535,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8852246007819787235, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
-      propertyPath: maxEnemyHealth
-      value: 10
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
