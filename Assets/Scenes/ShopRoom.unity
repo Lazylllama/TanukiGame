@@ -17396,18 +17396,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 55068195685248672, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
-      propertyPath: rawAllUpgrades.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 55068195685248672, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
-      propertyPath: 'rawAllUpgrades.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e0034fd2949be9d499e793a2e87b0624, type: 2}
-    - target: {fileID: 55068195685248672, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
-      propertyPath: 'rawAllUpgrades.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: e0034fd2949be9d499e793a2e87b0624, type: 2}
-    - target: {fileID: 55068195685248672, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
       propertyPath: 'upgradeButtons.Array.data[0]'
       value: 
       objectReference: {fileID: 7442603604451568446}

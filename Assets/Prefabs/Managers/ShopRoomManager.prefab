@@ -50,3 +50,5 @@ MonoBehaviour:
   rawAllUpgrades:
   - {fileID: 11400000, guid: db3ad6cde0c0e8d49b1b9f2023b4e94d, type: 2}
   - {fileID: 11400000, guid: 8b2d36dc5b4dcbb4f9284009bf03bf9a, type: 2}
+  - {fileID: 11400000, guid: e0034fd2949be9d499e793a2e87b0624, type: 2}
+  - {fileID: 11400000, guid: 2ddfe72c1ce6a744abde342bf7762de8, type: 2}

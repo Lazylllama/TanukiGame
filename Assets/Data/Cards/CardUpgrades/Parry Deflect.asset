@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2cb3ebce1af68644f8ad18b53af27c83, type: 3}
-  m_Name: CardData
+  m_Name: Parry Deflect
   m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
-  cardName: 
-  cardDescription: 
+  cardName: Parry Deflect
+  cardDescription: Your parries can now deflect projectiles.
   cardHoloDescription: 
   cardImage: {fileID: 0}
   cardType: 0
   statModifiers: []
   statHoloModifiers: []
-  upgradeEnum: 0
+  upgradeEnum: 3
   oneInEveryHolo: 100
   rerollCost: 0

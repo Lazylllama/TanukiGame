@@ -69,5 +69,13 @@ namespace Player.Combat {
 			yield return new WaitForSeconds(shieldDuration);
 			GameManager.Instance.shieldActive = false;
 		}
+
+		public static void ParryDeflect(GameObject projectileObject) {
+			var projectileRb = projectileObject.GetComponent<Rigidbody2D>();
+			projectileRb.linearVelocity *= -1;
+			var angle    = Mathf.Atan2(projectileRb.linearVelocity.y, projectileRb.linearVelocity.x) * Mathf.Rad2Deg;
+			var rotation = Quaternion.Euler(0, 0, angle);
+			projectileObject.transform.rotation = Quaternion.Euler(rotation.eulerAngles);
+		}
 	}
 }

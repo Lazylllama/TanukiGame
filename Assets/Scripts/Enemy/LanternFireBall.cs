@@ -1,6 +1,7 @@
 using System;
 using Logic;
 using Player;
+using Player.Combat;
 using UnityEngine;
 
 namespace Enemy {
@@ -59,7 +60,9 @@ namespace Enemy {
 		}
 
 		public void OnParry() {
-			Destroy(gameObject);
+			if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryDeflect)) {
+				PlayerCombatUpgrades.ParryDeflect(gameObject);
+			} else Destroy(gameObject);
 		}
 
 		private void OnDrawGizmos() {
