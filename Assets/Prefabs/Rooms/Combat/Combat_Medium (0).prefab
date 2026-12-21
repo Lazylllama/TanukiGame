@@ -35044,17 +35044,25 @@ PrefabInstance:
       propertyPath: m_TileSpriteArray.Array.data[3].m_Data
       value: 
       objectReference: {fileID: 1983708291, guid: fca8623fefb733747814e6b3e9974f70, type: 3}
+    - target: {fileID: 618178454706896330, guid: 53e3a16f03177704dabf1d2431071236, type: 3}
+      propertyPath: nextWaypoint
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 701634473487507730, guid: 53e3a16f03177704dabf1d2431071236, type: 3}
       propertyPath: m_Layer
       value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3409149915022550683, guid: 53e3a16f03177704dabf1d2431071236, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 25.15
+      value: 27.85
       objectReference: {fileID: 0}
     - target: {fileID: 3949964821863481444, guid: 53e3a16f03177704dabf1d2431071236, type: 3}
       propertyPath: m_Layer
       value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5016497030419945305, guid: 53e3a16f03177704dabf1d2431071236, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 23.83
       objectReference: {fileID: 0}
     - target: {fileID: 5599613304832896472, guid: 53e3a16f03177704dabf1d2431071236, type: 3}
       propertyPath: m_Layer

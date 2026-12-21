@@ -59,6 +59,7 @@ namespace Enemy {
 					                                              knockbackDirection,
 					                                              knockbackForce, knockbackLength));
 				other.GetComponent<EnemyHealth>().ChangeHealth(-damage);
+				Destroy(gameObject);
 				
 			}
 		}
@@ -66,6 +67,7 @@ namespace Enemy {
 		public void OnParry() {
 			if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryDeflect)) {
 				PlayerCombatUpgrades.ParryDeflect(gameObject);
+				isDeflected = true;
 				bounceTimesLeft = 0;
 			} else Destroy(gameObject);
 		}

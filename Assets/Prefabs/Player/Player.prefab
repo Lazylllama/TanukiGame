@@ -149,13 +149,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fdd81b31fcd137458f06c6afd21375f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Controller
-  moveSpeed: 18
-  jumpForce: 35
+  moveSpeed: 20
+  jumpForce: 38
   normalGravity: 10
   coyoteTime: 0.1
   jumpBufferTime: 0.2
-  acceleration: 8
-  deceleration: 9
+  acceleration: 9
+  deceleration: 10
   velPower: 1
   dashForce: 60
   dashCooldown: 0.5
@@ -172,6 +172,7 @@ MonoBehaviour:
   <MovingState>k__BackingField: 0
   <KnockbackActive>k__BackingField: 0
   jumpBufferTimer: 0
+  collidingWithPlatform: 0
   playerAnimator: {fileID: 0}
 --- !u!114 &8124614188786182174
 MonoBehaviour:
@@ -203,15 +204,12 @@ MonoBehaviour:
   inAirTimeSlowLength: 2
   throwRecoilForce: 20
   throwRecoilLength: 0.1
-  parryLength: 0.2
+  parryLength: 0.3
   parryRadius: 2
   parryCooldown: 0.5
   parryRecoilForce: 30
   parryRecoilDuration: 0.05
   parryBarFillAmount: 0.2
-  parriableLayerMask:
-    serializedVersion: 2
-    m_Bits: 512
   slashVFX: {fileID: 3125316258531813285}
   mainCamera: {fileID: 0}
   throwObject: {fileID: 8682484999659087556, guid: df013557a559fb84a8432477b23041a6, type: 3}
@@ -415,7 +413,7 @@ MonoBehaviour:
   m_NormalMapDistance: 3
   m_NormalMapQuality: 2
   m_UseNormalMap: 0
-  m_ShadowsEnabled: 1
+  m_ShadowsEnabled: 0
   m_ShadowIntensity: 0.75
   m_ShadowSoftness: 0.3
   m_ShadowSoftnessFalloffIntensity: 0.5
