@@ -14,7 +14,9 @@ namespace Enemy {
 		[SerializeField] private float       raycastLength;
 		[SerializeField] private Rigidbody2D lanternRb;
 
-		private int reflectedTimes;
+		private int bounceTimesLeft;
+
+		private bool isDeflected;
 
 		private Vector2 reflectedVector;
 
@@ -36,8 +38,8 @@ namespace Enemy {
 				var rotation = Quaternion.Euler(0, 0, angle);
 				transform.rotation       = Quaternion.Euler(rotation.eulerAngles);
 				lanternRb.linearVelocity = reflectedVector * 10;
-				reflectedTimes++;
-				if (reflectedTimes >= bounceTimes) Destroy(gameObject);
+				bounceTimesLeft++;
+				if (bounceTimesLeft >= bounceTimes) Destroy(gameObject);
 			}
 		}
 
@@ -49,19 +51,22 @@ namespace Enemy {
 					                                              knockbackDirection,
 					                                              knockbackForce, knockbackLength));
 				GameManager.Instance.DamagePlayer(damage, "Lantern");
-				Debug.Log("Hit" + other.gameObject.tag);
 				Destroy(gameObject);
-			}
-
-			if (other.gameObject.layer == LayerMask.NameToLayer("Ground") ||
-			    other.gameObject.layer == LayerMask.NameToLayer("Platform")) {
-				Debug.Log("Hit" + other.gameObject.tag);
+			}else if (other.gameObject.layer == LayerMask.NameToLayer("Enemy") && isDeflected) {
+				var knockbackDirection = Mathf.Sign(GetComponent<Rigidbody2D>().linearVelocity.x);
+				FindAnyObjectByType<PlayerController>()
+					.StartCoroutine(Lib.Combat.PreformedKnockback(other.GetComponent<Rigidbody2D>(), other.gameObject,
+					                                              knockbackDirection,
+					                                              knockbackForce, knockbackLength));
+				other.GetComponent<EnemyHealth>().ChangeHealth(-damage);
+				
 			}
 		}
 
 		public void OnParry() {
 			if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryDeflect)) {
 				PlayerCombatUpgrades.ParryDeflect(gameObject);
+				bounceTimesLeft = 0;
 			} else Destroy(gameObject);
 		}
 

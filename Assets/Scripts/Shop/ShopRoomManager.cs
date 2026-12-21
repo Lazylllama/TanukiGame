@@ -21,8 +21,7 @@ namespace Shop {
 			Debug.Log("Upgrade buttons" + upgradeButtons.Length);
 
 
-			for (var i = 0; i <= upgradeButtons.Length; i++) {
-				var upgradeButton = upgradeButtons[i];
+			foreach (var upgradeButton in upgradeButtons) {
 				Debug.Log("Upgrades left" + unlockableUpgrades.Length);
 				if (unlockableUpgrades.Length <= 0) {
 					Debug.Log("All upgrades are unlocked");
@@ -38,12 +37,13 @@ namespace Shop {
 				upgradeButton.UpgradeDescription.text = generatedUpgrade.CardDescription;
 				upgradeButton.UpgradeCost.text        = generatedUpgrade.RerollCost.ToString();
 
+				var button = upgradeButton;
 				upgradeButton.button.onClick.AddListener(() => PurchaseUpgrade(generatedUpgrade.UpgradeEnum,
-				                                                               generatedUpgrade, upgradeButton));
+				                                                               generatedUpgrade, button));
 
 				unlockableUpgrades = rawAllUpgrades
 				                     .Where(upgrade => (!userUpgrades.Contains(upgrade.UpgradeEnum)) &&
-				                                       !generatedUpgrade).ToArray();
+				                                       upgrade != generatedUpgrade).ToArray();
 			}
 		}
 
