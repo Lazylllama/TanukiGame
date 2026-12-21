@@ -13,15 +13,6 @@ MonoBehaviour:
   m_Name: RoomConfigurations
   m_EditorClassIdentifier: Assembly-CSharp:Data.Rooms:RoomConfigurations
   data:
-  - name: Test Combat
-    description: Combatttttttttt
-    roomIcon: {fileID: 2800000, guid: 62bea6cc1b647604483babb41c0bd737, type: 3}
-    levelPrefab: {fileID: 3933742463068306061, guid: 3fcbfff86930e6d4ea6e3da35f73b314, type: 3}
-    specificManager: {fileID: 0}
-    specificUI: {fileID: 0}
-    difficulty: 0
-    type: 1
-    secondLimit: 323
   - name: Test Parkour
     description: Parkourrrrrrr
     roomIcon: {fileID: 2800000, guid: f9f0c9ea8265efc478088885e275fb57, type: 3}
@@ -56,5 +47,23 @@ MonoBehaviour:
     specificManager: {fileID: 0}
     specificUI: {fileID: 0}
     difficulty: 1
+    type: 1
+    secondLimit: 60
+  - name: Combat Room Easy
+    description: Comabt
+    roomIcon: {fileID: 2800000, guid: 94acd55e47ce25042a3a7f4c6819929b, type: 3}
+    levelPrefab: {fileID: 4502628711653867995, guid: c1cec88eb2960e04fa469d4da15779be, type: 3}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
+    difficulty: 0
+    type: 1
+    secondLimit: 60
+  - name: Combat Room Easy
+    description: Comabt
+    roomIcon: {fileID: 2800000, guid: c90843b97132c574da9bd90e29f09bae, type: 3}
+    levelPrefab: {fileID: 7955992995853336048, guid: add91f17de870154ebe0ed85cc76531e, type: 3}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 0}
+    difficulty: 0
     type: 1
     secondLimit: 60
