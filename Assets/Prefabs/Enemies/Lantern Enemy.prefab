@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 760077360841188530}
   - component: {fileID: 9011887576885901405}
+  - component: {fileID: 6270236882622415942}
   m_Layer: 8
   m_Name: Lantern_Art
   m_TagString: Untagged
@@ -92,6 +93,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &6270236882622415942
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2837138750729046150}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1a7da8b3be0edd148b081c98a1a0effe, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2947608490742940785
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,7 +260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b821adcdcc26346418e63cb642f732a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LanternEnemy
-  attackCooldown: 5
+  attackCooldown: 5.14
   fireBallSpeed: 10
   attackWindup: 0.5
   detectionRange: 15

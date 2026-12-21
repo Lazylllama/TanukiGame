@@ -76,6 +76,7 @@ namespace Enemy {
 		private                  Rigidbody2D lanternRb;
 		private                  Transform   playerTransform;
 		[SerializeField] private GameObject  lanternArtGameObject;
+		private                  Animator    lanternAnimator;
 
 		//? Coroutines
 		private Coroutine shootCoroutine;
@@ -86,6 +87,7 @@ namespace Enemy {
 
 		private void Awake() {
 			lanternRb       = GetComponent<Rigidbody2D>();
+			lanternAnimator = GetComponentInChildren<Animator>();
 			playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
 		}
 
@@ -100,6 +102,7 @@ namespace Enemy {
 
 		private void FixedUpdate() {
 			Movement();
+			HandleAnimations();
 			UpDownBobbing();
 		}
 
@@ -223,7 +226,8 @@ namespace Enemy {
 			var projectile   = Instantiate(fireBall, attackPointTransform.position, rotation);
 			var projectileRb = projectile.GetComponent<Rigidbody2D>();
 			projectileRb.linearVelocity = shootDirection * fireBallSpeed;
-			isShooting                  = false;
+			lanternAnimator.SetTrigger("Shoot");
+			isShooting = false;
 			StartCoroutine(EnemyExtraForce(recoilForce, -shootDirection, recoilLength));
 
 
@@ -257,6 +261,11 @@ namespace Enemy {
 			isAwakened = true;
 
 			playerDetected = hit.collider && hit.collider.gameObject.layer == LayerMask.NameToLayer("Player");
+		}
+
+		private void HandleAnimations() {
+			lanternAnimator.SetBool("IsIdle", CurrentEnemyState == EnemyStates.Idle);
+			lanternAnimator.SetBool("Moving", CurrentEnemyState == EnemyStates.Moving);
 		}
 
 		private void WallDetection() {
