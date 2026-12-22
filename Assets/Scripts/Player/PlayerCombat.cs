@@ -199,7 +199,7 @@ namespace Player {
 		private void ActivateParryBar() {
 			if (!Mathf.Approximately(GameUIManager.Instance.parryBarSlider.value, 1) ||
 			    !GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
-			StartCoroutine(Combat.PlayerCombatUpgrades.ParryBarActivate());
+			StartCoroutine(PlayerCombatUpgrades.ParryBarActivate());
 		}
 
 		private void UpdateAim() {
@@ -290,7 +290,8 @@ namespace Player {
 				foreach (var parriedCollider in parriedColliders) {
 					if (parriedCollider.GetComponent<IParriable>() == null) continue;
 					if (parriedColliders.Length                    <= 0) continue;
-					if (!IsParryBarActive) GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
+					if (!IsParryBarActive && GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar))
+						GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
 
 					GameManager.Instance.GameData.Parry();
 					CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);

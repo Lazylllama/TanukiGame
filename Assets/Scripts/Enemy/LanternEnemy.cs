@@ -215,6 +215,7 @@ namespace Enemy {
 
 		private IEnumerator Shoot() {
 			isShooting = true;
+			lanternAnimator.SetTrigger("Shoot");
 			yield return new WaitForSeconds(attackWindup);
 			attackTimer = attackCooldown;
 
@@ -226,8 +227,7 @@ namespace Enemy {
 			var projectile   = Instantiate(fireBall, attackPointTransform.position, rotation);
 			var projectileRb = projectile.GetComponent<Rigidbody2D>();
 			projectileRb.linearVelocity = shootDirection * fireBallSpeed;
-			lanternAnimator.SetTrigger("Shoot");
-			isShooting = false;
+			isShooting                  = false;
 			StartCoroutine(EnemyExtraForce(recoilForce, -shootDirection, recoilLength));
 
 
@@ -264,7 +264,7 @@ namespace Enemy {
 		}
 
 		private void HandleAnimations() {
-			lanternAnimator.SetBool("IsIdle", CurrentEnemyState == EnemyStates.Idle);
+			lanternAnimator.SetBool("Idling", CurrentEnemyState == EnemyStates.Idle);
 			lanternAnimator.SetBool("Moving", CurrentEnemyState == EnemyStates.Moving);
 		}
 

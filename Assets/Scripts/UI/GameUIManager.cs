@@ -84,9 +84,8 @@ namespace UI {
 		}
 
 		public void UpdateParryBarUI() {
-			if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) {
-				parryBarSlider.gameObject.SetActive(true);
-			}
+			if (!GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
+			parryBarSlider.gameObject.SetActive(true);
 		}
 
 		public void UpdateScratchCardUI() {
