@@ -20,7 +20,8 @@ namespace Player {
 		Molotov,
 		ParryBar,
 		ParryShield,
-		ParryDeflect
+		ParryDeflect,
+		CursedSword
 		
 	}
 

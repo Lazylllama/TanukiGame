@@ -183,7 +183,10 @@ namespace Player {
 			InputHandler.Instance.Rumble(0.5f, 0.5f, 0.1f);
 			CameraManager.Instance.ShakeCamera(0.8f, CameraManager.CameraShakeType.Bounce);
 
-			var playerDamage = GameManager.Instance.PlayerStats.Get(Stat.MeleeDamage, slashDamage);
+			var playerDamage = GameManager.Instance.PlayerStats.Get(Stat.MeleeDamage, slashDamage) *
+			                   (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.CursedSword)
+				                    ? PlayerCombatUpgrades.CursedSwordDamageMultiplier()
+				                    : 1);
 			foreach (var enemy in enemies) {
 				enemy.GetComponent<EnemyHealth>().ChangeHealth(-playerDamage);
 				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);

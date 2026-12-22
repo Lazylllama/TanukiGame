@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cb3ebce1af68644f8ad18b53af27c83, type: 3}
+  m_Name: CursedSword
+  m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
+  cardName: Cursed Sword
+  cardDescription: 'A spriit will imbue your sword will a curse. Sometimes your sword will deal more and sometimes less damage. '
+  cardHoloDescription: 
+  cardImage: {fileID: 0}
+  cardType: 0
+  statModifiers: []
+  statHoloModifiers: []
+  upgradeEnum: 4
+  oneInEveryHolo: 100
+  rerollCost: 0

@@ -77,5 +77,10 @@ namespace Player.Combat {
 			var rotation = Quaternion.Euler(0, 0, angle);
 			projectileObject.transform.rotation = Quaternion.Euler(rotation.eulerAngles);
 		}
+
+		public static float CursedSwordDamageMultiplier() {
+			var multiplier = Random.Range(0, 3);
+			return multiplier;
+		}
 	}
 }
