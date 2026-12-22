@@ -159,8 +159,7 @@ namespace Logic {
 			busy = false;
 			if (PlayerController.Instance) PlayerController.Instance.MovementDisabled = false;
 		}
-
-
+		
 		private void TestTransition()        => TransitionToScene("PreGameScene", () => { });
 		private void TestTransitionReverse() => TweenProgress(false, coverTime);
 	}

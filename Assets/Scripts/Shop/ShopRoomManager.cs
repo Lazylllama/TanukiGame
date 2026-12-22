@@ -12,7 +12,6 @@ namespace Shop {
 		[SerializeField] private CardData[] rawAllUpgrades;
 		private                  CardData[] unlockableUpgrades;
 
-
 		private void Start() {
 			var userUpgrades = GameManager.Instance.PlayerStats.GetAllUpgrades();
 			unlockableUpgrades = rawAllUpgrades.Where(upgrade => !userUpgrades.Contains(upgrade.UpgradeEnum)).ToArray();

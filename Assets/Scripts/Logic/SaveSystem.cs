@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Player;
 using UnityEngine;
 
 namespace Logic {
@@ -67,21 +68,32 @@ namespace Logic {
 
 	public static class Progression {
 		//? Make higher = more xp need for level up
-		private const float XpScale = 500f;
+		private const float XpScale           = 500f;
+		private const float ExpPerEnemyHealth = 500f;
 
 		public static int Level       => LevelFromXp(SaveSystem.Data.totalXp);
 		public static int SkillPoints => Level - 1 - SaveSystem.Data.unlockedSkills.Count;
 
-		public static  int LevelFromXp(float xp)    => Mathf.FloorToInt(Mathf.Sqrt(xp / XpScale)) + 1;
-		public static  int XpForLevel(int    level) => Mathf.RoundToInt(XpScale * (level - 1) * (level - 1));
+		public static int LevelFromXp(float xp)    => Mathf.FloorToInt(Mathf.Sqrt(xp / XpScale)) + 1;
+		public static int XpForLevel(int    level) => Mathf.RoundToInt(XpScale * (level - 1) * (level - 1));
 		public static int SkillLevel(string id)    => SaveSystem.Data.unlockedSkills.Count(s => s == id);
 
-
-		public static void AddXp(float xp) {
-			if (GameManager.Instance) GameManager.Instance.GameData.GainExperience(Mathf.RoundToInt(xp));
-			SaveSystem.Data.totalXp += Mathf.RoundToInt(xp);
-			SaveSystem.Save();
+		public static float LevelProgress(float exp) {
+			var level = LevelFromXp(exp);
+			var start = XpForLevel(level);
+			return (exp - start) / (XpForLevel(level + 1) - start);
 		}
+
+		// should only be called by game summary
+		private static int AddXp(float xp) {
+			var gained = Mathf.RoundToInt(xp);
+			SaveSystem.Data.totalXp += gained;
+			SaveSystem.Save();
+			return gained;
+		}
+
+		public static int AddExpPlayerDamage(float damage) =>
+			AddXp(GameManager.Instance.PlayerStats.Get(Stat.XpGain, ExpPerEnemyHealth * damage));
 
 		public static bool TryUnlockSkill(string id, int maxLevel) {
 			if (SkillPoints <= 0 || SkillLevel(id) >= maxLevel) return false;

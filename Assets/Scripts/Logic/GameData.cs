@@ -71,12 +71,8 @@ namespace Logic {
 			unlockedCards.Add(cardData);
 		}
 
-		public void DealDamage(float damage, bool isThrowDamage) {
+		public void DealDamage(float damage) {
 			if (!GameManager.Instance.inRoom) return;
-			damage = GameManager.Instance.PlayerStats.Get(
-			                                              isThrowDamage ? Stat.ThrowDamage : Stat.MeleeDamage,
-			                                              damage
-			                                             );
 			GameStats[currentRoom].roomData.totalDamageDealt += damage;
 		}
 

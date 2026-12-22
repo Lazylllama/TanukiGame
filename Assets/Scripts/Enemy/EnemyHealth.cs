@@ -46,6 +46,7 @@ namespace Enemy {
 
 		public void ChangeHealth(float difference) {
 			if (IsDead) return;
+			if (difference < 0f) GameManager.Instance.GameData.DealDamage(-difference);
 			currentEnemyHealth += difference;
 
 			if (difference < 0f && damageIndicatorPrefab)

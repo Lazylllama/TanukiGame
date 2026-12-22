@@ -29,7 +29,6 @@ namespace Logic {
 		[SerializeField] private RngTables     rngTables;
 		[SerializeField] public  int           defaultHearts           = 3;
 		[SerializeField] public  float         invulnerabilityDuration = 0.5f;
-		[SerializeField] private int           xpPerEnemyHealth        = 10;
 		[SerializeField] private bool          useDeathShatter;
 		[SerializeField] private int           rerollsPerRoom;
 		[SerializeField] private int           maxExtraRerolls;
@@ -82,7 +81,6 @@ namespace Logic {
 		#region Functions
 
 		//? game state
-		[ContextMenu("Loose")]
 		private void LooseGame() {
 			dead = true;
 
@@ -113,6 +111,9 @@ namespace Logic {
 		}
 
 		//? player health
+		[ContextMenu("Damage Player")]
+		public void DebugDamagePlayer() => DamagePlayer(100f, "Orbital cannon type shit");
+
 		public void DamagePlayer(float damage, string source = "Unknown") {
 			if (IsInvulnerable || dead || (SceneTransition.Instance && SceneTransition.Instance.Busy)) return;
 			if (shieldActive) {
@@ -140,9 +141,7 @@ namespace Logic {
 			cardCount = 0;
 			GameUIManager.Instance.UpdateScratchCardUI();
 			SceneTransition.Instance.TransitionToScene("RoomSelectorScene",
-			                                           () => {
-				                                           inRoom = true;
-			                                           });
+			                                           () => { inRoom = true; });
 		}
 
 		public void FinishRoom() {
@@ -154,7 +153,7 @@ namespace Logic {
 				ScratchCard.Instance.ShowScratchCard(FinishRoom);
 				return;
 			}*/
-			
+
 			rerollAmount += RerollRewardHandler();
 			GameUIManager.Instance.UpdateRerollUI();
 
@@ -172,7 +171,6 @@ namespace Logic {
 		#endregion
 
 		//? handlers
-
 		private int RerollRewardHandler() {
 			var flatRerollsToGive  = rerollsPerRoom;
 			var extraRerollsToGive = UnityEngine.Random.Range(1, maxExtraRerolls);
@@ -186,7 +184,7 @@ namespace Logic {
 		}
 
 		public void OnEnemyDeath(float enemyMaxHealth) {
-			//Progression.AddXp(Mathf.RoundToInt(PlayerStats.Get(Stat.XpGain, xpPerEnemyHealth * enemyMaxHealth)));
+			// EXP is added when game ends; see summary manager
 			if (RoomController.Instance) RoomController.Instance.OnEnemyDeath();
 		}
 
