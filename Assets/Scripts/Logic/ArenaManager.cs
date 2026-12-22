@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Enemy;
 using Logic;
 using UnityEngine;
@@ -21,15 +22,18 @@ public class ArenaManager : MonoBehaviour {
 	}
 
 	private void SpawnEnemies() {
-		var chosenFlyingEnemyPositions = new Transform[] { };
+		var chosenFlyingEnemyPositions = new List<Transform>();
 		for (var i = 0; i < 2; i++) {
-			chosenFlyingEnemyPositions[i] =
-				flyingEnemySpawnPositions[Random.Range(0, flyingEnemySpawnPositions.Length)].transform;
+			chosenFlyingEnemyPositions.Add(
+			                               flyingEnemySpawnPositions[Random.Range(0, flyingEnemySpawnPositions.Length)]
+				                               .transform);
 			while (true) {
 				if (i == 1 && chosenFlyingEnemyPositions[i].transform.position ==
 				    chosenFlyingEnemyPositions[0].transform.position) {
 					chosenFlyingEnemyPositions[i] =
 						flyingEnemySpawnPositions[Random.Range(0, flyingEnemySpawnPositions.Length)].transform;
+				} else {
+					break;
 				}
 			}
 		}

@@ -281,54 +281,6 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 2605474239605505734, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
   m_PrefabInstance: {fileID: 2841414791467691585}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &82150539
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 82150541}
-  - component: {fileID: 82150540}
-  m_Layer: 0
-  m_Name: ArenaManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &82150540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 82150539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5dd503447438df498ec26ecbd660879, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ArenaManager
-  flyingEnemies: []
-  groundedEnemies: []
-  flyingEnemySpawnPositions: []
-  groundedEnemySpawnPositions: []
---- !u!4 &82150541
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 82150539}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.09477, y: 4.70492, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &157736411
 GameObject:
   m_ObjectHideFlags: 8
@@ -19969,6 +19921,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &804637071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 804637072}
+  m_Layer: 0
+  m_Name: FlyingEnemySpawnPos (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &804637072
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804637071}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.14, y: 11.83, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &894180120
 GameObject:
   m_ObjectHideFlags: 0
@@ -20098,6 +20081,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4212467576766030725, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
   m_PrefabInstance: {fileID: 2841414791467691585}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1114491404
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1114491405}
+  m_Layer: 0
+  m_Name: FlyingEnemySpawnPos (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1114491405
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114491404}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 15.34, y: 12.02, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1190427932
 GameObject:
   m_ObjectHideFlags: 0
@@ -20470,6 +20484,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb39998130d0d424eb3a70cb802a7cfa, type: 3}
+--- !u!1 &1421500059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1421500060}
+  m_Layer: 0
+  m_Name: FlyingEnemySpawnPos (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1421500060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1421500059}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 14.77, y: 4.63, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &1424120716 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 5318338687408810350, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
@@ -20518,6 +20563,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 756887938}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1484081801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1484081802}
+  m_Layer: 0
+  m_Name: FlyingEnemySpawnPos (0)
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1484081802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484081801}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -16.75, y: 4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1505864788
@@ -20862,6 +20938,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1abacfba075e9704ea83b040884e1f9d, type: 3}
+--- !u!1 &1680674248
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1680674249}
+  m_Layer: 0
+  m_Name: FlyingEnemySpawnPos (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1680674249
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1680674248}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -17.76, y: 12.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1720069109
 GameObject:
   m_ObjectHideFlags: 0
@@ -22475,6 +22582,95 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
+--- !u!1001 &7790291774083855210
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 780143866779829688, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_Name
+      value: ArenaManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.09477
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.70492
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3234016015566364603, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: flyingEnemies.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: 'flyingEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2947608490742940785, guid: 78d7c533a48c8714eafce8bcdcb8e784, type: 3}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: flyingEnemySpawnPositions.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: 'flyingEnemySpawnPositions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1484081801}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: 'flyingEnemySpawnPositions.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1421500059}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: 'flyingEnemySpawnPositions.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1114491404}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: 'flyingEnemySpawnPositions.Array.data[3]'
+      value: 
+      objectReference: {fileID: 804637071}
+    - target: {fileID: 7674158665849405192, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
+      propertyPath: 'flyingEnemySpawnPositions.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1680674248}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b7e0854e9e275f540b364d06661fb437, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -22485,7 +22681,7 @@ SceneRoots:
   - {fileID: 4031720703594700218}
   - {fileID: 1663254075}
   - {fileID: 62456566}
-  - {fileID: 82150541}
+  - {fileID: 7790291774083855210}
   - {fileID: 1215143649}
   - {fileID: 755354824}
   - {fileID: 2033222726}
@@ -22502,3 +22698,8 @@ SceneRoots:
   - {fileID: 1606951630}
   - {fileID: 1852157709}
   - {fileID: 1475178570}
+  - {fileID: 1484081802}
+  - {fileID: 1421500060}
+  - {fileID: 1114491405}
+  - {fileID: 804637072}
+  - {fileID: 1680674249}
