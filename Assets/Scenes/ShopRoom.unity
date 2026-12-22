@@ -16359,17 +16359,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeepOnLoad
   checkForDuplicates: 1
---- !u!114 &2068138573 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2634086881203651437, guid: 221c6a15ef91d864892b1fdb041e999b, type: 3}
-  m_PrefabInstance: {fileID: 8488937529223775080}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1c82ba2274890845948f6796be0ced6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1001 &744802725483868718
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17258,61 +17247,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3012301408209917070, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 2068138573}
     - target: {fileID: 6287834683924490722, guid: bd512734c630028409ae612406cbcacd, type: 3}
       propertyPath: m_Name
       value: Shop Canvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 6917283881266521422, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6917283881266521422, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6917283881266521422, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6917283881266521422, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6917283881266521422, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6917283881266521422, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8304480003028518118, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8304480003028518118, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8304480003028518118, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8304480003028518118, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8304480003028518118, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8304480003028518118, guid: bd512734c630028409ae612406cbcacd, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

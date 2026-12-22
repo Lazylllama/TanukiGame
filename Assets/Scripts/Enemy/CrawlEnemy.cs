@@ -20,9 +20,9 @@ public class CrawlEnemy : MonoBehaviour {
 			Vector2.MoveTowards(transform.position, waypoints[nextWaypoint].transform.position, moveSpeed);
 
 		if (!(distanceToWaypoint < 0.2f)) return;
-		var currentRotation = transform.eulerAngles;
+		/*var currentRotation = transform.eulerAngles;
 		currentRotation.z     += waypoints[nextWaypoint].transform.rotation.eulerAngles.z;
-		transform.eulerAngles =  currentRotation;
+		transform.eulerAngles =  currentRotation;*/
 		ChooseNextWaypoint();
 	}
 
@@ -32,11 +32,10 @@ public class CrawlEnemy : MonoBehaviour {
 		if (nextWaypoint >= waypoints.Length) nextWaypoint = 0;
 	}
 
-	private void OnCollisionEnter2D(Collision2D other) {
+	private void OnTriggerEnter2D(Collider2D other) {
 		if (!other.gameObject.CompareTag("Player")) return;
 		Lib.Combat.CollisionDamage();
 		
-		// run on player to avoid enemy dying mid routine
 		other.gameObject.GetComponent<PlayerController>()
 		     .StartCoroutine(Lib.Combat.PreformedKnockback(other.gameObject.GetComponent<Rigidbody2D>(),
 		                                                   other.gameObject,
