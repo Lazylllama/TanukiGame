@@ -196,7 +196,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4096
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -248,6 +248,7 @@ MonoBehaviour:
       Data3: 678044859
       Data4: 481268165
     Path: event:/Enemies/EnemyHit
+  currentEnemyHealth: 0
 --- !u!114 &4777245734712846369
 MonoBehaviour:
   m_ObjectHideFlags: 0
