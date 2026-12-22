@@ -29,6 +29,8 @@ namespace Enemy {
 			var spawnLocation = new Vector3(transform.position.x - spawnLocationOffsetX, transform.position.y, 0);
 			var spawnedEnemy = Instantiate(enemyData.GetEnemyPrefab(enemyType),
 			                               spawnLocation, Quaternion.identity);
+			
+			
 		}
 
 		private void Start() {

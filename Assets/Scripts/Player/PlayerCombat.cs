@@ -3,6 +3,7 @@ using System.Collections;
 using Enemy;
 using FMODUnity;
 using Logic;
+using Player.Combat;
 using UI;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -182,7 +183,10 @@ namespace Player {
 			InputHandler.Instance.Rumble(0.5f, 0.5f, 0.1f);
 			CameraManager.Instance.ShakeCamera(0.8f, CameraManager.CameraShakeType.Bounce);
 
-			var playerDamage = GameManager.Instance.PlayerStats.Get(Stat.MeleeDamage, slashDamage);
+			var playerDamage = GameManager.Instance.PlayerStats.Get(Stat.MeleeDamage, slashDamage) *
+			                   (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.CursedSword)
+				                    ? PlayerCombatUpgrades.CursedSwordDamageMultiplier()
+				                    : 1);
 			foreach (var enemy in enemies) {
 				enemy.GetComponent<EnemyHealth>().ChangeHealth(-playerDamage);
 				var knockbackDirection = Mathf.Sign(enemy.transform.position.x - transform.position.x);
@@ -198,7 +202,7 @@ namespace Player {
 		private void ActivateParryBar() {
 			if (!Mathf.Approximately(GameUIManager.Instance.parryBarSlider.value, 1) ||
 			    !GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
-			StartCoroutine(Combat.PlayerCombatUpgrades.ParryBarActivate());
+			StartCoroutine(PlayerCombatUpgrades.ParryBarActivate());
 		}
 
 		private void UpdateAim() {
@@ -289,7 +293,8 @@ namespace Player {
 				foreach (var parriedCollider in parriedColliders) {
 					if (parriedCollider.GetComponent<IParriable>() == null) continue;
 					if (parriedColliders.Length                    <= 0) continue;
-					if (!IsParryBarActive) GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
+					if (!IsParryBarActive && GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar))
+						GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
 
 					GameManager.Instance.GameData.Parry();
 					CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);

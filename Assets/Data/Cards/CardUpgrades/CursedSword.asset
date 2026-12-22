@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2cb3ebce1af68644f8ad18b53af27c83, type: 3}
-  m_Name: CardData
+  m_Name: CursedSword
   m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
-  cardName: 
-  cardDescription: 
+  cardName: Cursed Sword
+  cardDescription: 'A spriit will imbue your sword will a curse. Sometimes your sword will deal more and sometimes less damage. '
   cardHoloDescription: 
   cardImage: {fileID: 0}
   cardType: 0
   statModifiers: []
   statHoloModifiers: []
-  upgradeEnum: 0
+  upgradeEnum: 4
   oneInEveryHolo: 100
   rerollCost: 0

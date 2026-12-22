@@ -3,6 +3,7 @@ using Effects;
 using FMODUnity;
 using Logic;
 using Player;
+using Room;
 using UnityEngine;
 
 namespace Enemy {
@@ -22,12 +23,16 @@ namespace Enemy {
 		private float                 flash;
 
 		public  bool  IsDead => currentEnemyHealth <= 0;
-		private float currentEnemyHealth;
+		public float currentEnemyHealth;
 
 		private void Awake() {
 			currentEnemyHealth = maxEnemyHealth;
 			spriteRenderers    = GetComponentsInChildren<SpriteRenderer>();
 			propertyBlock      = new MaterialPropertyBlock();
+		}
+
+		private void Start() {
+			HealthDifficultyScale(GameManager.Instance.CurrentRoomConfiguration);
 		}
 
 		private void Update() {
@@ -70,6 +75,17 @@ namespace Enemy {
 			}
 
 			if (currentEnemyHealth > maxEnemyHealth) currentEnemyHealth = maxEnemyHealth;
+		}
+
+		public void HealthDifficultyScale(RoomConfigurationData roomConfig) {
+			var healthMultiplier = roomConfig.difficulty switch {
+				RoomDifficulty.Easy   => 1,
+				RoomDifficulty.Medium => 2,
+				RoomDifficulty.Hard   => 3,
+				_                     => throw new ArgumentOutOfRangeException()
+			};
+			maxEnemyHealth     *= healthMultiplier;
+			currentEnemyHealth =  maxEnemyHealth;
 		}
 	}
 }

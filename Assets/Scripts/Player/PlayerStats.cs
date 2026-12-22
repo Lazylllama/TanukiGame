@@ -19,7 +19,9 @@ namespace Player {
 	public enum Upgrade {
 		Molotov,
 		ParryBar,
-		ParryShield
+		ParryShield,
+		ParryDeflect,
+		CursedSword
 		
 	}
 
