@@ -1,5 +1,8 @@
+using System;
+using Enemy;
 using Logic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class ArenaManager : MonoBehaviour {
 	[Header("Enemy/SpawnPositions")]
@@ -13,12 +16,29 @@ public class ArenaManager : MonoBehaviour {
 	private float currentEnemyHealthMultiplier =>
 		enemyHealthMultiplierIncrement * GameManager.Instance.GameData.challengesCompleted;
 
+	private void Start() {
+		SpawnEnemies();
+	}
+
 	private void SpawnEnemies() {
-		Transform[] chosenFlyingEnemyPositions;
+		var chosenFlyingEnemyPositions = new Transform[] { };
 		for (var i = 0; i < 2; i++) {
-			/*
 			chosenFlyingEnemyPositions[i] =
-				flyingEnemySpawnPositions[Random.Range(0, flyingEnemySpawnPositions.Length)];*/
+				flyingEnemySpawnPositions[Random.Range(0, flyingEnemySpawnPositions.Length)].transform;
+			while (true) {
+				if (i == 1 && chosenFlyingEnemyPositions[i].transform.position ==
+				    chosenFlyingEnemyPositions[0].transform.position) {
+					chosenFlyingEnemyPositions[i] =
+						flyingEnemySpawnPositions[Random.Range(0, flyingEnemySpawnPositions.Length)].transform;
+				}
+			}
+		}
+
+		foreach (var position in chosenFlyingEnemyPositions) {
+			var chosenFlyingEnemy = flyingEnemies[Random.Range(0, flyingEnemies.Length)];
+			var spawnedFlyingEnemy =
+				Instantiate(chosenFlyingEnemy, position.position, Quaternion.identity);
+			spawnedFlyingEnemy.GetComponent<EnemyHealth>().currentEnemyHealth *= currentEnemyHealthMultiplier;
 		}
 	}
 }

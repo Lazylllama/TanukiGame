@@ -23,7 +23,7 @@ namespace Enemy {
 		private float                 flash;
 
 		public  bool  IsDead => currentEnemyHealth <= 0;
-		private float currentEnemyHealth;
+		public float currentEnemyHealth;
 
 		private void Awake() {
 			currentEnemyHealth = maxEnemyHealth;
