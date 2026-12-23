@@ -17333,6 +17333,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 55068195685248672, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
+      propertyPath: rawAllUpgrades.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 55068195685248672, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
+      propertyPath: 'rawAllUpgrades.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 03a9a3fb17b00864a96c4e7d6a40724f, type: 2}
+    - target: {fileID: 55068195685248672, guid: dfa6be5444cbda247a4ddc4c045028d3, type: 3}
       propertyPath: 'upgradeButtons.Array.data[0]'
       value: 
       objectReference: {fileID: 7442603604451568446}

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Enemy;
 using Logic;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Button = UnityEngine.UI.Button;
 using Random = UnityEngine.Random;
 
@@ -41,7 +40,7 @@ public class ArenaManager : MonoBehaviour {
 		GameManager.Instance.roomsUntilChallenge = 4;
 		GameManager.Instance.LoadRoom();
 	}
-	
+
 	private void StartChallenge() {
 		startButton.gameObject.SetActive(false);
 		challengeStarted = true;
