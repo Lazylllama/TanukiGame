@@ -20,6 +20,7 @@ namespace Room {
 		[SerializeField] private TextMeshProUGUI roomDescription;
 		[SerializeField] private RawImage        roomIcon;
 		[SerializeField] private TextMeshProUGUI rerollAmount;
+		[SerializeField] private TextMeshProUGUI roomsLeftUntilChallengeAmount;
 
 		[Header("Refs")]
 		public RoomConfigurationData selectedRoomConfiguration;
@@ -40,12 +41,14 @@ namespace Room {
 				selectedRoomConfiguration = roomConfigurations.Data.First(roomData => roomData.type == RoomType.Arena);
 			} else
 				selectedRoomConfiguration =
-					roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length - 1)]; // make the arena filter better
+					roomConfigurations.Data
+						[Random.Range(0, roomConfigurations.Data.Length - 1)]; // make the arena filter better
 
-			roomName.text        = selectedRoomConfiguration.name;
-			roomDescription.text = selectedRoomConfiguration.description;
-			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
-			rerollAmount.text    = GameManager.Instance.rerollAmount.ToString();
+			roomName.text                      = selectedRoomConfiguration.name;
+			roomDescription.text               = selectedRoomConfiguration.description;
+			roomIcon.texture                   = selectedRoomConfiguration.roomIcon;
+			rerollAmount.text                  = GameManager.Instance.rerollAmount.ToString();
+			roomsLeftUntilChallengeAmount.text = "Rooms left until the challenge: " +GameManager.Instance.roomsUntilChallenge;
 			GameUIManager.Instance.uiCanvas.gameObject.SetActive(false);
 		}
 
@@ -63,7 +66,7 @@ namespace Room {
 		}
 
 		public void OnStartGame() {
-			if (selectedRoomConfiguration.type != RoomType.Shop) {
+			if (selectedRoomConfiguration.specificUI == null) {
 				void OnTransitionComplete() {
 					{
 						var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
