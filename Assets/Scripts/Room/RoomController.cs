@@ -29,8 +29,9 @@ namespace Room {
 		private void Awake() {
 			if (GameManager.Instance.roomsUntilChallenge == 0) {
 				selectedRoomConfiguration = roomConfigurations.Data.First(roomData => roomData.type == RoomType.Arena);
-			}
-			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
+			} else
+				selectedRoomConfiguration =
+					roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length - 1)];
 
 			if (Instance != null && Instance != this) {
 				Destroy(gameObject);

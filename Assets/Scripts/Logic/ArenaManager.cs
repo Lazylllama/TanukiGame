@@ -41,7 +41,7 @@ public class ArenaManager : MonoBehaviour {
 		GameManager.Instance.roomsUntilChallenge = 4;
 		GameManager.Instance.LoadRoom();
 	}
-
+	
 	private void StartChallenge() {
 		startButton.gameObject.SetActive(false);
 		challengeStarted = true;
