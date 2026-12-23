@@ -35,6 +35,11 @@ public class ArenaManager : MonoBehaviour {
 	}
 
 	private void Update() {
+		if (FindAnyObjectByType<EnemyHealth>() || !challengeStarted) return;
+		challengeCompleted = true;
+		GameManager.Instance.GameData.challengesCompleted++;
+		GameManager.Instance.roomsUntilChallenge = 4;
+		GameManager.Instance.LoadRoom();
 	}
 
 	private void StartChallenge() {

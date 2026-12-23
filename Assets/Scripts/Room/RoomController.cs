@@ -27,6 +27,9 @@ namespace Room {
 
 
 		private void Awake() {
+			if (GameManager.Instance.roomsUntilChallenge == 0) {
+				selectedRoomConfiguration = roomConfigurations.Data.First(roomData => roomData.type == RoomType.Arena);
+			}
 			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
 
 			if (Instance != null && Instance != this) {
@@ -48,6 +51,8 @@ namespace Room {
 		public void OnRoomReroll() {
 			if (GameManager.Instance.rerollAmount <= 0) return;
 			GameManager.Instance.rerollAmount--;
+			var selectedRoomConfigurationData = new RoomConfigurationData();
+
 			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
 
 			roomName.text        = selectedRoomConfiguration.name;

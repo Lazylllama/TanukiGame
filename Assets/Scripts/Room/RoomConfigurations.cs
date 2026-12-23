@@ -24,7 +24,8 @@ namespace Room {
 	public enum RoomType {
 		Parkour,
 		Combat,
-		Shop
+		Shop,
+		Arena
 	}
 
 	[Serializable]

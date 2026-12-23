@@ -67,3 +67,12 @@ MonoBehaviour:
     difficulty: 0
     type: 1
     secondLimit: 60
+  - name: Arena room
+    description: Are you ready for this?
+    roomIcon: {fileID: 2800000, guid: 13db48505bd09464ea4a06ceb45b8429, type: 3}
+    levelPrefab: {fileID: 1998210121375060797, guid: 2c660b7bb646a964289968dc61fcf117, type: 3}
+    specificManager: {fileID: 0}
+    specificUI: {fileID: 2947229244553006829, guid: 6396179a02eecf94d87a4e2692fd59d0, type: 3}
+    difficulty: 0
+    type: 3
+    secondLimit: 60

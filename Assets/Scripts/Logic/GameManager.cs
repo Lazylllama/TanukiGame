@@ -32,6 +32,7 @@ namespace Logic {
 		[SerializeField] private bool          useDeathShatter;
 		[SerializeField] private int           rerollsPerRoom;
 		[SerializeField] private int           maxExtraRerolls;
+		[SerializeField] public  int           roomsUntilChallenge = 4;
 
 		// state
 		public  bool  inRoom, dead;
@@ -154,6 +155,7 @@ namespace Logic {
 				return;
 			}*/
 
+			roomsUntilChallenge--;
 			rerollAmount += RerollRewardHandler();
 			GameUIManager.Instance.UpdateRerollUI();
 
