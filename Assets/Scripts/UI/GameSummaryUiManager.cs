@@ -28,11 +28,28 @@ namespace UI {
 		[SerializeField] private float           progressBarWidth;
 		[SerializeField] private TextMeshProUGUI oldLvlText, nextLvlText;
 
+		private RoomData gameDataStats;
+		private int      roomsCleared, oldXp, gained;
+
+
 		private void Start() {
-			var gameDataStats = GameManager.Instance.GameData.GetStats();
-			var roomsCleared  = GameManager.Instance.GameData.currentRoom;
-			var oldXp         = SaveSystem.Data.totalXp;
-			var gained        = Progression.AddExpPlayerDamage(gameDataStats.totalDamageDealt);
+			if (GameManager.Instance) {
+				gameDataStats = GameManager.Instance.GameData.GetStats();
+				roomsCleared  = GameManager.Instance.GameData.currentRoom;
+				oldXp         = SaveSystem.Data.totalXp;
+				gained        = Progression.AddExpPlayerDamage(gameDataStats.totalDamageDealt);
+			} else {
+				gameDataStats = new RoomData {
+					totalDamageDealt = 523f,
+					totalDamageTaken = 7f,
+					totalParries     = 43
+				};
+
+				roomsCleared = 5;
+
+				oldXp  = 5334;
+				gained = 92353;
+			}
 
 
 			//* Receipt
@@ -41,7 +58,7 @@ namespace UI {
 			totalChipsText.text     = "0x";
 			incomingDamageText.text = gameDataStats.totalDamageTaken.ToString(CultureInfo.InvariantCulture);
 			outgoingDamageText.text = gameDataStats.totalDamageDealt.ToString(CultureInfo.InvariantCulture);
-			killedByText.text       = GameManager.Instance.GameData.deathReason;
+			killedByText.text       = GameManager.Instance ? GameManager.Instance.GameData.deathReason : "Something";
 
 			//* Right Col
 			roomDescText.text = $"you only made it to room {roomsCleared + 1}?";
@@ -57,10 +74,10 @@ namespace UI {
 			Progression.AddExpPlayerDamage(damage);
 		}
 
-		private void TweenCurrentProgress(float from, float target, float duration) {
+		private void TweenCurrentProgress(float from, float target, float duration, bool alternativeEase = false) {
 			LeanTween.cancel(currentExp.gameObject);
 			LeanTween.value(currentExp.gameObject, from, target, duration)
-			         .setEase(LeanTweenType.easeInOutSine)
+			         .setEase(alternativeEase ? LeanTweenType.easeOutCubic : LeanTweenType.easeOutSine)
 			         .setOnUpdate(value => SetWidth(currentExp, value))
 			         .setIgnoreTimeScale(true);
 		}
@@ -68,7 +85,7 @@ namespace UI {
 		private void TweenPreviousProgress(float from, float target, float duration) {
 			LeanTween.cancel(previousExp.gameObject);
 			LeanTween.value(previousExp.gameObject, from, target, duration)
-			         .setEase(LeanTweenType.easeInOutSine)
+			         .setEase(LeanTweenType.easeOutSine)
 			         .setOnUpdate(value => SetWidth(previousExp, value))
 			         .setIgnoreTimeScale(true);
 		}
@@ -79,15 +96,16 @@ namespace UI {
 			var newLevel = Progression.LevelFromXp(newXp);
 
 			SetLevelLabels(level);
-			UpdateXpText(3.5f, gained);
+			UpdateXpText(3.3f + ((newLevel - level) * 0.7f), gained);
 
 			yield return new WaitForSecondsRealtime(0.5f);
 			TweenPreviousProgress(0f, Progression.LevelProgress(oldXp) * progressBarWidth, 1f);
+			TweenCurrentProgress(0f, Progression.LevelProgress(oldXp)  * progressBarWidth, 1f);
 			yield return new WaitForSecondsRealtime(1f);
 
 			for (; level < newLevel; level++) {
-				TweenCurrentProgress(0f, progressBarWidth, 0.6f);
-				yield return new WaitForSecondsRealtime(0.6f);
+				TweenCurrentProgress(0f, progressBarWidth, 0.6f, true);
+				yield return new WaitForSecondsRealtime(0.5f);
 
 				SetLevelLabels(level + 1);
 				Lib.Feel.Punch(oldLvlText.transform, Vector3.one, 0.3f);
@@ -96,7 +114,8 @@ namespace UI {
 				yield return new WaitForSecondsRealtime(0.2f);
 			}
 
-			TweenCurrentProgress(0f, Progression.LevelProgress(newXp) * progressBarWidth, 1f);
+			TweenCurrentProgress(Progression.LevelProgress(oldXp) * progressBarWidth,
+			                     Progression.LevelProgress(newXp) * progressBarWidth, 1f);
 		}
 
 		private void SetLevelLabels(int level) {
@@ -112,7 +131,7 @@ namespace UI {
 			LeanTween.value(gameObject, 0f, newXp, duration) // tween lives on the manager, not the text
 			         .setEase(LeanTweenType.easeInOutSine)
 			         .setOnUpdate((float value) => expEarnedText.text = $"EXP Earned +{value:N0}")
-			         .setOnComplete(() => Lib.Feel.Punch(expEarnedText.transform, Vector3.one, 0.25f))
+			         .setOnComplete(() => Lib.Feel.Punch(expEarnedText.transform, Vector3.one, 0.15f))
 			         .setIgnoreTimeScale(true);
 		}
 	}
