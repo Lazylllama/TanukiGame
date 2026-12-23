@@ -14,8 +14,9 @@ namespace Effects {
 
 		private void Play(float damage) {
 			var text = GetComponent<TextMeshPro>();
-			text.text = Mathf.RoundToInt(damage).ToString();
+			text.text = damage.ToString();
 
+			;
 			Lib.Feel.Punch(transform, transform.localScale, 0.6f, 0.25f);
 			LeanTween.moveY(gameObject, transform.position.y + riseHeight, lifeTime).setEaseOutQuad();
 			LeanTween.value(gameObject, 1f, 0f, lifeTime * 0.4f)

@@ -27,12 +27,6 @@ namespace Room {
 
 
 		private void Awake() {
-			if (GameManager.Instance.roomsUntilChallenge == 0) {
-				selectedRoomConfiguration = roomConfigurations.Data.First(roomData => roomData.type == RoomType.Arena);
-			} else
-				selectedRoomConfiguration =
-					roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length - 1)];
-
 			if (Instance != null && Instance != this) {
 				Destroy(gameObject);
 				return;
@@ -42,6 +36,12 @@ namespace Room {
 		}
 
 		private void Start() {
+			if (GameManager.Instance.roomsUntilChallenge == 0) {
+				selectedRoomConfiguration = roomConfigurations.Data.First(roomData => roomData.type == RoomType.Arena);
+			} else
+				selectedRoomConfiguration =
+					roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length - 1)]; // make the arena filter better
+
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
 			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
@@ -50,11 +50,11 @@ namespace Room {
 		}
 
 		public void OnRoomReroll() {
-			if (GameManager.Instance.rerollAmount <= 0) return;
+			if (GameManager.Instance.rerollAmount <= 0 || GameManager.Instance.roomsUntilChallenge == 0) return;
 			GameManager.Instance.rerollAmount--;
-			var selectedRoomConfigurationData = new RoomConfigurationData();
 
-			selectedRoomConfiguration = roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length)];
+			selectedRoomConfiguration =
+				roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length - 1)];
 
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
