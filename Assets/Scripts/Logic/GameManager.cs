@@ -98,8 +98,8 @@ namespace Logic {
 					                                           PlayerStats.OnStatsChanged += OnStatsChangedHandler;
 					                                           playerHealth = MaxHearts;
 					                                           cardCount = 0;
-					                                           GameUIManager.Instance
-					                                                        .UpdateScratchCardUI();
+					                                           /*GameUIManager.Instance
+					                                                        .UpdateScratchCardUI();*/
 
 					                                           KeepOnLoad.DestroyAll();
 					                                           PlayerController.Instance.transform
@@ -140,7 +140,7 @@ namespace Logic {
 		public void LoadRoom() {
 			if (dead) return;
 			cardCount = 0;
-			GameUIManager.Instance.UpdateScratchCardUI();
+			//GameUIManager.Instance.UpdateScratchCardUI();
 			SceneTransition.Instance.TransitionToScene("RoomSelectorScene",
 			                                           () => { inRoom = true; });
 		}

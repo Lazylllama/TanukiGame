@@ -63,7 +63,7 @@ namespace UI {
 			parryBarSlider.gameObject.SetActive(false);
 			UpdateHeartsUI(false);
 			UpdateRerollUI();
-			UpdateScratchCardUI();
+			//UpdateScratchCardUI();
 			ShowBanner("Training Grounds", 3f);
 		}
 
