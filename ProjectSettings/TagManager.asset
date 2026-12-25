@@ -20,7 +20,7 @@ TagManager:
   - Player
   - Enemy
   - Parriable
-  - ThrowObject
+  - SakeBottle
   - UI2
   - Platform
   - 
