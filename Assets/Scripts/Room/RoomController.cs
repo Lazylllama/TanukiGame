@@ -44,11 +44,12 @@ namespace Room {
 					roomConfigurations.Data
 						[Random.Range(0, roomConfigurations.Data.Length - 1)]; // make the arena filter better
 
-			roomName.text                      = selectedRoomConfiguration.name;
-			roomDescription.text               = selectedRoomConfiguration.description;
-			roomIcon.texture                   = selectedRoomConfiguration.roomIcon;
-			rerollAmount.text                  = GameManager.Instance.rerollAmount.ToString();
-			roomsLeftUntilChallengeAmount.text = "Rooms left until the challenge: " +GameManager.Instance.roomsUntilChallenge;
+			roomName.text        = selectedRoomConfiguration.name;
+			roomDescription.text = selectedRoomConfiguration.description;
+			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
+			rerollAmount.text    = GameManager.Instance.rerollAmount.ToString();
+			roomsLeftUntilChallengeAmount.text =
+				"Rooms left until the challenge: " + GameManager.Instance.roomsUntilChallenge;
 			GameUIManager.Instance.uiCanvas.gameObject.SetActive(false);
 		}
 
@@ -85,6 +86,19 @@ namespace Room {
 						GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
 						GameUIManager.Instance.UpdateRerollUI();
 						GameUIManager.Instance.UpdateParryBarUI();
+						
+						if (selectedRoomConfiguration.type != RoomType.Parkour) return;
+
+						selectedRoomRefs.roomDoor.UnlockDoor();
+						selectedRoomRefs.roomDoor.OnEnterDoor +=
+							() => {
+								GameManager.Instance.GameData
+								           .FinishRoom(selectedRoomConfiguration,
+								                       selectedRoomConfiguration
+									                       .secondLimit -
+								                       GameManager.Instance
+								                                  .roomTimeLeft);
+							};
 					}
 				}
 
@@ -104,7 +118,6 @@ namespace Room {
 				                                         selectedRoomConfiguration.secondLimit -
 				                                         GameManager.Instance.roomTimeLeft);
 				GameUIManager.Instance.ShowBanner("VICTORY");
-				//Debug.Log(JsonUtility.ToJson(GameManager.Instance.GameData.GetStats()));
 			}
 		}
 	}
