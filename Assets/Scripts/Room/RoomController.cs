@@ -86,7 +86,7 @@ namespace Room {
 						GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
 						GameUIManager.Instance.UpdateRerollUI();
 						GameUIManager.Instance.UpdateParryBarUI();
-						
+
 						if (selectedRoomConfiguration.type != RoomType.Parkour) return;
 
 						selectedRoomRefs.roomDoor.UnlockDoor();
@@ -111,14 +111,15 @@ namespace Room {
 			}
 		}
 
-		public void OnEnemyDeath() {
-			if (FindObjectsByType<EnemyHealth>().All(enemy => enemy.IsDead)) {
-				selectedRoomRefs.roomDoor.UnlockDoor();
-				GameManager.Instance.GameData.FinishRoom(selectedRoomConfiguration,
-				                                         selectedRoomConfiguration.secondLimit -
-				                                         GameManager.Instance.roomTimeLeft);
-				GameUIManager.Instance.ShowBanner("VICTORY");
-			}
+		public void OnEnemyDeath(Vector3 position) {
+			if (!FindObjectsByType<EnemyHealth>().All(enemy => enemy.IsDead)) return;
+
+			CameraManager.Instance.LastKill(position);
+			selectedRoomRefs.roomDoor.UnlockDoor();
+			GameManager.Instance.GameData.FinishRoom(selectedRoomConfiguration,
+			                                         selectedRoomConfiguration.secondLimit -
+			                                         GameManager.Instance.roomTimeLeft);
+			GameUIManager.Instance.ShowBanner("VICTORY", 0.7f);
 		}
 	}
 }

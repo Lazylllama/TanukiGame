@@ -185,9 +185,8 @@ namespace Logic {
 			return flatRerollsToGive + extraRerollsToGive;
 		}
 
-		public void OnEnemyDeath(float enemyMaxHealth) {
-			// EXP is added when game ends; see summary manager
-			if (RoomController.Instance) RoomController.Instance.OnEnemyDeath();
+		public void OnEnemyDeath(Vector3 enemyPosition) {
+			if (RoomController.Instance) RoomController.Instance.OnEnemyDeath(enemyPosition);
 		}
 
 		private void OnStatsChangedHandler(Stat stat) {

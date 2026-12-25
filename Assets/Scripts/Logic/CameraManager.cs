@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Player;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace Logic {
 
 		public static CameraManager Instance;
 
+		[SerializeField] private Camera uiCamera;
+
 		[Header("Fall/jump dampening")]
 		[SerializeField] private float fallPanAmount = 0.25f;
 		[SerializeField] private float fallPanTime = 0.35f;
@@ -18,17 +21,31 @@ namespace Logic {
 		[SerializeField] private float hurtPulseDuration = 0.5f;
 		[SerializeField] private float throwSlowmoSpeed = 6f;
 
+		[Header("Last Kill")]
+		[SerializeField] private float lastKillSlowestSpeed = 0.15f;
+		[SerializeField] private float lastKillDuration = 1.9f;
+		[SerializeField] private float lastKillZoom     = 0.75f;
+
+		[Header("Letterbox Bars")]
+		[SerializeField] private float letterboxBarHeight;
+		[SerializeField] private float         letterboxBarDuration;
+		[SerializeField] private RectTransform topLetterboxBar, bottomLetterboxBar;
+
+
 		public float fallSpeedDampingChangeThreshold = -15f;
 
 		private CinemachineCamera           currentCinemachineCamera;
 		private CinemachineCamera[]         allCinemachineCameras;
 		private CinemachinePositionComposer currentPositionComposer;
 
+		[Header("Impulse Source")]
 		[SerializeField] private CinemachineImpulseSource recoilImpulseSource;
 		[SerializeField] private CinemachineImpulseSource bounceImpulseSource;
 
+		[Header("Volumes")]
 		[SerializeField] private Volume hurtVolume;
 		[SerializeField] private Volume throwSlowmoVolume;
+		[SerializeField] private Volume lastKillVolume;
 
 		private float normPanYAmount;
 
@@ -129,6 +146,72 @@ namespace Logic {
 			LeanTween.value(hurtVolume.gameObject, 1f, 0f, hurtPulseDuration)
 			         .setOnUpdate((value) => hurtVolume.weight = value)
 			         .setEaseOutQuad();
+		}
+
+		public void LastKill(Vector3 position) => StartCoroutine(LastKillCoroutine(position));
+
+		public void SetLetterboxBars(bool enabled) {
+			if (!topLetterboxBar || !bottomLetterboxBar) {
+				Debug.Log("No letterbox bars assigned to CameraFXController.");
+				return;
+			}
+
+			LeanTween.cancel(topLetterboxBar.gameObject);
+			LeanTween.value(topLetterboxBar.gameObject, topLetterboxBar.sizeDelta.y, enabled ? letterboxBarHeight : 0f,
+			                letterboxBarDuration)
+			         .setIgnoreTimeScale(true)
+			         .setEaseInOutQuad()
+			         .setOnUpdate(value => topLetterboxBar.sizeDelta =
+				                               new Vector2(topLetterboxBar.sizeDelta.x, value));
+
+			LeanTween.cancel(bottomLetterboxBar.gameObject);
+			LeanTween.value(bottomLetterboxBar.gameObject, bottomLetterboxBar.sizeDelta.y,
+			                enabled ? letterboxBarHeight : 0f,
+			                letterboxBarDuration)
+			         .setIgnoreTimeScale(true)
+			         .setEaseInOutQuad()
+			         .setOnUpdate(value => bottomLetterboxBar.sizeDelta =
+				                               new Vector2(bottomLetterboxBar.sizeDelta.x, value));
+		}
+
+		#endregion
+
+		#region Coroutines
+
+		private IEnumerator LastKillCoroutine(Vector3 position) {
+			yield return new WaitUntil(() => Time.timeScale > 0f);
+
+			// dumb trick to make camera look at enemy :)
+			transform.position = position;
+
+			SetLetterboxBars(true);
+			uiCamera.enabled = false;
+
+			var normalSize   = currentCinemachineCamera.Lens.OrthographicSize;
+			var normalTarget = currentCinemachineCamera.Target;
+			var timer        = 0f;
+
+			while (timer < lastKillDuration) {
+				timer += Time.unscaledDeltaTime;
+				var t = timer / lastKillDuration;
+
+				Time.timeScale        = Mathf.Lerp(lastKillSlowestSpeed, 1f, t * t * t);
+				lastKillVolume.weight = Mathf.Lerp(1f,                   0f, t * t * t);
+
+				currentCinemachineCamera.Target.TrackingTarget = transform;
+				currentCinemachineCamera.Lens.OrthographicSize =
+					normalSize * Mathf.Lerp(1f, lastKillZoom, MathF.Sin(t * Mathf.PI));
+				yield return null;
+			}
+
+			lastKillVolume.weight = 0f;
+			Time.timeScale        = 1f;
+
+			uiCamera.enabled                               = true;
+			currentCinemachineCamera.Target                = normalTarget;
+			currentCinemachineCamera.Lens.OrthographicSize = normalSize;
+
+			SetLetterboxBars(false);
 		}
 
 		#endregion

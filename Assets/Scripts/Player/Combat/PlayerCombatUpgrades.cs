@@ -46,18 +46,13 @@ namespace Player.Combat {
 		}
 
 		public static IEnumerator MolotovDamage(EnemyHealth enemyHealth) {
-			const float tickDamage   = 0.2f;
-			const float tickInterval = 1.5f;
-			const int   tickAmount   = 3;
-			var         tickCounter  = 0;
+			const float tickDamage   = 0.5f;
+			const float tickInterval = 0.5f;
+			const int   tickAmount   = 6;
 
-			while (tickCounter < tickAmount) {
+			for (var i = 0; i < tickAmount; i++) {
 				yield return new WaitForSeconds(tickInterval);
-				for (var i = 0; i < tickAmount; i++) {
-					Debug.Log("Burn tick");
-					tickCounter++;
-					enemyHealth.ChangeHealth(-tickDamage);
-				}
+				enemyHealth.ChangeHealth(-tickDamage);
 			}
 		}
 

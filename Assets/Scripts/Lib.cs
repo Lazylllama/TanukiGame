@@ -107,4 +107,21 @@ public static class Lib {
 				_                => InputType.KeyboardMouse
 			};
 	}
+
+	public static class Math {
+		public static (Vector3 pos, Quaternion rot)[] GetCardFan(
+			Vector3 pivot, float r, int n, float maxSpread = 60f, float maxStep = 10f) {
+			var   cards = new (Vector3 pos, Quaternion rot)[Mathf.Max(n, 0)];
+			float step  = n > 1 ? Mathf.Min(maxStep, maxSpread / (n - 1)) : 0f;
+
+			for (int i = 0; i < cards.Length; i++) {
+				// left to right, centered on straight up
+				float angle = ((n - 1) / 2f - i) * step;
+				var   rot   = Quaternion.Euler(0f, 0f, angle);
+				cards[i] = (pivot + rot * Vector3.up * r, rot);
+			}
+
+			return cards;
+		}
+	}
 }

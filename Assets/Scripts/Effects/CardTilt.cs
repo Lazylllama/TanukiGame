@@ -10,7 +10,7 @@ namespace Effects {
 
 		[SerializeField] private float       burnDuration = 1.0f;
 		[SerializeField] private float       tiltAmount   = 8.0f;
-		[SerializeField] private float       hoverScale   = 1.08f;	
+		[SerializeField] private float       hoverScale   = 1.08f;
 		[SerializeField] private Camera      cardCamera;
 		[SerializeField] private float       flipAngle;
 		[SerializeField] private GameObject  backImage, icon;
@@ -18,31 +18,32 @@ namespace Effects {
 		[SerializeField] private float       flipDuration = 0.25f, tiltSpeedOnCard = 5.0f, tiltSpeedOffCard = 2.0f;
 
 		private RectTransform rectTransform, iconRectTransform;
-		private Material      mat,   iconMat;
-		private Image         image, iconImage;
-		private Vector2 currentMouse;
-		private Vector3 startScale;
-		private Canvas  canvas;
-		private bool    firstFrame = true;
-		
-		private static readonly int           BurnId     = Shader.PropertyToID("_Burn");
-		
-		
+		private Material      mat,           iconMat;
+		private Image         image,         iconImage;
+		private Vector2       currentMouse;
+		private Vector3       startScale;
+		private Canvas        canvas;
+		private bool          firstFrame = true;
+
+		private static readonly int BurnId = Shader.PropertyToID("_Burn");
+
+		public float BaseAngle { get; set; }
+
 		private void Awake() {
 			rectTransform = GetComponent<RectTransform>();
-			image = GetComponent<Image>();
-			
+			image         = GetComponent<Image>();
+
 			iconRectTransform = icon.GetComponent<RectTransform>();
-			iconImage = icon.GetComponent<Image>();
+			iconImage         = icon.GetComponent<Image>();
 		}
+
 		private void Start() {
-			startScale                     = transform.localScale;
-			canvas                         = GetComponentInParent<Canvas>().rootCanvas;
+			startScale = transform.localScale;
+			canvas     = GetComponentInParent<Canvas>().rootCanvas;
 		}
 
 		private void OnEnable() {
 			RefreshMaterial();
-			Flip();
 		}
 
 		private void RefreshMaterial() {
@@ -50,38 +51,27 @@ namespace Effects {
 			if (mat != null) Destroy(mat);
 			mat            = fresh;
 			image.material = mat;
-			
+
 			mat.SetFloat(Aspect, rectTransform.rect.width / rectTransform.rect.height);
 			mat.SetFloat(BurnId, 0f);
-			
+
 			var imageFresh = new Material(iconImage.material);
 			if (iconMat != null) Destroy(iconMat);
-			iconMat = imageFresh;
+			iconMat            = imageFresh;
 			iconImage.material = iconMat;
-			
+
 			iconMat.SetFloat(Aspect, iconRectTransform.rect.width / iconRectTransform.rect.height);
 			iconMat.SetFloat(BurnId, 0f);
-			
+
 			contentGroup.alpha = 1f;
 		}
 
 
-	
 		public void Burn(Action onDone) {
 			LeanTween.value(gameObject, 0f, 1f, burnDuration)
 			         .setOnUpdate(e => mat.SetFloat(BurnId, e))
 			         .setOnComplete(onDone);
 			LeanTween.alphaCanvas(contentGroup, 0f, burnDuration * 0.6f);
-		}
-
-		private void Flip() {
-			LeanTween.cancel(gameObject);
-			backImage.SetActive(true);
-
-			LeanTween.value(gameObject, 0f, 90f, flipDuration).setOnUpdate(e => flipAngle = e).setOnComplete(() => {
-							 backImage.SetActive(false);
-							 LeanTween.value(gameObject, -90f, 0f, flipDuration).setOnUpdate(e => flipAngle = e);
-						 });
 		}
 
 		private void OnDestroy() {
@@ -112,7 +102,7 @@ namespace Effects {
 				var rot = transform.rotation;
 				rot.y              = -currentMouse.x * tiltAmount;
 				rot.x              = currentMouse.y  * tiltAmount;
-				transform.rotation = Quaternion.Euler(new Vector3(rot.x, rot.y + flipAngle, 0.0f));
+				transform.rotation = Quaternion.Euler(new Vector3(rot.x, rot.y + flipAngle, BaseAngle));
 			}
 
 			t = 1.0f - Mathf.Exp((-20.0f) * Time.deltaTime);

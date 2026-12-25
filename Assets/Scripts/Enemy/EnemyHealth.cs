@@ -22,7 +22,7 @@ namespace Enemy {
 		private MaterialPropertyBlock propertyBlock;
 		private float                 flash;
 
-		public  bool  IsDead => currentEnemyHealth <= 0;
+		public bool  IsDead => currentEnemyHealth <= 0;
 		public float currentEnemyHealth;
 
 		private void Awake() {
@@ -62,8 +62,8 @@ namespace Enemy {
 			if (GetComponent<LanternEnemy>()) GetComponent<LanternEnemy>().isAwakened = true;
 
 			if (currentEnemyHealth <= 0) {
-				GameManager.Instance.OnEnemyDeath(maxEnemyHealth);
-				if (GetComponentInChildren<Destructible>() != null) {
+				GameManager.Instance.OnEnemyDeath(transform.position);
+				if (GetComponentInChildren<Destructible>()) {
 					var dest = GetComponentInChildren<Destructible>();
 					dest.gameObject.transform.parent = null;
 					dest.Shatter((transform.position - PlayerController.Instance.transform.position).normalized);

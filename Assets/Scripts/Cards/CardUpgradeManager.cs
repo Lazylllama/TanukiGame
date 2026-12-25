@@ -1,4 +1,5 @@
 using System.Linq;
+using Effects;
 using Logic;
 using Player;
 using UnityEngine;
@@ -17,19 +18,28 @@ namespace Cards {
 		[SerializeField] private Material holographicCardMaterial;
 		[SerializeField] private Material normalCardMaterial;
 
-		[Header("dealer")]
-		[SerializeField] private float dealOffset = 900f;
-		[SerializeField] private float dealTime    = 0.45f;
+		[Header("Deal/Fan")]
+		[SerializeField] private float dealTime = 0.45f;
 		[SerializeField] private float dealStagger = 0.08f;
+		[SerializeField] private float fanRadius   = 1800f;
+		[SerializeField] private float fanHeight   = -450f;
+		[SerializeField] private float fanHold     = 0.6f;
 
-		private Vector3[] selectableCardHomes;
+		private GameObject[] allCards;
+		private Vector3[]    homes;
+		private float[]      homeAngles;
 
 		#endregion
 
 		#region Unity Functions
 
 		private void Start() {
-			selectableCardHomes = selectableCards.Select(card => card.transform.localPosition).ToArray();
+			allCards = selectableCards.Concat(fakeCards).ToArray();
+			foreach (var card in allCards) card.transform.SetParent(transform, true);
+
+			homes      = allCards.Select(c => c.transform.localPosition).ToArray();
+			homeAngles = allCards.Select(c => Mathf.DeltaAngle(0f, c.transform.localEulerAngles.z)).ToArray();
+
 			HideCards();
 
 			if (fakeCards.Length == 0 || selectableCards.Length == 0) {
@@ -49,9 +59,24 @@ namespace Cards {
 			foreach (var card in fakeCards)
 				RollCardWithLuck(card, 10f);
 
-			for (var i = 0; i < selectableCards.Length; i++) {
-				RollCardWithLuck(selectableCards[i], GameManager.Instance.PlayerStats.Get(Stat.Luck, 1f));
-				DealIn(selectableCards[i].transform, selectableCardHomes[i], i * dealStagger);
+			foreach (var card in selectableCards)
+				RollCardWithLuck(card, GameManager.Instance.PlayerStats.Get(Stat.Luck, 1f));
+
+
+			var order = Enumerable.Range(0, allCards.Length).OrderBy(_ => Random.value).ToArray();
+			var pivot = new Vector3(0f, fanHeight - fanRadius, 0f);
+			var fan   = Lib.Math.GetCardFan(pivot, fanRadius, order.Length);
+
+			for (var i = 0; i < order.Length; i++) {
+				var index = order[i];
+				var card  = allCards[index].transform;
+				var angle = Mathf.DeltaAngle(0f, fan[i].rot.eulerAngles.z);
+
+				card.localPosition = fan[i].pos;
+				card.SetAsLastSibling();
+				SetAngle(card, angle);
+
+				DealTo(card, index, angle, fanHold + i * dealStagger);
 			}
 		}
 
@@ -106,12 +131,23 @@ namespace Cards {
 			card.SetActive(true);
 		}
 
-		private void DealIn(Transform card, Vector3 home, float stagger = 0f) {
-			card.localPosition = home + Vector3.down * dealOffset;
-			LeanTween.moveLocal(card.gameObject, home, dealTime)
-			         .setDelay(stagger)
-			         .setEaseOutBack()
-			         .setIgnoreTimeScale(true);
+		private void DealTo(Transform card, int index, float fromAngle, float delay) {
+			var isFake = card.GetComponent<UpgradeCardRefs>().cardUIHandler == null;
+
+			LeanTween.moveLocal(card.gameObject, homes[index], dealTime)
+			         .setDelay(delay).setEaseOutBack().setIgnoreTimeScale(true)
+			         .setOnStart(() => {
+				                     if (!isFake) card.SetAsLastSibling();
+				                     else card.SetAsFirstSibling();
+			                     });
+
+			LeanTween.value(card.gameObject, a => SetAngle(card, a), fromAngle, homeAngles[index], dealTime)
+			         .setDelay(delay).setEaseOutQuad().setIgnoreTimeScale(true);
+		}
+
+		private static void SetAngle(Transform card, float angle) {
+			if (card.TryGetComponent<CardTilt>(out var tilt)) tilt.BaseAngle = angle;
+			else card.localRotation                                          = Quaternion.Euler(0f, 0f, angle);
 		}
 
 		#endregion

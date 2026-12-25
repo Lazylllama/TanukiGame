@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1679046685195691796}
-  m_Layer: 5
+  m_Layer: 13
   m_Name: Stack1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5952291955477569279}
-  m_Layer: 5
+  m_Layer: 13
   m_Name: Stack2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 4750731592781594842}
   - component: {fileID: 5969857113912672210}
   - component: {fileID: 215263850401299236}
-  m_Layer: 5
+  m_Layer: 13
   m_Name: CardCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155,10 +155,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 2560, y: 1440}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -215,6 +215,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: db3ad6cde0c0e8d49b1b9f2023b4e94d, type: 2}
   holographicCardMaterial: {fileID: 2100000, guid: cf2a3f8e5a8261f45aa32b7ce81210e7, type: 2}
   normalCardMaterial: {fileID: 2100000, guid: 33847962e0cad2e48809cd452f7b524a, type: 2}
+  dealTime: 0.45
+  dealStagger: 0.08
+  fanRadius: 1800
+  fanHeight: -450
+  fanHold: 0.8
 --- !u!114 &215263850401299236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,7 +242,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1864447204027317560}
-  m_Layer: 5
+  m_Layer: 13
   m_Name: Stack3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -274,9 +279,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5952291955477569279}
     m_Modifications:
+    - target: {fileID: 693748292803934357, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 5745424986123298264, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281726540879189227, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
       propertyPath: m_Name
       value: Card
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
       propertyPath: m_IsActive
@@ -362,6 +387,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -385,9 +414,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5952291955477569279}
     m_Modifications:
+    - target: {fileID: 5745424986123298264, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_Name
       value: FakeUpgradeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_IsActive
@@ -477,6 +518,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 16.606
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -511,9 +556,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1679046685195691796}
     m_Modifications:
+    - target: {fileID: 5745424986123298264, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_Name
       value: FakeUpgradeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_IsActive
@@ -603,6 +660,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 16.606
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -637,9 +698,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1864447204027317560}
     m_Modifications:
+    - target: {fileID: 5745424986123298264, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_Name
       value: FakeUpgradeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_IsActive
@@ -729,6 +802,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 16.606
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -763,9 +840,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1864447204027317560}
     m_Modifications:
+    - target: {fileID: 693748292803934357, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 5745424986123298264, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281726540879189227, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
       propertyPath: m_Name
       value: Card
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
       propertyPath: m_IsActive
@@ -851,6 +948,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4251121741424401289, guid: ee645c5f645988f4994790b110f5a791, type: 3}
     - {fileID: 8923001664212055395, guid: ee645c5f645988f4994790b110f5a791, type: 3}
@@ -876,9 +977,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1864447204027317560}
     m_Modifications:
+    - target: {fileID: 5745424986123298264, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_Name
       value: FakeUpgradeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_IsActive
@@ -968,6 +1081,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 8.735
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1002,9 +1119,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1679046685195691796}
     m_Modifications:
+    - target: {fileID: 693748292803934357, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 5745424986123298264, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 6281726540879189227, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
       propertyPath: m_Name
       value: Card
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: ee645c5f645988f4994790b110f5a791, type: 3}
       propertyPath: m_IsActive
@@ -1090,6 +1227,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: ee645c5f645988f4994790b110f5a791, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1113,9 +1254,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5952291955477569279}
     m_Modifications:
+    - target: {fileID: 5745424986123298264, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_Name
       value: FakeUpgradeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_IsActive
@@ -1205,6 +1358,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 8.735
       objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1239,9 +1396,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1679046685195691796}
     m_Modifications:
+    - target: {fileID: 5745424986123298264, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086649722425806740, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_Name
       value: FakeUpgradeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 7150273747733556747, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_IsActive
@@ -1330,6 +1499,10 @@ PrefabInstance:
     - target: {fileID: 8543021885822133068, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 8.735
+      objectReference: {fileID: 0}
+    - target: {fileID: 8966661914789068152, guid: 55d5d76b5e7a42c4f94c7373cb9c5423, type: 3}
+      propertyPath: m_Layer
+      value: 13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -670,10 +670,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 243284433989950403, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1642914051965957030, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2318,18 +2314,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1624508841120286584, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1624508841120286584, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.0194445
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605474239605505734, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: orthographic size
-      value: 14
-      objectReference: {fileID: 0}
     - target: {fileID: 2843614610381946039, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1
@@ -2370,65 +2354,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3715759134929410354, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: TargetOffset.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3715759134929410354, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: TargetOffset.y
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3715759134929410354, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: Lookahead.Smoothing
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 3715759134929410354, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: Composition.ScreenPosition.y
-      value: 0.0006944537
-      objectReference: {fileID: 0}
-    - target: {fileID: 3715759134929410354, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: Composition.HardLimits.Size.x
-      value: 2.999219
-      objectReference: {fileID: 0}
-    - target: {fileID: 3715759134929410354, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: Composition.HardLimits.Size.y
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.0194445
-      objectReference: {fileID: 0}
     - target: {fileID: 5908191830973882079, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: m_Name
       value: Camera
-      objectReference: {fileID: 0}
-    - target: {fileID: 6027239651536708114, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6027239651536708114, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 12
-      objectReference: {fileID: 0}
-    - target: {fileID: 6175330716482978002, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: Lens.OrthographicSize
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 7225782142503498332, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_Intensity
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7225782142503498332, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7225782142503498332, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[6]'
-      value: -1084121437
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

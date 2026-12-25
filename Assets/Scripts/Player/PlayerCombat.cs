@@ -13,7 +13,7 @@ namespace Player {
 	public class PlayerCombat : MonoBehaviour {
 		public static PlayerCombat Instance;
 
-		#region Fields
+		 #region Fields
 
 		[SerializeField] private Transform  mouseCircle;
 		[SerializeField] private GameObject parryShockwavePrefab;

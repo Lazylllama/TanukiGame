@@ -191,4 +191,5 @@ MonoBehaviour:
   transitionImage: {fileID: 2566546027392059444}
   coverTime: 1
   holdTime: 0.5
+  flashTime: 0.2
   enableTestKeys: 1
