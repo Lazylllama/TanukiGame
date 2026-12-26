@@ -40,27 +40,7 @@ namespace Room {
 		}
 
 		private void Start() {
-			if (GameManager.Instance.roomsUntilChallenge == 0) {
-				selectedRoomType          = 3;
-				selectedRoomConfiguration = roomConfigurations.Data.First(roomData => roomData.type == RoomType.Arena);
-			} else
-				selectedRoomType = Random.Range(0, 2);
-
-
-			var roomConfigs = selectedRoomType switch {
-				0 => roomConfigurations.Data
-				                       .Where(roomData => roomData.type == RoomType.Combat).ToArray(),
-				1 => roomConfigurations.Data
-				                       .Where(roomData => roomData.type == RoomType.Parkour).ToArray(),
-				2 => roomConfigurations.Data
-				                       .Where(roomData => roomData.type == RoomType.Shop).ToArray(),
-				_ => throw new ArgumentOutOfRangeException()
-			};
-			selectedRoomConfiguration = roomConfigs[Random.Range(0, roomConfigs.Length)];
-
-			/*selectedRoomConfiguration =
-				roomConfigurations.Data
-					[Random.Range(0, roomConfigurations.Data.Length - 1)]*/ // make the arena filter better
+			selectedRoomConfiguration = GeneratedRoomConfig();
 
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
@@ -75,8 +55,7 @@ namespace Room {
 			if (GameManager.Instance.rerollAmount <= 0 || GameManager.Instance.roomsUntilChallenge == 0) return;
 			GameManager.Instance.rerollAmount--;
 
-			selectedRoomConfiguration =
-				roomConfigurations.Data[Random.Range(0, roomConfigurations.Data.Length - 1)];
+			selectedRoomConfiguration = GeneratedRoomConfig();
 
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
@@ -126,6 +105,29 @@ namespace Room {
 
 				Instantiate(selectedRoomConfiguration.specificManager);
 				Instantiate(selectedRoomConfiguration.specificUI);
+			}
+		}
+
+		private RoomConfigurationData GeneratedRoomConfig() {
+			if (GameManager.Instance.roomsUntilChallenge == 0) {
+				selectedRoomType = 3;
+				var roomConfigs = roomConfigurations.Data.Where(roomData => roomData.type == RoomType.Arena).ToArray();
+				return roomConfigs[Random.Range(0, roomConfigs.Length)];
+			} else {
+				selectedRoomType = Random.Range(0, 3);
+				Debug.Log(selectedRoomType);
+
+
+				var roomConfigs = selectedRoomType switch {
+					0 => roomConfigurations.Data
+					                       .Where(roomData => roomData.type == RoomType.Combat).ToArray(),
+					1 => roomConfigurations.Data
+					                       .Where(roomData => roomData.type == RoomType.Parkour).ToArray(),
+					2 => roomConfigurations.Data
+					                       .Where(roomData => roomData.type == RoomType.Shop).ToArray(),
+					_ => throw new ArgumentOutOfRangeException()
+				};
+				return roomConfigs[Random.Range(0, roomConfigs.Length)];
 			}
 		}
 
