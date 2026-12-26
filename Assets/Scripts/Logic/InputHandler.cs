@@ -44,6 +44,7 @@ namespace Logic {
 		}
 
 		public void Rumble(float high, float low, float duration = 0f) {
+			
 			if (!PlayerController.Instance) return;
 			var gamepad = PlayerController.Instance.PlayerInput.GetDevice<Gamepad>();
 

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4196f436eb2e88e4da672869b572b65b, type: 3}
+  m_Name: PlaystationInputSpriteAtlas
+  m_EditorClassIdentifier: Assembly-CSharp::UI.InputSpriteAtlas
+  inputSprites:
+  - controlPath: <Gamepad>/buttonNorth
+    sprite: {fileID: 21300000, guid: f381a58b9b6549e4ab0c7c34ee852590, type: 3}
+  - controlPath: <Gamepad>/buttonWest
+    sprite: {fileID: 21300000, guid: 686701f027554444a9283a06cba375ae, type: 3}
+  - controlPath: <Gamepad>/buttonEast
+    sprite: {fileID: 21300000, guid: b25502099b229c74fb3cb61b6492e3bd, type: 3}
+  - controlPath: <Gamepad>/buttonSouth
+    sprite: {fileID: 21300000, guid: ae06e8c90d7d2114bb696e2597dff240, type: 3}
+  - controlPath: <Gamepad>/leftTrigger
+    sprite: {fileID: 21300000, guid: fc5aa1a4d2b992545b9dc2cb755f136a, type: 3}
+  - controlPath: <Gamepad>/leftShoulder
+    sprite: {fileID: 21300000, guid: a1d48ce2866983e4aa76ccbd9820a415, type: 3}
+  - controlPath: <Gamepad>/rightTrigger
+    sprite: {fileID: 21300000, guid: b358ff8c1ca3e0d4ea0ed2d12fd62609, type: 3}
+  - controlPath: <Gamepad>/rightShoulder
+    sprite: {fileID: 21300000, guid: e8458da11d3b2ca469a96798fe5c9b02, type: 3}
+  - controlPath: <Gamepad>/leftStick
+    sprite: {fileID: 21300000, guid: 77280c3761f07cf4caf5d47072dc6811, type: 3}
+  - controlPath: <Gamepad>/rightStick
+    sprite: {fileID: 21300000, guid: e66088041435f8846b5d0c585f7894c2, type: 3}

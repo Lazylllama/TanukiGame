@@ -34,7 +34,8 @@ Material:
     m_Ints: []
     m_Floats:
     - _Aspect: 1
-    - _Burn: 0.379
+    - _Burn: 0
+    - _BurnBrightness: 4
     - _Dissolve: 0
     - _FlakeCount: 30
     - _GlowThickness: 0.082
