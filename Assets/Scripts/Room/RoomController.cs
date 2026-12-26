@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Enemy;
 using Logic;
@@ -22,6 +23,8 @@ namespace Room {
 		[SerializeField] private TextMeshProUGUI rerollAmount;
 		[SerializeField] private TextMeshProUGUI roomsLeftUntilChallengeAmount;
 
+		private int selectedRoomType; // 0 = combat 1 = parkour 2 = shop 3 = arena
+
 		[Header("Refs")]
 		public RoomConfigurationData selectedRoomConfiguration;
 		public RoomRefs selectedRoomRefs;
@@ -38,11 +41,26 @@ namespace Room {
 
 		private void Start() {
 			if (GameManager.Instance.roomsUntilChallenge == 0) {
+				selectedRoomType          = 3;
 				selectedRoomConfiguration = roomConfigurations.Data.First(roomData => roomData.type == RoomType.Arena);
 			} else
-				selectedRoomConfiguration =
-					roomConfigurations.Data
-						[Random.Range(0, roomConfigurations.Data.Length - 1)]; // make the arena filter better
+				selectedRoomType = Random.Range(0, 2);
+
+
+			var roomConfigs = selectedRoomType switch {
+				0 => roomConfigurations.Data
+				                       .Where(roomData => roomData.type == RoomType.Combat).ToArray(),
+				1 => roomConfigurations.Data
+				                       .Where(roomData => roomData.type == RoomType.Parkour).ToArray(),
+				2 => roomConfigurations.Data
+				                       .Where(roomData => roomData.type == RoomType.Shop).ToArray(),
+				_ => throw new ArgumentOutOfRangeException()
+			};
+			selectedRoomConfiguration = roomConfigs[Random.Range(0, roomConfigs.Length)];
+
+			/*selectedRoomConfiguration =
+				roomConfigurations.Data
+					[Random.Range(0, roomConfigurations.Data.Length - 1)]*/ // make the arena filter better
 
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
