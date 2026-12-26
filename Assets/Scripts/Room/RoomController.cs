@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using Enemy;
 using Logic;
@@ -12,6 +13,12 @@ using Random = UnityEngine.Random;
 namespace Room {
 	public class RoomController : MonoBehaviour {
 		public static RoomController Instance;
+
+		[Header("Wheel Spin settings")]
+		[SerializeField] private float startChangeSpeed;
+		[SerializeField] private float wheelSpinningTime;
+		[SerializeField] private float uiChangeTime;
+
 
 		[SerializeField] private RoomConfigurations roomConfigurations;
 
@@ -115,7 +122,7 @@ namespace Room {
 				return roomConfigs[Random.Range(0, roomConfigs.Length)];
 			} else {
 				selectedRoomType = Random.Range(0, 3);
-				Debug.Log(selectedRoomType);
+				StartCoroutine(SpinWheelEffect());
 
 
 				var roomConfigs = selectedRoomType switch {
@@ -129,6 +136,23 @@ namespace Room {
 				};
 				return roomConfigs[Random.Range(0, roomConfigs.Length)];
 			}
+		}
+
+		private IEnumerator SpinWheelEffect() {
+			var currentChangeSpeed    = startChangeSpeed;
+			var currentUiChangeAmount = 0f;
+
+			while (currentChangeSpeed > 0) {
+				currentChangeSpeed    -= Time.deltaTime * startChangeSpeed / currentChangeSpeed;
+				currentUiChangeAmount += Time.deltaTime * startChangeSpeed / currentUiChangeAmount;
+
+				if (currentUiChangeAmount > uiChangeTime) {
+					currentUiChangeAmount = 0;
+					Debug.Log("Ui change");
+				}
+			}
+
+			yield return null;
 		}
 
 		public void OnEnemyDeath(Vector3 position) {
