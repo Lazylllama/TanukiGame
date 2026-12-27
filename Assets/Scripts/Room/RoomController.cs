@@ -21,7 +21,6 @@ namespace Room {
 
 
 		[SerializeField] private RoomConfigurations roomConfigurations;
-		[SerializeField] private bool               isRerolling;
 
 		[Header("UI Elements")]
 		[SerializeField] private GameObject rerollCanvasGameObject;
@@ -36,6 +35,15 @@ namespace Room {
 		[Header("Refs")]
 		public RoomConfigurationData selectedRoomConfiguration;
 		public RoomRefs selectedRoomRefs;
+
+		// Private bools
+		private bool isRerolling;
+		private bool isStarting;
+
+		//private wheel bool
+		private bool isOnCombat = true;
+		private bool isOnParkour;
+		private bool isOnShop;
 
 		// private coroutines 
 		private Coroutine wheelSpinningCoroutine;
@@ -64,7 +72,7 @@ namespace Room {
 
 		public void OnRoomReroll() {
 			if (GameManager.Instance.rerollAmount <= 0 || GameManager.Instance.roomsUntilChallenge == 0 ||
-			    isRerolling) return;
+			    isRerolling                            || isStarting) return;
 			GameManager.Instance.rerollAmount--;
 
 			selectedRoomConfiguration =   GeneratedRoomConfig();
@@ -77,7 +85,8 @@ namespace Room {
 		}
 
 		public void OnStartGame() {
-			if (isRerolling) return;
+			if (isRerolling || isStarting) return;
+			isStarting = true;
 			if (selectedRoomConfiguration.specificUI == null) {
 				void OnTransitionComplete() {
 					{
@@ -103,6 +112,7 @@ namespace Room {
 						GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
 						GameUIManager.Instance.UpdateRerollUI();
 						GameUIManager.Instance.UpdateParryBarUI();
+						CameraManager.Instance.ResetCamera();
 
 						if (selectedRoomConfiguration.type != RoomType.Parkour) return;
 
@@ -128,6 +138,49 @@ namespace Room {
 			}
 		}
 
+
+		private IEnumerator SpinWheelEffect() {
+			var currentWheelSpinningTimer = wheelSpinningTime;
+			var uiChangeAmount            = uiChangeTime;
+			var currentUiChangeAmount     = 0f;
+			isRerolling = true;
+
+			while (currentWheelSpinningTimer > 0) {
+				currentWheelSpinningTimer -= Time.deltaTime;
+				currentUiChangeAmount     += Time.deltaTime;
+
+				if (currentUiChangeAmount > uiChangeAmount) {
+					currentUiChangeAmount =  0;
+					uiChangeAmount        += uiChangeTime * 0.75f;
+					Debug.Log("Ui change");
+					selectedRoomType = NextWheelSpinRoom();
+
+
+					var roomConfigs = selectedRoomType switch {
+						0 => roomConfigurations.Data
+						                       .Where(roomData => roomData.type == RoomType.Combat).ToArray(),
+						1 => roomConfigurations.Data
+						                       .Where(roomData => roomData.type == RoomType.Parkour).ToArray(),
+						2 => roomConfigurations.Data
+						                       .Where(roomData => roomData.type == RoomType.Shop).ToArray(),
+						_ => throw new ArgumentOutOfRangeException()
+					};
+					selectedRoomConfiguration = roomConfigs[Random.Range(0, roomConfigs.Length)];
+
+					roomName.text        = selectedRoomConfiguration.name;
+					roomDescription.text = selectedRoomConfiguration.description;
+					roomIcon.texture     = selectedRoomConfiguration.roomIcon;
+				}
+
+				yield return null;
+			}
+
+			isRerolling = false;
+
+
+			wheelSpinningCoroutine = null;
+		}
+
 		private RoomConfigurationData GeneratedRoomConfig() {
 			if (GameManager.Instance.roomsUntilChallenge == 0) {
 				selectedRoomType = 3;
@@ -150,35 +203,34 @@ namespace Room {
 			}
 		}
 
-		private IEnumerator SpinWheelEffect() {
-			var currentWheelSpinningTimer = wheelSpinningTime;
-			var uiChangeAmount            = uiChangeTime;
-			var currentUiChangeAmount     = 0f;
-
-			while (currentWheelSpinningTimer > 0) {
-				currentWheelSpinningTimer -= Time.deltaTime;
-				currentUiChangeAmount     += Time.deltaTime;
-
-				if (currentUiChangeAmount > uiChangeAmount) {
-					currentUiChangeAmount = 0;
-					//uiChangeAmount        += uiChangeTime/4;
-					Debug.Log("Ui change");
-					selectedRoomConfiguration = GeneratedRoomConfig();
-
-					roomName.text        = selectedRoomConfiguration.name;
-					roomDescription.text = selectedRoomConfiguration.description;
-					roomIcon.texture     = selectedRoomConfiguration.roomIcon;
-
-					isRerolling = true;
-				}
-
-				yield return null;
+		private int NextWheelSpinRoom() {
+			var nextRoom = 0;
+			var valueGot = false;
+			if (isOnCombat && !valueGot) {
+				nextRoom    = 1;
+				isOnCombat  = false;
+				isOnParkour = true;
+				valueGot    = true;
+				return nextRoom;
 			}
 
-			isRerolling = false;
+			if (isOnParkour && !valueGot) {
+				nextRoom    = 2;
+				isOnParkour = false;
+				isOnShop    = true;
+				valueGot    = true;
+				return nextRoom;
+			}
 
+			if (isOnShop && !valueGot) {
+				nextRoom   = 0;
+				isOnShop   = false;
+				isOnCombat = true;
+				valueGot   = true;
+				return nextRoom;
+			}
 
-			wheelSpinningCoroutine = null;
+			return nextRoom;
 		}
 
 		public void OnEnemyDeath(Vector3 position) {
