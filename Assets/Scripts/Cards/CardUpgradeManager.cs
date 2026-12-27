@@ -126,8 +126,7 @@ namespace Cards {
 				refs.cardUIHandler.isHolographic = isHolographic;
 				refs.cardUIHandler.selectedCard  = upgradesWithType[randUpgrade];
 			}
-
-
+			
 			card.SetActive(true);
 		}
 

@@ -14,18 +14,14 @@ namespace Cards {
 		public void SelectCard() {
 			if (cardSelected) return;
 
-			if (selectedCard.StatModifiers is { Length: > 0 } || selectedCard.StatHoloModifiers is { Length: > 0 }) {
-			}
-
 			foreach (var modifier in (isHolographic ? selectedCard.StatHoloModifiers : selectedCard.StatModifiers)) {
-				Debug.Log($"adding {modifier.stat} with flat {modifier.flat} and percent {modifier.percent}");
 				GameManager.Instance.PlayerStats.AddStatModifier(modifier);
 			}
 
+			//? statistics
 			GameManager.Instance.GameData.SelectCard(selectedCard);
 
 			var cards = FindObjectsByType<CardTilt>(FindObjectsSortMode.None);
-			Debug.Log(cards.Length);
 
 			cardSelected = true;
 			var firstCard = true;

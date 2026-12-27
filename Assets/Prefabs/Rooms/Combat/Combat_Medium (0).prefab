@@ -228,7 +228,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1426191201441861340}
   m_Layer: 0
-  m_Name: PlayerSpawnPoint
+  m_Name: PlayerSpawnPointStart
   m_TagString: Untagged
   m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -243,7 +243,7 @@ Transform:
   m_GameObject: {fileID: 1225106006085297381}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20.13, y: -5.23, z: 0}
+  m_LocalPosition: {x: -15.6, y: -5.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -283,6 +283,7 @@ Transform:
   - {fileID: 8417992038997633458}
   - {fileID: 3202223420289435343}
   - {fileID: 1426191201441861340}
+  - {fileID: 213255059905962627}
   - {fileID: 4185195442347992204}
   - {fileID: 7867574050576069472}
   - {fileID: 2236699463767939204}
@@ -304,8 +305,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e5abbe336ccb3409de02e0f5f4021e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.RoomRefs
-  playerSpawnPoint: {fileID: 1225106006085297381}
+  playerSpawnPointStart: {fileID: 1225106006085297381}
+  playerSpawnPointEnd: {fileID: 2178346068212340601}
   roomDoor: {fileID: 2636158476205373397}
+--- !u!1 &2178346068212340601
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 213255059905962627}
+  m_Layer: 0
+  m_Name: PlayerSpawnPointEnd
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &213255059905962627
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2178346068212340601}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -25.8, y: -5.23, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5312860380785363814}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2912908333411481035
 GameObject:
   m_ObjectHideFlags: 0

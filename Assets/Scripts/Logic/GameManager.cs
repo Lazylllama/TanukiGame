@@ -43,6 +43,8 @@ namespace Logic {
 		public  bool  shieldActive;
 		private float invulnerabilityTimer;
 
+		public bool GameActive { get; set; }
+
 		#region Unity Functions
 
 		private void Awake() {

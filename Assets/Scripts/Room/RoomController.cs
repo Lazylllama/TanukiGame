@@ -88,7 +88,13 @@ namespace Room {
 						GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
 
 						PlayerController.Instance.transform.position =
-							selectedRoomRefs.playerSpawnPoint.transform.position;
+							selectedRoomRefs.playerSpawnPointStart.transform.position;
+
+						var endPos = selectedRoomRefs.playerSpawnPointEnd.transform.position;
+
+						StartCoroutine(PlayerController.Instance.PlayerWalkIn(endPos));
+						StartCoroutine(CameraManager.Instance.EnterRoomCoroutine(endPos));
+
 						GameManager.Instance.CurrentRoomConfiguration = selectedRoomConfiguration;
 						GameManager.Instance.roomTimeLeft             = selectedRoomConfiguration.secondLimit;
 
@@ -146,15 +152,15 @@ namespace Room {
 
 		private IEnumerator SpinWheelEffect() {
 			var currentWheelSpinningTimer = wheelSpinningTime;
-			var uiChangeAmount = uiChangeTime;
+			var uiChangeAmount            = uiChangeTime;
 			var currentUiChangeAmount     = 0f;
 
 			while (currentWheelSpinningTimer > 0) {
 				currentWheelSpinningTimer -= Time.deltaTime;
 				currentUiChangeAmount     += Time.deltaTime;
-				
+
 				if (currentUiChangeAmount > uiChangeAmount) {
-					currentUiChangeAmount =  0;
+					currentUiChangeAmount = 0;
 					//uiChangeAmount        += uiChangeTime/4;
 					Debug.Log("Ui change");
 					selectedRoomConfiguration = GeneratedRoomConfig();

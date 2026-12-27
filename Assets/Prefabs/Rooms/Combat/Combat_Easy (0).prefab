@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &109346257480514615
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 609202250475044177}
+  m_Layer: 0
+  m_Name: PlayerSpawnPointEnd
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &609202250475044177
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109346257480514615}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 17.62, y: -2.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3880012902057818463}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3413780680644766478
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +180,7 @@ Transform:
   - {fileID: 7778394484049408407}
   - {fileID: 423705617055809726}
   - {fileID: 6458630289972396369}
+  - {fileID: 609202250475044177}
   - {fileID: 8731910768574800083}
   - {fileID: 8157943283691836528}
   - {fileID: 7521979800648794385}
@@ -168,7 +200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e5abbe336ccb3409de02e0f5f4021e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.RoomRefs
-  playerSpawnPoint: {fileID: 9206682317897112812}
+  playerSpawnPointStart: {fileID: 9206682317897112812}
+  playerSpawnPointEnd: {fileID: 109346257480514615}
   roomDoor: {fileID: 2409959286540225047}
 --- !u!1 &5592185489271799039
 GameObject:
@@ -35070,7 +35103,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6458630289972396369}
   m_Layer: 0
-  m_Name: PlayerSpawnPoint
+  m_Name: PlayerSpawnPointStart
   m_TagString: Untagged
   m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -35085,7 +35118,7 @@ Transform:
   m_GameObject: {fileID: 9206682317897112812}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.8, y: -2.5, z: 0}
+  m_LocalPosition: {x: 5.58, y: -2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

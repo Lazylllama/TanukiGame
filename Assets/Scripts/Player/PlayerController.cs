@@ -272,6 +272,22 @@ namespace Player {
 			}
 		}
 
+		/// <summary>
+		/// Needs something else to enable movement afterwards
+		/// </summary>
+		/// <param name="targetPosition">Where to walk to</param>
+		/// <returns></returns>
+		public IEnumerator PlayerWalkIn(Vector3 targetPosition) {
+			MovementDisabled = true;
+
+			while (Vector3.Distance(transform.position, targetPosition) > 0.1f) {
+				moveVector = Mathf.Clamp(targetPosition.x - transform.position.x, -1f, 1f) * Vector2.right;
+				yield return null;
+			}
+
+			GameManager.Instance.GameActive = true;
+		}
+
 		#region Input Callbacks
 
 		private void OnMove(InputValue value) {

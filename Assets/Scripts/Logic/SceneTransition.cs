@@ -16,6 +16,8 @@ namespace Logic {
 		[SerializeField] private float    flashTime = 0.2f;
 		[SerializeField] private bool     enableTestKeys;
 
+		public float SceneTransitionTime => coverTime + holdTime + flashTime;
+
 		private CinemachinePositionComposer positionComposer;
 		private Vector3                     cameraDamping;
 
@@ -159,7 +161,7 @@ namespace Logic {
 			busy = false;
 			if (PlayerController.Instance) PlayerController.Instance.MovementDisabled = false;
 		}
-		
+
 		private void TestTransition()        => TransitionToScene("PreGameScene", () => { });
 		private void TestTransitionReverse() => TweenProgress(false, coverTime);
 	}

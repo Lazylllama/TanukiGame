@@ -118,7 +118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 596180751070286413}
   m_Layer: 0
-  m_Name: PlayerSpawnPoint
+  m_Name: PlayerSpawnPointStart
   m_TagString: Untagged
   m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -133,7 +133,7 @@ Transform:
   m_GameObject: {fileID: 3078263873366245778}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.4764204, y: -12.486, z: 0}
+  m_LocalPosition: {x: -13.6, y: -12.486, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16566,6 +16566,7 @@ Transform:
   - {fileID: 5004555688532567834}
   - {fileID: 999042756092895262}
   - {fileID: 596180751070286413}
+  - {fileID: 2172024496950319816}
   - {fileID: 7240201975559852462}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -16581,8 +16582,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e5abbe336ccb3409de02e0f5f4021e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.RoomRefs
-  playerSpawnPoint: {fileID: 3078263873366245778}
+  playerSpawnPointStart: {fileID: 3078263873366245778}
+  playerSpawnPointEnd: {fileID: 8801066372852697305}
   roomDoor: {fileID: 6744812336185753209}
+--- !u!1 &8801066372852697305
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2172024496950319816}
+  m_Layer: 0
+  m_Name: PlayerSpawnPointEnd
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2172024496950319816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8801066372852697305}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.4764204, y: -12.486, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8001619909778519140}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2892617251945962216
 PrefabInstance:
   m_ObjectHideFlags: 0

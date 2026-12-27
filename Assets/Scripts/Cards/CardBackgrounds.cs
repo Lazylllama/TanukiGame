@@ -15,6 +15,11 @@ namespace Cards {
 	public class CardBackgrounds : ScriptableObject {
 		[SerializeField] public CardBackground[] cardBackgroundList;
 
+		/// <summary>
+		/// Returns the background set for the given card type.
+		/// </summary>
+		/// <param name="cardType">Rarity of the card</param>
+		/// <returns></returns>
 		public CardBackground GetCardBackground(CardType cardType) {
 			foreach (var cardBackground in cardBackgroundList) {
 				if (cardBackground.cardType == cardType) {

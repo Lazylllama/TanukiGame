@@ -31,7 +31,7 @@ namespace Logic {
 		[SerializeField] private float         letterboxBarDuration;
 		[SerializeField] private RectTransform topLetterboxBar, bottomLetterboxBar;
 
-
+		[Header("Settings")]
 		public float fallSpeedDampingChangeThreshold = -15f;
 
 		private CinemachineCamera           currentCinemachineCamera;
@@ -47,7 +47,9 @@ namespace Logic {
 		[SerializeField] private Volume throwSlowmoVolume;
 		[SerializeField] private Volume lastKillVolume;
 
-		private float normPanYAmount;
+		private CameraTarget normalTargetGroup;
+		private float        normPanYAmount;
+		private float        normalLensSize;
 
 		[Header("Data")]
 		public bool isLerpingYDamping;
@@ -78,6 +80,10 @@ namespace Logic {
 		private void Start() {
 			if (currentPositionComposer)
 				normPanYAmount = currentPositionComposer.Damping.y;
+
+			if (!currentCinemachineCamera) return;
+			normalTargetGroup = currentCinemachineCamera.Target;
+			normalLensSize    = currentCinemachineCamera.Lens.OrthographicSize;
 		}
 
 		private void Update() {
@@ -174,6 +180,11 @@ namespace Logic {
 				                               new Vector2(bottomLetterboxBar.sizeDelta.x, value));
 		}
 
+		private void SetCameraTarget(Transform target) => currentCinemachineCamera.Target.TrackingTarget = target;
+		private void SetCameraZoom(float       size) => currentCinemachineCamera.Lens.OrthographicSize = size;
+		private void ResetCameraTarget() => currentCinemachineCamera.Target = normalTargetGroup;
+		private void ResetCameraZoom() => currentCinemachineCamera.Lens.OrthographicSize = normalLensSize;
+
 		#endregion
 
 		#region Coroutines
@@ -187,9 +198,7 @@ namespace Logic {
 			SetLetterboxBars(true);
 			uiCamera.enabled = false;
 
-			var normalSize   = currentCinemachineCamera.Lens.OrthographicSize;
-			var normalTarget = currentCinemachineCamera.Target;
-			var timer        = 0f;
+			var timer = 0f;
 
 			while (timer < lastKillDuration) {
 				timer += Time.unscaledDeltaTime;
@@ -198,19 +207,43 @@ namespace Logic {
 				Time.timeScale        = Mathf.Lerp(lastKillSlowestSpeed, 1f, t * t * t);
 				lastKillVolume.weight = Mathf.Lerp(1f,                   0f, t * t * t);
 
-				currentCinemachineCamera.Target.TrackingTarget = transform;
-				currentCinemachineCamera.Lens.OrthographicSize =
-					normalSize * Mathf.Lerp(1f, lastKillZoom, MathF.Sin(t * Mathf.PI));
+				SetCameraTarget(transform);
+				SetCameraZoom(normalLensSize * Mathf.Lerp(1f, lastKillZoom, MathF.Sin(t * Mathf.PI)));
 				yield return null;
 			}
 
 			lastKillVolume.weight = 0f;
 			Time.timeScale        = 1f;
 
-			uiCamera.enabled                               = true;
-			currentCinemachineCamera.Target                = normalTarget;
-			currentCinemachineCamera.Lens.OrthographicSize = normalSize;
+			uiCamera.enabled = true;
 
+			ResetCameraTarget();
+			ResetCameraZoom();
+			SetLetterboxBars(false);
+		}
+
+		/// <summary>
+		/// Moves the camera to the position and enables cinema mode
+		/// </summary>
+		/// <param name="position">where to put camera</param>
+		/// <returns></returns>
+		public IEnumerator EnterRoomCoroutine(Vector3 position) {
+			while (SceneTransition.Instance.Busy) {
+				yield return null;
+			}
+
+			SetLetterboxBars(true);
+			uiCamera.enabled = false;
+
+			transform.position = position;
+
+			yield return new WaitForSecondsRealtime(letterboxBarDuration);
+
+			while (!GameManager.Instance.GameActive) {
+				yield return null;
+			}
+
+			uiCamera.enabled = true;
 			SetLetterboxBars(false);
 		}
 
