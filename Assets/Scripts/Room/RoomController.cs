@@ -21,6 +21,7 @@ namespace Room {
 
 
 		[SerializeField] private RoomConfigurations roomConfigurations;
+		[SerializeField] private bool               isRerolling;
 
 		[Header("UI Elements")]
 		[SerializeField] private GameObject rerollCanvasGameObject;
@@ -35,6 +36,9 @@ namespace Room {
 		[Header("Refs")]
 		public RoomConfigurationData selectedRoomConfiguration;
 		public RoomRefs selectedRoomRefs;
+
+		// private coroutines 
+		private Coroutine wheelSpinningCoroutine;
 
 
 		private void Awake() {
@@ -121,8 +125,8 @@ namespace Room {
 				var roomConfigs = roomConfigurations.Data.Where(roomData => roomData.type == RoomType.Arena).ToArray();
 				return roomConfigs[Random.Range(0, roomConfigs.Length)];
 			} else {
-				selectedRoomType = Random.Range(0, 3);
-				StartCoroutine(SpinWheelEffect());
+				selectedRoomType       =   Random.Range(0, 3);
+				wheelSpinningCoroutine ??= StartCoroutine(SpinWheelEffect());
 
 
 				var roomConfigs = selectedRoomType switch {
@@ -139,20 +143,25 @@ namespace Room {
 		}
 
 		private IEnumerator SpinWheelEffect() {
-			var currentChangeSpeed    = startChangeSpeed;
-			var currentUiChangeAmount = 0f;
+			var currentWheelSpinningTimer = wheelSpinningTime;
+			var currentUiChangeAmount     = 0f;
 
-			while (currentChangeSpeed > 0) {
-				currentChangeSpeed    -= Time.deltaTime * startChangeSpeed / currentChangeSpeed;
-				currentUiChangeAmount += Time.deltaTime * startChangeSpeed / currentUiChangeAmount;
-
+			while (currentWheelSpinningTimer > 0) {
+				currentWheelSpinningTimer -= Time.deltaTime;
+				currentUiChangeAmount     += Time.deltaTime;
 				if (currentUiChangeAmount > uiChangeTime) {
 					currentUiChangeAmount = 0;
 					Debug.Log("Ui change");
+					isRerolling = true;
 				}
+
+				yield return null;
 			}
 
-			yield return null;
+			isRerolling = false;
+
+
+			wheelSpinningCoroutine = null;
 		}
 
 		public void OnEnemyDeath(Vector3 position) {
