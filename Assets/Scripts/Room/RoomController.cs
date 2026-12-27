@@ -63,10 +63,12 @@ namespace Room {
 		}
 
 		public void OnRoomReroll() {
-			if (GameManager.Instance.rerollAmount <= 0 || GameManager.Instance.roomsUntilChallenge == 0) return;
+			if (GameManager.Instance.rerollAmount <= 0 || GameManager.Instance.roomsUntilChallenge == 0 ||
+			    isRerolling) return;
 			GameManager.Instance.rerollAmount--;
 
-			selectedRoomConfiguration = GeneratedRoomConfig();
+			selectedRoomConfiguration =   GeneratedRoomConfig();
+			wheelSpinningCoroutine    ??= StartCoroutine(SpinWheelEffect());
 
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
@@ -75,6 +77,7 @@ namespace Room {
 		}
 
 		public void OnStartGame() {
+			if (isRerolling) return;
 			if (selectedRoomConfiguration.specificUI == null) {
 				void OnTransitionComplete() {
 					{
@@ -125,8 +128,7 @@ namespace Room {
 				var roomConfigs = roomConfigurations.Data.Where(roomData => roomData.type == RoomType.Arena).ToArray();
 				return roomConfigs[Random.Range(0, roomConfigs.Length)];
 			} else {
-				selectedRoomType       =   Random.Range(0, 3);
-				wheelSpinningCoroutine ??= StartCoroutine(SpinWheelEffect());
+				selectedRoomType = Random.Range(0, 3);
 
 
 				var roomConfigs = selectedRoomType switch {
@@ -144,14 +146,23 @@ namespace Room {
 
 		private IEnumerator SpinWheelEffect() {
 			var currentWheelSpinningTimer = wheelSpinningTime;
+			var uiChangeAmount = uiChangeTime;
 			var currentUiChangeAmount     = 0f;
 
 			while (currentWheelSpinningTimer > 0) {
 				currentWheelSpinningTimer -= Time.deltaTime;
 				currentUiChangeAmount     += Time.deltaTime;
-				if (currentUiChangeAmount > uiChangeTime) {
-					currentUiChangeAmount = 0;
+				
+				if (currentUiChangeAmount > uiChangeAmount) {
+					currentUiChangeAmount =  0;
+					//uiChangeAmount        += uiChangeTime/4;
 					Debug.Log("Ui change");
+					selectedRoomConfiguration = GeneratedRoomConfig();
+
+					roomName.text        = selectedRoomConfiguration.name;
+					roomDescription.text = selectedRoomConfiguration.description;
+					roomIcon.texture     = selectedRoomConfiguration.roomIcon;
+
 					isRerolling = true;
 				}
 
