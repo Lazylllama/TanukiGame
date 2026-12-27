@@ -272,6 +272,7 @@ namespace Player {
 			}
 		}
 
+
 		#region Input Callbacks
 
 		private void OnMove(InputValue value) {

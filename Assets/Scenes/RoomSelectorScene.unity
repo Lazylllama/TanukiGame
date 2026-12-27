@@ -1021,10 +1021,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.RoomController
   startChangeSpeed: 100
-  wheelSpinningTime: 2
-  uiChangeTime: 0.03
+  wheelSpinningTime: 3
+  uiChangeTime: 0.02
   roomConfigurations: {fileID: 11400000, guid: 32f3307a814396a45b3839e5dd2e6a5b, type: 2}
-  isRerolling: 0
   rerollCanvasGameObject: {fileID: 852167849}
   roomName: {fileID: 1495174577}
   roomDescription: {fileID: 1082202666}

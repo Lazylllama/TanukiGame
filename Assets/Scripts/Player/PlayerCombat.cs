@@ -168,7 +168,7 @@ namespace Player {
 
 			var spawnedVfx = Instantiate(slashVFX, slashPosition, slashVFX.transform.rotation);
 			spawnedVfx.transform.parent     = transform;
-			spawnedVfx.transform.localScale = new Vector3(slashRadius, slashRadius, slashRadius);
+			//spawnedVfx.transform.localScale = new Vector3(slashRadius, slashRadius, slashRadius);
 			spawnedVfx.SetActive(true);
 			Destroy(spawnedVfx, 0.1f);
 
