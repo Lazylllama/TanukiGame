@@ -214,6 +214,12 @@ namespace Logic {
 			SetLetterboxBars(false);
 		}
 
+		public void ResetCamera() {
+		}
+		
+		
+		
+
 		#endregion
 	}
 }

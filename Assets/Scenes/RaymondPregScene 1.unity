@@ -33818,6 +33818,30 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 6.0794444
       objectReference: {fileID: 0}
+    - target: {fileID: 2280727558838233701, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2280727558838233701, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2280727558838233701, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2280727558838233701, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2280727558838233701, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2280727558838233701, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2605474239605505734, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: near clip plane
       value: 0.3
@@ -33898,6 +33922,26 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 6.0794444
       objectReference: {fileID: 0}
+    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3724960480274403423, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5591015758906765576, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5908191830973882079, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: m_Name
       value: Camera
@@ -33925,6 +33969,10 @@ PrefabInstance:
     - target: {fileID: 7225782142503498332, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: 'm_ApplyToSortingLayers.Array.data[6]'
       value: -1084121437
+      objectReference: {fileID: 0}
+    - target: {fileID: 9084604181230815049, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -34353,17 +34401,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1587091487018903479, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: m_Intensity
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1971116764315696844, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3125316258531813285, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8124614188786182174, guid: 4f367430f2fa3cf4594a6789e104b591, type: 3}
       propertyPath: mainCamera

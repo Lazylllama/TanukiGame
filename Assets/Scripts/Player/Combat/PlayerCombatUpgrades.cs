@@ -74,7 +74,9 @@ namespace Player.Combat {
 		}
 
 		public static float CursedSwordDamageMultiplier() {
-			var multiplier = Random.Range(0, 3);
+			float multiplier = Random.Range(0, 40);
+			multiplier /= 10;
+			multiplier =  Mathf.Round(multiplier * 10f) / 10f;
 			return multiplier;
 		}
 	}

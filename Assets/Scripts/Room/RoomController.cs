@@ -106,6 +106,7 @@ namespace Room {
 						GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
 						GameUIManager.Instance.UpdateRerollUI();
 						GameUIManager.Instance.UpdateParryBarUI();
+						CameraManager.Instance.ResetCamera();
 
 						if (selectedRoomConfiguration.type != RoomType.Parkour) return;
 
