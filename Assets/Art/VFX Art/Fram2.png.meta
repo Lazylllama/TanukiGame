@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 5242c821ab9c66144b4e426a47c18ebc
+guid: 3d5c731623f64cc4484af338726c3cd2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -817792294779809748
-    second: Lager 37_0
+      213: 1889876080262869652
+    second: Fram2_0
   - first:
-      213: -6754544693866441087
-    second: Lager 37_1
+      213: -2514785481991969874
+    second: Fram2_1
   - first:
-      213: -8692952790691853579
-    second: Lager 37_2
+      213: 3659369816041977242
+    second: Fram2_2
   - first:
-      213: 5672217580408662686
-    second: Lager 37_3
+      213: 2640785080617380781
+    second: Fram2_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -111,7 +111,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Lager 37_0
+      name: Fram2_0
       rect:
         serializedVersion: 2
         x: 0
@@ -126,14 +126,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c201991ad3e96a4f0800000000000000
-      internalID: -817792294779809748
+      spriteID: 492739138403a3a10800000000000000
+      internalID: 1889876080262869652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lager 37_1
+      name: Fram2_1
       rect:
         serializedVersion: 2
         x: 351
@@ -148,14 +148,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 186579653690342a0800000000000000
-      internalID: -6754544693866441087
+      spriteID: ea32f839defa91dd0800000000000000
+      internalID: -2514785481991969874
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lager 37_2
+      name: Fram2_2
       rect:
         serializedVersion: 2
         x: 721
@@ -170,14 +170,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5fa429d7e7d6c5780800000000000000
-      internalID: -8692952790691853579
+      spriteID: a95f7f2a571b8c230800000000000000
+      internalID: 3659369816041977242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Lager 37_3
+      name: Fram2_3
       rect:
         serializedVersion: 2
         x: 746
@@ -192,8 +192,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e9aebf036d3c7be40800000000000000
-      internalID: 5672217580408662686
+      spriteID: daba9521a04f5a420800000000000000
+      internalID: 2640785080617380781
       vertices: []
       indices: 
       edges: []
@@ -212,10 +212,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Lager 37_0: -817792294779809748
-      Lager 37_1: -6754544693866441087
-      Lager 37_2: -8692952790691853579
-      Lager 37_3: 5672217580408662686
+      Fram2_0: 1889876080262869652
+      Fram2_1: -2514785481991969874
+      Fram2_2: 3659369816041977242
+      Fram2_3: 2640785080617380781
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

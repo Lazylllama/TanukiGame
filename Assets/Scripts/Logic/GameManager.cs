@@ -92,24 +92,7 @@ namespace Logic {
 			return;
 
 			void Transition() {
-				SceneTransition.Instance.TransitionToScene(
-				                                           "PreGameScene",
-				                                           () => {
-					                                           Time.timeScale = 1f; //? in case we died mid throw-slowmo
-					                                           PlayerStats = new PlayerStats();
-					                                           PlayerStats.OnStatsChanged += OnStatsChangedHandler;
-					                                           playerHealth = MaxHearts;
-					                                           cardCount = 0;
-					                                           /*GameUIManager.Instance
-					                                                        .UpdateScratchCardUI();*/
-
-					                                           KeepOnLoad.DestroyAll();
-					                                           PlayerController.Instance.transform
-					                                                           .position = new Vector3(0f, 1f, 0f);
-					                                           dead = false;
-
-					                                           ApplySkills();
-				                                           });
+				SceneTransition.Instance.TransitionToScene("GameSummary", () => { });
 			}
 		}
 

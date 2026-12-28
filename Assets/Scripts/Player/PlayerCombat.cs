@@ -13,7 +13,7 @@ namespace Player {
 	public class PlayerCombat : MonoBehaviour {
 		public static PlayerCombat Instance;
 
-		 #region Fields
+		#region Fields
 
 		[SerializeField] private Transform  mouseCircle;
 		[SerializeField] private GameObject parryShockwavePrefab;
@@ -167,10 +167,10 @@ namespace Player {
 				            transform.position.y);
 
 			var spawnedVfx = Instantiate(slashVFX, slashPosition, slashVFX.transform.rotation);
-			spawnedVfx.transform.parent     = transform;
+			spawnedVfx.transform.parent = transform;
 			//spawnedVfx.transform.localScale = new Vector3(slashRadius, slashRadius, slashRadius);
 			spawnedVfx.SetActive(true);
-			Destroy(spawnedVfx, 0.1f);
+			Destroy(spawnedVfx, 0.2f);
 
 			var enemies = Physics2D.OverlapCircleAll(slashPosition, slashRadius, enemyLayer);
 
