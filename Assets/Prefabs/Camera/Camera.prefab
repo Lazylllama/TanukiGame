@@ -1248,7 +1248,7 @@ MonoBehaviour:
   lastKillSlowestSpeed: 0.15
   lastKillDuration: 1.9
   lastKillZoom: 0.75
-  letterboxBarHeight: 155
+  letterboxBarHeight: 138
   letterboxBarDuration: 0.67
   topLetterboxBar: {fileID: 7085070247811912080}
   bottomLetterboxBar: {fileID: 6874239323646031195}

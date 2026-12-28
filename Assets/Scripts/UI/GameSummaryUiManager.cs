@@ -134,5 +134,18 @@ namespace UI {
 			         .setOnComplete(() => Lib.Feel.Punch(expEarnedText.transform, Vector3.one, 0.15f))
 			         .setIgnoreTimeScale(true);
 		}
+
+		//? UI
+		public void OnPlayAgain() {
+			SceneTransition.Instance.TransitionToScene("PreGameScene");
+		}
+
+		public void OnSkillTree() {
+			SceneTransition.Instance.TransitionToScene("Skilltree");
+		}
+
+		public void OnMainMenu() {
+			SceneTransition.Instance.TransitionToScene("MainMenu");
+		}
 	}
 }
