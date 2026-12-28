@@ -6,6 +6,7 @@ using Room;
 using Scratch;
 using UI;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = System.Random;
 
 namespace Logic {
@@ -35,6 +36,7 @@ namespace Logic {
 		[SerializeField] public  int           roomsUntilChallenge = 4;
 
 		// state
+		public  bool  isInRoomSelector;
 		public  bool  inRoom, dead;
 		public  float roomTimeLeft;
 		public  float playerHealth;
@@ -72,10 +74,12 @@ namespace Logic {
 		private void FixedUpdate() {
 			if (invulnerabilityTimer > 0)
 				invulnerabilityTimer -= Time.fixedDeltaTime;
-
+			if (isInRoomSelector || !inRoom) return;
 			if (roomTimeLeft > 0) {
 				roomTimeLeft -= Time.deltaTime;
 				if (GameUIManager.Instance) GameUIManager.Instance.UpdateTimerUI(roomTimeLeft);
+			} else {
+				LoadRoom();
 			}
 		}
 
@@ -127,7 +131,7 @@ namespace Logic {
 			cardCount = 0;
 			//GameUIManager.Instance.UpdateScratchCardUI();
 			SceneTransition.Instance.TransitionToScene("RoomSelectorScene",
-			                                           () => { inRoom = true; });
+			                                           () => { inRoom = false; });
 		}
 
 		public void FinishRoom() {
