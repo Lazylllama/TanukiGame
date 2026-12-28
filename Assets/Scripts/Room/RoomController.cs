@@ -59,7 +59,9 @@ namespace Room {
 		}
 
 		private void Start() {
-			selectedRoomConfiguration = GeneratedRoomConfig();
+			GameManager.Instance.isInRoomSelector = true;
+			GameManager.Instance.inRoom           = false;
+			selectedRoomConfiguration             = GeneratedRoomConfig();
 
 			roomName.text        = selectedRoomConfiguration.name;
 			roomDescription.text = selectedRoomConfiguration.description;
@@ -86,7 +88,9 @@ namespace Room {
 
 		public void OnStartGame() {
 			if (isRerolling || isStarting) return;
-			isStarting = true;
+			isStarting                            = true;
+			GameManager.Instance.isInRoomSelector = false;
+			GameManager.Instance.inRoom           = true;
 			if (selectedRoomConfiguration.specificUI == null) {
 				void OnTransitionComplete() {
 					{
