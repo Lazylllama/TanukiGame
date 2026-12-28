@@ -13,6 +13,7 @@ namespace Room {
 		public RoomDifficulty difficulty;
 		public RoomType       type;
 		public int            secondLimit;
+		public bool           isShop;
 	}
 
 	public enum RoomDifficulty {

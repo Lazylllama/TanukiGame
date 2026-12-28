@@ -90,10 +90,10 @@ namespace Room {
 			if (isRerolling || isStarting) return;
 			isStarting                            = true;
 			GameManager.Instance.isInRoomSelector = false;
-			GameManager.Instance.inRoom           = true;
-			if (selectedRoomConfiguration.specificUI == null) {
+			if (!selectedRoomConfiguration.isShop) {
 				void OnTransitionComplete() {
 					{
+						GameManager.Instance.inRoom = true;
 						var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
 						                                  Quaternion.identity);
 						selectedRoomRefs = levelGameObject.GetComponent<RoomRefs>();
