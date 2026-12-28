@@ -972,7 +972,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 243284433989950403, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1642914051965957030, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: m_Pivot.x
@@ -1062,10 +1062,18 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1424120716}
+    - target: {fileID: 3996835750565945635, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_Name
+      value: White Image
+      objectReference: {fileID: 0}
     - target: {fileID: 4157300510551488095, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: cardCamera
       value: 
       objectReference: {fileID: 1424120716}
+    - target: {fileID: 4549757403533999563, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7325883202659299522, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
       propertyPath: cardCamera
       value: 
@@ -1075,7 +1083,10 @@ PrefabInstance:
       value: NewCardCanvas
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3996835750565945635, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+    - {fileID: 1218046647966570295, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+    - {fileID: 5547361367802876330, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1bb1676f874c277428ca2406c5790991, type: 3}

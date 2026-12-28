@@ -12,10 +12,9 @@ namespace Effects {
 		[SerializeField] private float       tiltAmount   = 8.0f;
 		[SerializeField] private float       hoverScale   = 1.08f;
 		[SerializeField] private Camera      cardCamera;
-		[SerializeField] private float       flipAngle;
-		[SerializeField] private GameObject  backImage, icon;
+		[SerializeField] private GameObject  icon;
 		[SerializeField] private CanvasGroup contentGroup;
-		[SerializeField] private float       flipDuration = 0.25f, tiltSpeedOnCard = 5.0f, tiltSpeedOffCard = 2.0f;
+		[SerializeField] private float       tiltSpeedOnCard = 5.0f, tiltSpeedOffCard = 2.0f;
 
 		private RectTransform rectTransform, iconRectTransform;
 		private Material      mat,           iconMat;
@@ -102,7 +101,7 @@ namespace Effects {
 				var rot = transform.rotation;
 				rot.y              = -currentMouse.x * tiltAmount;
 				rot.x              = currentMouse.y  * tiltAmount;
-				transform.rotation = Quaternion.Euler(new Vector3(rot.x, rot.y + flipAngle, BaseAngle));
+				transform.rotation = Quaternion.Euler(new Vector3(rot.x, rot.y, BaseAngle));
 			}
 
 			t = 1.0f - Mathf.Exp((-20.0f) * Time.deltaTime);

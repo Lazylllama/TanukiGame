@@ -47,6 +47,8 @@ namespace Logic {
 		[SerializeField] private Volume throwSlowmoVolume;
 		[SerializeField] private Volume lastKillVolume;
 
+		private Vector3      normalTargetOffset;
+		private Vector3      normalCameraDamping;
 		private CameraTarget normalTargetGroup;
 		private float        normPanYAmount;
 		private float        normalLensSize;
@@ -82,8 +84,9 @@ namespace Logic {
 				normPanYAmount = currentPositionComposer.Damping.y;
 
 			if (!currentCinemachineCamera) return;
-			normalTargetGroup = currentCinemachineCamera.Target;
-			normalLensSize    = currentCinemachineCamera.Lens.OrthographicSize;
+			normalTargetOffset = currentPositionComposer.TargetOffset;
+			normalTargetGroup  = currentCinemachineCamera.Target;
+			normalLensSize     = currentCinemachineCamera.Lens.OrthographicSize;
 		}
 
 		private void Update() {
@@ -156,14 +159,14 @@ namespace Logic {
 
 		public void LastKill(Vector3 position) => StartCoroutine(LastKillCoroutine(position));
 
-		public void SetLetterboxBars(bool enabled) {
+		public void SetLetterboxBars(bool state) {
 			if (!topLetterboxBar || !bottomLetterboxBar) {
 				Debug.Log("No letterbox bars assigned to CameraFXController.");
 				return;
 			}
 
 			LeanTween.cancel(topLetterboxBar.gameObject);
-			LeanTween.value(topLetterboxBar.gameObject, topLetterboxBar.sizeDelta.y, enabled ? letterboxBarHeight : 0f,
+			LeanTween.value(topLetterboxBar.gameObject, topLetterboxBar.sizeDelta.y, state ? letterboxBarHeight : 0f,
 			                letterboxBarDuration)
 			         .setIgnoreTimeScale(true)
 			         .setEaseInOutQuad()
@@ -172,7 +175,7 @@ namespace Logic {
 
 			LeanTween.cancel(bottomLetterboxBar.gameObject);
 			LeanTween.value(bottomLetterboxBar.gameObject, bottomLetterboxBar.sizeDelta.y,
-			                enabled ? letterboxBarHeight : 0f,
+			                state ? letterboxBarHeight : 0f,
 			                letterboxBarDuration)
 			         .setIgnoreTimeScale(true)
 			         .setEaseInOutQuad()
@@ -180,10 +183,34 @@ namespace Logic {
 				                               new Vector2(bottomLetterboxBar.sizeDelta.x, value));
 		}
 
+		public void SetCameraDampened(bool dampen) {
+			if (!currentPositionComposer) return;
+
+			if (dampen) {
+				currentPositionComposer.Damping = normalCameraDamping;
+			} else {
+				normalCameraDamping             = currentPositionComposer.Damping;
+				currentPositionComposer.Damping = Vector3.zero;
+			}
+		}
+
+		private void SetCameraTargetOffset(Vector3 offset) {
+			if (!currentPositionComposer) return;
+			currentPositionComposer.TargetOffset = offset;
+		}
+
 		private void SetCameraTarget(Transform target) => currentCinemachineCamera.Target.TrackingTarget = target;
-		private void SetCameraZoom(float       size) => currentCinemachineCamera.Lens.OrthographicSize = size;
+
+		private void SetCameraZoom(float size, float duration = 0f) {
+			LeanTween.value(gameObject, currentCinemachineCamera.Lens.OrthographicSize, size, duration)
+			         .setIgnoreTimeScale(true)
+			         .setEaseOutQuad()
+			         .setOnUpdate((value) => currentCinemachineCamera.Lens.OrthographicSize = normalLensSize * value);
+		}
+
 		private void ResetCameraTarget() => currentCinemachineCamera.Target = normalTargetGroup;
-		private void ResetCameraZoom() => currentCinemachineCamera.Lens.OrthographicSize = normalLensSize;
+		private void ResetCameraZoom()   => currentCinemachineCamera.Lens.OrthographicSize = normalLensSize;
+		private void ResetTargetOffset() => currentPositionComposer.TargetOffset = normalTargetOffset;
 
 		#endregion
 
@@ -208,6 +235,7 @@ namespace Logic {
 				lastKillVolume.weight = Mathf.Lerp(1f,                   0f, t * t * t);
 
 				SetCameraTarget(transform);
+				SetCameraTargetOffset(Vector3.zero);
 				SetCameraZoom(normalLensSize * Mathf.Lerp(1f, lastKillZoom, MathF.Sin(t * Mathf.PI)));
 				yield return null;
 			}
@@ -217,6 +245,7 @@ namespace Logic {
 
 			uiCamera.enabled = true;
 
+			ResetTargetOffset();
 			ResetCameraTarget();
 			ResetCameraZoom();
 			SetLetterboxBars(false);
@@ -232,8 +261,11 @@ namespace Logic {
 				yield return null;
 			}
 
+			SetCameraTargetOffset(Vector3.zero);
 			SetLetterboxBars(true);
-			uiCamera.enabled = false;
+			SetCameraZoom(0.5f);
+			
+			if (uiCamera) uiCamera.enabled = false;
 
 			transform.position = position;
 
@@ -243,15 +275,15 @@ namespace Logic {
 				yield return null;
 			}
 
-			uiCamera.enabled = true;
+			if (uiCamera) uiCamera.enabled = true;
+			
 			SetLetterboxBars(false);
-		}
+			ResetCameraZoom();
+			ResetTargetOffset();
+			yield return new WaitForSecondsRealtime(letterboxBarDuration);
 
-		public void ResetCamera() {
+			PlayerController.Instance.MovementDisabled = false;
 		}
-		
-		
-		
 
 		#endregion
 	}

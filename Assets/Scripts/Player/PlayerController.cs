@@ -50,6 +50,7 @@ namespace Player {
 		public                         Rigidbody2D PlayerRb         { get;         set; }
 		public                         bool        MovementDisabled { get;         set; }
 		public                         PlayerInput PlayerInput      { get;         private set; }
+		public                         bool        IsDoingWalkIn    { get;         private set; }
 
 		//? Private floats
 		private                  float dashTimer;
@@ -278,12 +279,19 @@ namespace Player {
 		/// <param name="targetPosition">Where to walk to</param>
 		/// <returns></returns>
 		public IEnumerator PlayerWalkIn(Vector3 targetPosition) {
+			IsDoingWalkIn    = true;
 			MovementDisabled = true;
 
-			while (Vector3.Distance(transform.position, targetPosition) > 0.1f) {
-				moveVector = Mathf.Clamp(targetPosition.x - transform.position.x, -1f, 1f) * Vector2.right;
+			yield return new WaitForSecondsRealtime(1f);
+
+			while (Vector3.Distance(transform.position,
+			                        new Vector3(targetPosition.x, transform.position.y, transform.position.z)) >
+			       0.25f) {
+				moveVector = Mathf.Clamp(targetPosition.x - transform.position.x, -0.1f, 0.1f) * Vector2.right;
 				yield return null;
 			}
+
+			moveVector = Vector2.zero;
 
 			GameManager.Instance.GameActive = true;
 		}
@@ -307,7 +315,7 @@ namespace Player {
 		}
 
 		private void OnDescend(InputValue value) {
-			descendPressed = value.isPressed;
+			descendPressed = !MovementDisabled && value.isPressed;
 		}
 
 		#endregion

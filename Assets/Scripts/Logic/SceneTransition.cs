@@ -16,11 +16,6 @@ namespace Logic {
 		[SerializeField] private float    flashTime = 0.2f;
 		[SerializeField] private bool     enableTestKeys;
 
-		public float SceneTransitionTime => coverTime + holdTime + flashTime;
-
-		private CinemachinePositionComposer positionComposer;
-		private Vector3                     cameraDamping;
-
 		public static SceneTransition Instance;
 
 		private static readonly int ProgressPropId      = Shader.PropertyToID("_Progress");
@@ -44,9 +39,6 @@ namespace Logic {
 
 			mat.SetFloat(ProgressPropId,      0f);
 			mat.SetFloat(FlashStrengthPropId, 0f);
-
-			if (Camera.main != null)
-				positionComposer = Camera.main.GetComponentInChildren<CinemachinePositionComposer>();
 
 			DontDestroyOnLoad(gameObject);
 		}
@@ -95,17 +87,6 @@ namespace Logic {
 			         .setIgnoreTimeScale(true);
 		}
 
-		private void SetCameraDampened(bool dampen) {
-			if (!positionComposer) return;
-
-			if (dampen) {
-				positionComposer.Damping = cameraDamping;
-			} else {
-				cameraDamping            = positionComposer.Damping;
-				positionComposer.Damping = Vector3.zero;
-			}
-		}
-
 		private IEnumerator TransitionCoroutine(string sceneName, Action onScreenCovered) {
 			if (PlayerController.Instance) PlayerController.Instance.MovementDisabled = true;
 			busy = true;
@@ -123,7 +104,7 @@ namespace Logic {
 				while (loadScene.progress < 0.9f) yield return null;
 
 				Flash();
-				SetCameraDampened(false);
+				if (CameraManager.Instance) CameraManager.Instance.SetCameraDampened(false);
 
 				onScreenCovered?.Invoke();
 				yield return null; // render frame
@@ -137,10 +118,13 @@ namespace Logic {
 				TweenProgress(false, coverTime);
 				yield return new WaitForSecondsRealtime(coverTime);
 
-				SetCameraDampened(true);
+				if (CameraManager.Instance) CameraManager.Instance.SetCameraDampened(true);
 
 				busy = false;
-				if (PlayerController.Instance) PlayerController.Instance.MovementDisabled = false;
+
+				if (PlayerController.Instance && !PlayerController.Instance.IsDoingWalkIn) {
+					PlayerController.Instance.MovementDisabled = false;
+				}
 			}
 		}
 
@@ -151,15 +135,22 @@ namespace Logic {
 			TweenProgress(true, duration);
 
 			yield return new WaitForSecondsRealtime(duration);
-			SetCameraDampened(false);
+			CameraManager.Instance.SetCameraDampened(false);
 			onScreenCovered?.Invoke();
 
 			yield return new WaitForSecondsRealtime(duration);
 			TweenProgress(false, duration);
-			SetCameraDampened(true);
+			yield return new WaitForSecondsRealtime(duration);
+
+			CameraManager.Instance.SetCameraDampened(true);
 
 			busy = false;
-			if (PlayerController.Instance) PlayerController.Instance.MovementDisabled = false;
+
+			Debug.Log("Scene transition complete");
+
+			if (PlayerController.Instance && !PlayerController.Instance.IsDoingWalkIn) {
+				PlayerController.Instance.MovementDisabled = false;
+			}
 		}
 
 		private void TestTransition()        => TransitionToScene("PreGameScene", () => { });

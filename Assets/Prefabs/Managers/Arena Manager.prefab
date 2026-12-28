@@ -496,6 +496,8 @@ Transform:
   - {fileID: 2933287106424007974}
   - {fileID: 6276383796942351831}
   - {fileID: 5573708382265736407}
+  - {fileID: 7219223420564515922}
+  - {fileID: 6137791145406187213}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6291500673371682856
@@ -532,7 +534,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e5abbe336ccb3409de02e0f5f4021e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.RoomRefs
-  playerSpawnPoint: {fileID: 4843704336504656091}
+  playerSpawnPointStart: {fileID: 2786349613896937429}
+  playerSpawnPointEnd: {fileID: 4570069344511837332}
   roomDoor: {fileID: 2022342279143215612}
 --- !u!1 &2767802388614933761
 GameObject:
@@ -560,6 +563,37 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -15.5476, y: -2.84268, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4007740181606818469}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2786349613896937429
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7219223420564515922}
+  m_Layer: 0
+  m_Name: PlayerSpawnPointStart
+  m_TagString: Untagged
+  m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7219223420564515922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2786349613896937429}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10.17, y: -10.67, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1167,6 +1201,37 @@ MonoBehaviour:
       type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_Cache: []
+--- !u!1 &4570069344511837332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6137791145406187213}
+  m_Layer: 0
+  m_Name: PlayerSpawnPointEnd
+  m_TagString: Untagged
+  m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6137791145406187213
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4570069344511837332}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.56, y: -10.67, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4007740181606818469}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5150118913463324858
 GameObject:
   m_ObjectHideFlags: 0
@@ -20505,17 +20570,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8484437572609762449, guid: 759dcbc7b8044b34eb3440daebcc0aa2, type: 3}
   m_PrefabInstance: {fileID: 7615035648972698989}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4843704336504656091}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b080ba461a9db9c478ca764f82d68cdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!1 &4843704336504656091 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3068712754447984054, guid: 759dcbc7b8044b34eb3440daebcc0aa2, type: 3}
-  m_PrefabInstance: {fileID: 7615035648972698989}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5501145385588739995 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2736486561339144950, guid: 759dcbc7b8044b34eb3440daebcc0aa2, type: 3}
