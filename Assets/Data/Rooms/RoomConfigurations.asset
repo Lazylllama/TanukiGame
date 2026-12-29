@@ -22,6 +22,7 @@ MonoBehaviour:
     difficulty: 0
     type: 0
     secondLimit: 232
+    isShop: 0
   - name: Shop room
     description: Perfect place for a drink or a molotov..
     roomIcon: {fileID: 2800000, guid: b51fb4a44ae024c479b12e9b63e6d264, type: 3}
@@ -31,6 +32,7 @@ MonoBehaviour:
     difficulty: 0
     type: 2
     secondLimit: 0
+    isShop: 1
   - name: Parkour Room Medium
     description: A place to test your movement.
     roomIcon: {fileID: 2800000, guid: 4dbfff10286492a4bb3559a5b19ca029, type: 3}
@@ -40,6 +42,7 @@ MonoBehaviour:
     difficulty: 1
     type: 0
     secondLimit: 60
+    isShop: 0
   - name: Combat Room Medium
     description: Is your blade sharp enough for this?
     roomIcon: {fileID: 2800000, guid: 245dae3c10099594a92093e177c80fd2, type: 3}
@@ -49,6 +52,7 @@ MonoBehaviour:
     difficulty: 1
     type: 1
     secondLimit: 60
+    isShop: 0
   - name: Combat Room Easy
     description: Comabt
     roomIcon: {fileID: 2800000, guid: 245dae3c10099594a92093e177c80fd2, type: 3}
@@ -58,6 +62,7 @@ MonoBehaviour:
     difficulty: 0
     type: 1
     secondLimit: 60
+    isShop: 0
   - name: Combat Room Easy
     description: Comabt
     roomIcon: {fileID: 2800000, guid: 245dae3c10099594a92093e177c80fd2, type: 3}
@@ -67,6 +72,7 @@ MonoBehaviour:
     difficulty: 0
     type: 1
     secondLimit: 60
+    isShop: 0
   - name: Arena room
     description: Are you ready for this?
     roomIcon: {fileID: 2800000, guid: 13db48505bd09464ea4a06ceb45b8429, type: 3}
@@ -76,3 +82,4 @@ MonoBehaviour:
     difficulty: 0
     type: 3
     secondLimit: 60
+    isShop: 0
