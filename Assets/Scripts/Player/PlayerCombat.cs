@@ -8,6 +8,7 @@ using UI;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace Player {
 	public class PlayerCombat : MonoBehaviour {
@@ -54,6 +55,8 @@ namespace Player {
 		[SerializeField] private GameObject slashVFX;
 		[SerializeField] private Camera     mainCamera;
 		[SerializeField] public  GameObject throwObject;
+		[SerializeField] public  Image      parryBarEffect1;
+		[SerializeField] public  Image      parryBarEffect2;
 
 		[Header("FMOD")]
 		[SerializeField] private EventReference meleeSound, throwSound;
@@ -97,6 +100,7 @@ namespace Player {
 		//? Coroutines
 		private Coroutine parryCoroutine;
 		private Coroutine throwAttackCoroutine;
+		private Coroutine parryBarVisualCoroutine;
 
 		#endregion
 
@@ -115,7 +119,22 @@ namespace Player {
 			playerInput    = GetComponent<PlayerInput>();
 		}
 
+		private void Start() {
+			parryBarEffect1.gameObject.SetActive(false);
+			parryBarEffect2.gameObject.SetActive(false);
+		}
+
 		private void Update() {
+			if (Mathf.Approximately(GameUIManager.Instance.parryBarValue, 1)) {
+				parryBarVisualCoroutine ??= StartCoroutine(ParryBarVisualEffect());
+			} else {
+				if (parryBarVisualCoroutine == null) {
+					parryBarEffect1.gameObject.SetActive(false);
+					parryBarEffect2.gameObject.SetActive(false);
+				}
+				parryBarVisualCoroutine = null;
+			}
+
 			UpdateAim();
 			UpdateTimers();
 			InputHeldChecker();
@@ -199,8 +218,7 @@ namespace Player {
 		}
 
 		private void ActivateParryBar() {
-			if (!Mathf.Approximately(GameUIManager.Instance.parryBarValue, 1) ||
-			    !GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
+			if (!Mathf.Approximately(GameUIManager.Instance.parryBarValue, 1)) return;
 			StartCoroutine(PlayerCombatUpgrades.ParryBarActivate());
 		}
 
@@ -220,6 +238,18 @@ namespace Player {
 		private void ThrowAttack() {
 			if (!(throwTimer <= 0f) || !throwReady) return;
 			throwAttackCoroutine ??= StartCoroutine(ThrowAttackIEnumerator());
+		}
+
+		private IEnumerator ParryBarVisualEffect() {
+			while (true) {
+				parryBarEffect1.gameObject.SetActive(true);
+				parryBarEffect2.gameObject.SetActive(false);
+				yield return new WaitForSeconds(0.5f);
+				parryBarEffect1.gameObject.SetActive(false);
+				parryBarEffect2.gameObject.SetActive(true);
+				yield return new WaitForSeconds(0.5f);
+				yield return null;
+			}
 		}
 
 		private IEnumerator ThrowAttackIEnumerator() {
