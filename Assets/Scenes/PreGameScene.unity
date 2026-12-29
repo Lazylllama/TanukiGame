@@ -155,6 +155,11 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 2605474239605505734, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
   m_PrefabInstance: {fileID: 2841414791467691585}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &117710638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8938741390456861712, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
+  m_PrefabInstance: {fileID: 4031720703594700218}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &157736411
 GameObject:
   m_ObjectHideFlags: 8
@@ -670,6 +675,11 @@ RectTransform:
   m_AnchoredPosition: {x: -55.26, y: 7.11}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &367115569 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1012638143562718422, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
+  m_PrefabInstance: {fileID: 4031720703594700218}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &416937892
 GameObject:
   m_ObjectHideFlags: 0
@@ -32317,17 +32327,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4475443842020270980, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5908191830973882079, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: m_Name
       value: Camera
-      objectReference: {fileID: 0}
-    - target: {fileID: 6027239651536708114, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32598,6 +32600,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7303461121465424375, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
+      propertyPath: parryDrip1
+      value: 
+      objectReference: {fileID: 117710638}
+    - target: {fileID: 7303461121465424375, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
+      propertyPath: parryDrip2
+      value: 
+      objectReference: {fileID: 367115569}
     - target: {fileID: 7563555034663270806, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
