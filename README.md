@@ -5,8 +5,7 @@ Last Draw is a 2D roguelike where you play as a [Tanuki](https://en.wikipedia.or
 > This project is a work in progress, and is far from complete so keep that in mind!
 
 ## Download
-> Hi there Taiyaki reviewer- below is a link to download the game and its pretty much as shrimple as that, no different than any other unity game on itch. On itch there is also screenshots since that's where they are supposed to go- no? EDIT: apparently not
-- check the bottom of the README.
+> Hi there Taiyaki reviewer- below is a link to download the game and its pretty much as shrimple as that, no different than any other unity game on itch. On itch there is also screenshots since that's where they are supposed to go- no? EDIT: apparently not- check the bottom of the README.
 
 You can download the game on the [Itch](https://lazylllama.itch.io/last-draw) page!
 
