@@ -55,9 +55,7 @@ namespace Player {
 		[SerializeField] private GameObject slashVFX;
 		[SerializeField] private Camera     mainCamera;
 		[SerializeField] public  GameObject throwObject;
-		[SerializeField] public  Image      parryBarEffect1;
-		[SerializeField] public  Image      parryBarEffect2;
-
+		
 		[Header("FMOD")]
 		[SerializeField] private EventReference meleeSound, throwSound;
 
@@ -118,23 +116,9 @@ namespace Player {
 			playerRb       = GetComponent<Rigidbody2D>();
 			playerInput    = GetComponent<PlayerInput>();
 		}
-
-		private void Start() {
-			parryBarEffect1.gameObject.SetActive(false);
-			parryBarEffect2.gameObject.SetActive(false);
-		}
+		
 
 		private void Update() {
-			if (Mathf.Approximately(GameUIManager.Instance.parryBarValue, 1)) {
-				parryBarVisualCoroutine ??= StartCoroutine(ParryBarVisualEffect());
-			} else {
-				if (parryBarVisualCoroutine == null) {
-					parryBarEffect1.gameObject.SetActive(false);
-					parryBarEffect2.gameObject.SetActive(false);
-				}
-				parryBarVisualCoroutine = null;
-			}
-
 			UpdateAim();
 			UpdateTimers();
 			InputHeldChecker();
@@ -187,7 +171,7 @@ namespace Player {
 			var spawnedVfx = Instantiate(slashVFX, slashPosition, slashVFX.transform.rotation);
 			spawnedVfx.transform.parent = transform;
 			spawnedVfx.SetActive(true);
-			Destroy(spawnedVfx, 0.2f);
+			Destroy(spawnedVfx, 0.15f);
 
 			var enemies = Physics2D.OverlapCircleAll(slashPosition, slashRadius, enemyLayer);
 
@@ -239,19 +223,7 @@ namespace Player {
 			if (!(throwTimer <= 0f) || !throwReady) return;
 			throwAttackCoroutine ??= StartCoroutine(ThrowAttackIEnumerator());
 		}
-
-		private IEnumerator ParryBarVisualEffect() {
-			while (true) {
-				parryBarEffect1.gameObject.SetActive(true);
-				parryBarEffect2.gameObject.SetActive(false);
-				yield return new WaitForSeconds(0.5f);
-				parryBarEffect1.gameObject.SetActive(false);
-				parryBarEffect2.gameObject.SetActive(true);
-				yield return new WaitForSeconds(0.5f);
-				yield return null;
-			}
-		}
-
+		
 		private IEnumerator ThrowAttackIEnumerator() {
 			currentThrowForce = throwMinForce;
 			var inAriTimeSlowTimer = inAirTimeSlowLength;

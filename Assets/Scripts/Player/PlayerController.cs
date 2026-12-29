@@ -279,21 +279,20 @@ namespace Player {
 		/// <param name="targetPosition">Where to walk to</param>
 		/// <returns></returns>
 		public IEnumerator PlayerWalkIn(Vector3 targetPosition) {
-			IsDoingWalkIn    = true;
-			MovementDisabled = true;
+			IsDoingWalkIn           = true;
+			MovementDisabled        = true;
+			moveVector              = Vector2.zero;
+			PlayerRb.linearVelocity = Vector2.zero;
 
 			yield return new WaitForSecondsRealtime(1f);
 
-			while (Vector3.Distance(transform.position,
-			                        new Vector3(targetPosition.x, transform.position.y, transform.position.z)) >
-			       0.25f) {
+			while (Mathf.Abs(targetPosition.x - transform.position.x) > 0.25f) {
 				moveVector = Mathf.Clamp(targetPosition.x - transform.position.x, -0.1f, 0.1f) * Vector2.right;
 				yield return null;
 			}
 
-			moveVector = Vector2.zero;
-
-			GameManager.Instance.GameActive = true;
+			moveVector    = Vector2.zero;
+			IsDoingWalkIn = false;
 		}
 
 		#region Input Callbacks

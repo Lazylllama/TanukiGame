@@ -1070,6 +1070,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: NewCardCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7664318218358850908, guid: 1bb1676f874c277428ca2406c5790991, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30679,6 +30683,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneTransition
       objectReference: {fileID: 0}
+    - target: {fileID: 6491170623291534152, guid: fb39998130d0d424eb3a70cb802a7cfa, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6703937059986687846, guid: fb39998130d0d424eb3a70cb802a7cfa, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -32269,26 +32277,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1377772058554342745, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1566967116829815818, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_Layer
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 1661834448189989527, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_Layer
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 2498174897725573495, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2605474239605505734, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_CullingMask.m_Bits
-      value: 8151
-      objectReference: {fileID: 0}
     - target: {fileID: 2843614610381946039, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1
@@ -32329,17 +32317,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5591015758906765576, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_Layer
-      value: 11
+    - target: {fileID: 4475443842020270980, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5908191830973882079, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
       propertyPath: m_Name
       value: Camera
       objectReference: {fileID: 0}
-    - target: {fileID: 9028050304130043268, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
-      propertyPath: m_CullingMask.m_Bits
-      value: 32
+    - target: {fileID: 6027239651536708114, guid: 8b9a4603831eb624aae0ff397026f440, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32569,10 +32557,6 @@ PrefabInstance:
     - target: {fileID: 4445015565140228884, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4540041048462555656, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
-      propertyPath: m_Camera
-      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4852537701756302512, guid: 797bec4d49a33c04692fb484dc4b2dd3, type: 3}
       propertyPath: m_AnchorMax.y

@@ -102,14 +102,11 @@ namespace Room {
 						                                  Quaternion.identity);
 						selectedRoomRefs = levelGameObject.GetComponent<RoomRefs>();
 
-						GameUIManager.Instance.ShowBanner(selectedRoomConfiguration.name, 1f);
-
 						PlayerController.Instance.transform.position =
 							selectedRoomRefs.playerSpawnPointStart.transform.position;
 
 						var endPos = selectedRoomRefs.playerSpawnPointEnd.transform.position;
 
-						StartCoroutine(PlayerController.Instance.PlayerWalkIn(endPos));
 						StartCoroutine(CameraManager.Instance.EnterRoomCoroutine(endPos));
 
 						GameManager.Instance.CurrentRoomConfiguration = selectedRoomConfiguration;

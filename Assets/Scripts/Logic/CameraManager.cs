@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Player;
+using UI;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -98,7 +99,7 @@ namespace Logic {
 		#endregion
 
 		#region Functions
-
+ 
 		public void LerpYDamping(bool isPlayerFalling) {
 			if (isLerpingYDamping) return;
 			if (lerpedFromPlayerFall == isPlayerFalling) return;
@@ -202,7 +203,10 @@ namespace Logic {
 		private void SetCameraTarget(Transform target) => currentCinemachineCamera.Target.TrackingTarget = target;
 
 		private void SetCameraZoom(float size, float duration = 0f) {
-			LeanTween.value(gameObject, currentCinemachineCamera.Lens.OrthographicSize, size, duration)
+			var zoomTarget = currentCinemachineCamera.gameObject;
+
+			LeanTween.cancel(zoomTarget);
+			LeanTween.value(zoomTarget, currentCinemachineCamera.Lens.OrthographicSize / normalLensSize, size, duration)
 			         .setIgnoreTimeScale(true)
 			         .setEaseOutQuad()
 			         .setOnUpdate((value) => currentCinemachineCamera.Lens.OrthographicSize = normalLensSize * value);
@@ -257,26 +261,17 @@ namespace Logic {
 		/// <param name="position">where to put camera</param>
 		/// <returns></returns>
 		public IEnumerator EnterRoomCoroutine(Vector3 position) {
-			while (SceneTransition.Instance.Busy) {
-				yield return null;
-			}
+			var walkIn = StartCoroutine(PlayerController.Instance.PlayerWalkIn(position));
 
 			SetCameraTargetOffset(Vector3.zero);
 			SetLetterboxBars(true);
 			SetCameraZoom(0.5f);
 
 			if (uiCamera) uiCamera.enabled = false;
-
-			transform.position = position;
-
-			yield return new WaitForSecondsRealtime(letterboxBarDuration);
-
-			while (!GameManager.Instance.GameActive) {
-				yield return null;
-			}
-
+			yield return walkIn;
 			if (uiCamera) uiCamera.enabled = true;
 
+			GameUIManager.Instance.ShowBanner(GameManager.Instance.CurrentRoomConfiguration.name);
 			SetLetterboxBars(false);
 			ResetCameraZoom();
 			ResetTargetOffset();

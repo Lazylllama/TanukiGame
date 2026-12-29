@@ -39,6 +39,7 @@ namespace UI {
 		[SerializeField] private RawImage        bannerFade;
 
 		[Header("Parry bar")]
+		[SerializeField] public GameObject parryDrip1, parryDrip2;
 		[SerializeField] public Image parryBarImage;
 		[SerializeField] private float parryBarFillMax, parryBarFillMin;
 
@@ -75,6 +76,14 @@ namespace UI {
 			ShowBanner("Training Grounds", 3f);
 		}
 
+		private void Update() {
+			var full = Mathf.Approximately(parryBarValue, 1f);
+			var showFirst = Time.time % 1f < 0.5f;
+			
+			parryDrip1.SetActive(full && showFirst);
+			parryDrip2.SetActive(full && !showFirst);	
+		}
+
 		#endregion
 
 		#region Public Functions
@@ -92,7 +101,7 @@ namespace UI {
 		}
 
 		public void UpdateParryBottle(float value) {
-			parryBarValue = value;
+			parryBarValue = Mathf.Clamp01(value);
 
 			if (Mathf.Approximately(parryBarImage.fillAmount, value)) return;
 
