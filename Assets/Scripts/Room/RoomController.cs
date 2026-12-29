@@ -97,6 +97,10 @@ namespace Room {
 			if (!selectedRoomConfiguration.isShop) {
 				void OnTransitionComplete() {
 					{
+						if (selectedRoomConfiguration.specificUI) {
+							Instantiate(selectedRoomConfiguration.specificUI);
+						}
+
 						GameManager.Instance.inRoom = true;
 						var levelGameObject = Instantiate(selectedRoomConfiguration.levelPrefab, new Vector3(0, 0, 0),
 						                                  Quaternion.identity);

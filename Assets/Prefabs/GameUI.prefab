@@ -2418,6 +2418,8 @@ MonoBehaviour:
   bannerGroup: {fileID: 5949043955179746767}
   bannerText: {fileID: 1885910483900688205}
   bannerFade: {fileID: 7531122047399300257}
+  parryDrip1: {fileID: 8938741390456861712}
+  parryDrip2: {fileID: 1012638143562718422}
   parryBarImage: {fileID: 5247841206259236918}
   parryBarFillMax: 0.75
   parryBarFillMin: 0.1
