@@ -415,6 +415,13 @@ MonoBehaviour:
   roomIcon: {fileID: 1314846261}
   rerollAmount: {fileID: 1252558318}
   roomsLeftUntilChallengeAmount: {fileID: 947685123}
+  spinSoundEffect:
+    Guid:
+      Data1: 903599451
+      Data2: 1278207857
+      Data3: -543497851
+      Data4: -1259160658
+    Path: event:/UI/WheelScroll
   selectedRoomConfiguration:
     name: 
     description: 

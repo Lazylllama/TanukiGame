@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using Enemy;
+using FMODUnity;
 using Logic;
 using Player;
 using TMPro;
@@ -31,6 +32,9 @@ namespace Room {
 		[SerializeField] private TextMeshProUGUI roomsLeftUntilChallengeAmount;
 
 		private int selectedRoomType; // 0 = combat 1 = parkour 2 = shop 3 = arena
+
+		[Header("FMOD")]
+		[SerializeField] private EventReference spinSoundEffect;
 
 		[Header("Refs")]
 		public RoomConfigurationData selectedRoomConfiguration;
@@ -115,7 +119,6 @@ namespace Room {
 
 						GameUIManager.Instance.uiCanvas.gameObject.SetActive(true);
 						GameUIManager.Instance.UpdateRerollUI();
-						GameUIManager.Instance.UpdateParryBarUI();
 
 						if (selectedRoomConfiguration.type != RoomType.Parkour) return;
 
@@ -153,10 +156,10 @@ namespace Room {
 				currentUiChangeAmount     += Time.deltaTime;
 
 				if (currentUiChangeAmount > uiChangeAmount) {
+					RuntimeManager.PlayOneShot(spinSoundEffect);
 					currentUiChangeAmount =  0;
 					uiChangeAmount        += uiChangeTime * 0.75f;
-					Debug.Log("Ui change");
-					selectedRoomType = NextWheelSpinRoom();
+					selectedRoomType      =  NextWheelSpinRoom();
 
 
 					var roomConfigs = selectedRoomType switch {

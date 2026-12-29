@@ -58,7 +58,6 @@ namespace Player {
 		[Header("FMOD")]
 		[SerializeField] private EventReference meleeSound, throwSound;
 
-
 		public bool    IsChargingThrow => throwAttackCoroutine != null;
 		public float   ThrowCharge     => Mathf.InverseLerp(throwMinForce, throwMaxForce, currentThrowForce);
 		public Vector2 ThrowImpulse    => ((Vector2)(mouseVector - transform.position)).normalized * currentThrowForce;
@@ -168,7 +167,6 @@ namespace Player {
 
 			var spawnedVfx = Instantiate(slashVFX, slashPosition, slashVFX.transform.rotation);
 			spawnedVfx.transform.parent = transform;
-			//spawnedVfx.transform.localScale = new Vector3(slashRadius, slashRadius, slashRadius);
 			spawnedVfx.SetActive(true);
 			Destroy(spawnedVfx, 0.2f);
 
@@ -201,7 +199,7 @@ namespace Player {
 		}
 
 		private void ActivateParryBar() {
-			if (!Mathf.Approximately(GameUIManager.Instance.parryBarSlider.value, 1) ||
+			if (!Mathf.Approximately(GameUIManager.Instance.parryBarValue, 1) ||
 			    !GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
 			StartCoroutine(PlayerCombatUpgrades.ParryBarActivate());
 		}
@@ -294,8 +292,9 @@ namespace Player {
 				foreach (var parriedCollider in parriedColliders) {
 					if (parriedCollider.GetComponent<IParriable>() == null) continue;
 					if (parriedColliders.Length                    <= 0) continue;
-					if (!IsParryBarActive && GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar))
-						GameUIManager.Instance.parryBarSlider.value += parryBarFillAmount;
+					if (!IsParryBarActive)
+						GameUIManager.Instance.UpdateParryBottle(GameUIManager.Instance.parryBarValue +
+						                                         parryBarFillAmount);
 
 					GameManager.Instance.GameData.Parry();
 					CameraManager.Instance.ShakeCamera(1f, CameraManager.CameraShakeType.Bounce);

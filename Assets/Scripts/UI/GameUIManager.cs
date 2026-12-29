@@ -20,7 +20,6 @@ namespace UI {
 		[SerializeField] private Image[]         heartBorderImages;
 		[SerializeField] private Image[]         heartFillImages;
 		[SerializeField] public  GameObject      uiCanvas;
-		[SerializeField] public  Slider          parryBarSlider;
 
 		[Header("Reroll")]
 		[SerializeField] private Image rerollImage;
@@ -39,9 +38,15 @@ namespace UI {
 		[SerializeField] private TextMeshProUGUI bannerText;
 		[SerializeField] private RawImage        bannerFade;
 
+		[Header("Parry bar")]
+		[SerializeField] public Image parryBarImage;
+		[SerializeField] private float parryBarFillMax, parryBarFillMin;
+
 		private CardUpgradeManager cardUpgradeManager;
 		private Action             onCardUpgrade;
 		private Color              defaultTimerColor;
+
+		public float parryBarValue;
 
 		#endregion
 
@@ -60,9 +65,11 @@ namespace UI {
 			cardUpgradeManager = FindAnyObjectByType<CardUpgradeManager>();
 			timerText.enabled  = false;
 			defaultTimerColor  = timerText.color;
-			parryBarSlider.gameObject.SetActive(false);
+
+
 			UpdateHeartsUI(false);
 			UpdateRerollUI();
+			UpdateParryBottle(0f);
 			//UpdateScratchCardUI();
 			ShowBanner("Training Grounds", 3f);
 		}
@@ -83,9 +90,18 @@ namespace UI {
 			onCardUpgrade = null;
 		}
 
-		public void UpdateParryBarUI() {
-			if (!GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.ParryBar)) return;
-			parryBarSlider.gameObject.SetActive(true);
+		public void UpdateParryBottle(float value) {
+			parryBarValue = value;
+
+			if (Mathf.Approximately(parryBarImage.fillAmount, value)) return;
+
+			var fillAmount = Mathf.Lerp(parryBarFillMin, parryBarFillMax, value);
+
+			LeanTween.cancel(parryBarImage.gameObject);
+			LeanTween.value(parryBarImage.gameObject, parryBarImage.fillAmount, fillAmount, 0.5f)
+			         .setOnUpdate(amount => parryBarImage.fillAmount = amount)
+			         .setIgnoreTimeScale(true)
+			         .setEaseOutQuad();
 		}
 
 		public void UpdateScratchCardUI() {

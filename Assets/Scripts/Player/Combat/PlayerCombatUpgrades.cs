@@ -24,14 +24,14 @@ namespace Player.Combat {
 			});
 
 			while (effectTimer > 0) {
-				effectTimer                                 -= Time.deltaTime;
-				PlayerCombat.Instance.IsParryBarActive      =  true;
-				GameUIManager.Instance.parryBarSlider.value =  effectTimer / effectDuration;
+				effectTimer                            -= Time.deltaTime;
+				PlayerCombat.Instance.IsParryBarActive =  true;
+				GameUIManager.Instance.UpdateParryBottle(effectTimer / effectDuration);
 				yield return null;
 			}
 
-			GameUIManager.Instance.parryBarSlider.value = 0f;
-			PlayerCombat.Instance.IsParryBarActive      = false;
+			GameUIManager.Instance.UpdateParryBottle(0f);
+			PlayerCombat.Instance.IsParryBarActive = false;
 
 			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
 				flat    = -flatSpeed,
