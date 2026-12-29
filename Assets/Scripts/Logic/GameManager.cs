@@ -60,6 +60,7 @@ namespace Logic {
 			GameData    = new GameData();
 
 			ApplySkills();
+			Progression.ResetProgress();
 		}
 
 		private void Start() {

@@ -136,16 +136,17 @@ namespace UI {
 		}
 
 		//? UI
-		public void OnPlayAgain() {
-			SceneTransition.Instance.TransitionToScene("PreGameScene");
-		}
+//? UI
+		public void OnPlayAgain() => LeaveSummary("PreGameScene");
+		public void OnSkillTree() => LeaveSummary("Skilltree");
+		public void OnMainMenu()  => LeaveSummary("MainMenu");
 
-		public void OnSkillTree() {
-			SceneTransition.Instance.TransitionToScene("Skilltree");
-		}
-
-		public void OnMainMenu() {
-			SceneTransition.Instance.TransitionToScene("MainMenu");
+		private static void LeaveSummary(string sceneName) {
+			SceneTransition.Instance.TransitionToScene(sceneName, () => {
+				                                                      Time.timeScale =
+					                                                      1f; // in case we died mid slow-mo
+				                                                      KeepOnLoad.DestroyAll();
+			                                                      });
 		}
 	}
 }

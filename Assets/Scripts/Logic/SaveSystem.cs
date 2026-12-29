@@ -95,6 +95,12 @@ namespace Logic {
 		public static int AddExpPlayerDamage(float damage) =>
 			AddXp(GameManager.Instance.PlayerStats.Get(Stat.XpGain, ExpPerEnemyHealth * damage));
 
+		public static void ResetProgress() {
+			SaveSystem.Data.totalXp = 0;
+			SaveSystem.Data.unlockedSkills.Clear();
+			SaveSystem.Save();
+		}
+
 		public static bool TryUnlockSkill(string id, int maxLevel) {
 			if (SkillPoints <= 0 || SkillLevel(id) >= maxLevel) return false;
 
