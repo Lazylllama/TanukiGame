@@ -25,4 +25,6 @@ MonoBehaviour:
   - stat: 7
     flat: 0
     percent: 20
+  upgradeEnum: 0
   oneInEveryHolo: 20
+  rerollCost: 0

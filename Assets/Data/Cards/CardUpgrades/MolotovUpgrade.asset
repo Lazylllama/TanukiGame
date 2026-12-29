@@ -21,4 +21,4 @@ MonoBehaviour:
   statHoloModifiers: []
   upgradeEnum: 0
   oneInEveryHolo: 0
-  rerollCost: 1
+  rerollCost: 10
