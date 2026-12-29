@@ -66,11 +66,12 @@ namespace UI {
 			timerText.enabled  = false;
 			defaultTimerColor  = timerText.color;
 
+			var canvas = GetComponent<Canvas>();
+			canvas.worldCamera = CameraManager.Instance.uiCamera;
 
 			UpdateHeartsUI(false);
 			UpdateRerollUI();
 			UpdateParryBottle(0f);
-			//UpdateScratchCardUI();
 			ShowBanner("Training Grounds", 3f);
 		}
 

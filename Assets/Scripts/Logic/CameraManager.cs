@@ -11,7 +11,7 @@ namespace Logic {
 
 		public static CameraManager Instance;
 
-		[SerializeField] private Camera uiCamera;
+		[SerializeField] public Camera uiCamera;
 
 		[Header("Fall/jump dampening")]
 		[SerializeField] private float fallPanAmount = 0.25f;
@@ -236,7 +236,7 @@ namespace Logic {
 
 				SetCameraTarget(transform);
 				SetCameraTargetOffset(Vector3.zero);
-				SetCameraZoom(normalLensSize * Mathf.Lerp(1f, lastKillZoom, MathF.Sin(t * Mathf.PI)));
+				SetCameraZoom(Mathf.Lerp(1f, lastKillZoom, MathF.Sin(t * Mathf.PI)));
 				yield return null;
 			}
 
@@ -264,7 +264,7 @@ namespace Logic {
 			SetCameraTargetOffset(Vector3.zero);
 			SetLetterboxBars(true);
 			SetCameraZoom(0.5f);
-			
+
 			if (uiCamera) uiCamera.enabled = false;
 
 			transform.position = position;
@@ -276,7 +276,7 @@ namespace Logic {
 			}
 
 			if (uiCamera) uiCamera.enabled = true;
-			
+
 			SetLetterboxBars(false);
 			ResetCameraZoom();
 			ResetTargetOffset();

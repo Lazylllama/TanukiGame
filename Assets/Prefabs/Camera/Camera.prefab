@@ -293,7 +293,7 @@ GameObject:
   - component: {fileID: 7085070247811912080}
   - component: {fileID: 4844295702550618767}
   - component: {fileID: 152376452561522769}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: TopBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -368,7 +368,7 @@ GameObject:
   - component: {fileID: 6874239323646031195}
   - component: {fileID: 5610155416041168406}
   - component: {fileID: 7887788215577208527}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: BottomBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -939,7 +939,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 8151
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -1041,7 +1041,7 @@ GameObject:
   - component: {fileID: 4600714009363104774}
   - component: {fileID: 2936143753051308507}
   - component: {fileID: 1521594045635157864}
-  m_Layer: 5
+  m_Layer: 11
   m_Name: CameraFX Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
