@@ -287,7 +287,7 @@ namespace Player {
 			yield return new WaitForSecondsRealtime(1f);
 
 			while (Mathf.Abs(targetPosition.x - transform.position.x) > 0.25f) {
-				moveVector = Mathf.Clamp(targetPosition.x - transform.position.x, -0.1f, 0.1f) * Vector2.right;
+				moveVector = Mathf.Clamp(targetPosition.x - transform.position.x, -0.25f, 0.25f) * Vector2.right;
 				yield return null;
 			}
 

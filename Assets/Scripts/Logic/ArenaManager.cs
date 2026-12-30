@@ -25,16 +25,13 @@ public class ArenaManager : MonoBehaviour {
 	// Private component references
 	private Button startButton;
 
-	private void Awake() {
-		startButton = FindAnyObjectByType<Button>();
-	}
-
 	private void Start() {
+		startButton = FindAnyObjectByType<Button>();
 		startButton.onClick.AddListener(StartChallenge);
 	}
 
 	private void Update() {
-		if (FindAnyObjectByType<EnemyHealth>() || !challengeStarted) return;
+		if (challengeCompleted || !challengeStarted || FindAnyObjectByType<EnemyHealth>()) return;
 		challengeCompleted = true;
 		GameManager.Instance.GameData.challengesCompleted++;
 		GameManager.Instance.roomsUntilChallenge = 4;

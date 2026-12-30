@@ -99,7 +99,7 @@ namespace Logic {
 		#endregion
 
 		#region Functions
- 
+
 		public void LerpYDamping(bool isPlayerFalling) {
 			if (isLerpingYDamping) return;
 			if (lerpedFromPlayerFall == isPlayerFalling) return;
@@ -263,15 +263,21 @@ namespace Logic {
 		public IEnumerator EnterRoomCoroutine(Vector3 position) {
 			var walkIn = StartCoroutine(PlayerController.Instance.PlayerWalkIn(position));
 
-			SetCameraTargetOffset(Vector3.zero);
+			SetCameraTargetOffset(new Vector3(0f, 4f, 0f));
 			SetLetterboxBars(true);
 			SetCameraZoom(0.5f);
 
 			if (uiCamera) uiCamera.enabled = false;
 			yield return walkIn;
-			if (uiCamera) uiCamera.enabled = true;
+
+			if (CountdownUiController.Instance) {
+				var countdown = StartCoroutine(CountdownUiController.Instance.ShowCountdown());
+				yield return countdown;
+			}
 
 			GameUIManager.Instance.ShowBanner(GameManager.Instance.CurrentRoomConfiguration.name);
+			if (uiCamera) uiCamera.enabled = true;
+
 			SetLetterboxBars(false);
 			ResetCameraZoom();
 			ResetTargetOffset();
