@@ -134,6 +134,14 @@ MonoBehaviour:
       Data3: 678044859
       Data4: 481268165
     Path: event:/Enemies/EnemyHit
+  critHitSound:
+    Guid:
+      Data1: 1048731241
+      Data2: 1139529638
+      Data3: 1517758369
+      Data4: -970776739
+    Path: event:/Enemies/EnemyHitCrit
+  currentEnemyHealth: 0
 --- !u!1 &1316573059449897477
 GameObject:
   m_ObjectHideFlags: 0

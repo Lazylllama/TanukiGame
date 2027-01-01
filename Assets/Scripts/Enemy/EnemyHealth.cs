@@ -15,7 +15,7 @@ namespace Enemy {
 		[SerializeField] private float flashDuration = 0.15f;
 
 		[SerializeField] private DamageIndicator damageIndicatorPrefab;
-		[SerializeField] private EventReference  hitSound;
+		[SerializeField] private EventReference  hitSound, critHitSound;
 
 		public  Action                OnDeathEvent;
 		private SpriteRenderer[]      spriteRenderers;
@@ -51,14 +51,21 @@ namespace Enemy {
 
 		public void ChangeHealth(float difference) {
 			if (IsDead) return;
-			if (difference < 0f) GameManager.Instance.GameData.DealDamage(-difference);
-			currentEnemyHealth += difference;
 
-			if (difference < 0f && damageIndicatorPrefab)
-				DamageIndicator.Spawn(damageIndicatorPrefab, transform.position, difference);
+			var damage = difference;
+
+			var isCritical = GameManager.Instance.PlayerStats.Get(Stat.CritChance, 0.15f) > UnityEngine.Random.value;
+			if (isCritical) damage *= 2f;
+
+			if (damage < 0f) GameManager.Instance.GameData.DealDamage(-damage);
+			currentEnemyHealth += damage;
+
+
+			if (damage < 0f && damageIndicatorPrefab)
+				DamageIndicator.Spawn(damageIndicatorPrefab, transform.position, damage, isCritical);
 			flash = 1f;
 
-			RuntimeManager.PlayOneShot(hitSound, transform.position);
+			RuntimeManager.PlayOneShot(isCritical ? critHitSound : hitSound, transform.position);
 			if (GetComponent<LanternEnemy>()) GetComponent<LanternEnemy>().isAwakened = true;
 
 			if (currentEnemyHealth <= 0) {
