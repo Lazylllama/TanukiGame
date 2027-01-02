@@ -9,6 +9,7 @@ using TMPro;
 using UI;
 using UnityEngine;
 using UnityEngine.UI;
+using Button = UnityEngine.UIElements.Button;
 using Random = UnityEngine.Random;
 
 namespace Room {
@@ -30,6 +31,7 @@ namespace Room {
 		[SerializeField] private RawImage        roomIcon;
 		[SerializeField] private TextMeshProUGUI rerollAmount;
 		[SerializeField] private TextMeshProUGUI roomsLeftUntilChallengeAmount;
+		[SerializeField] private GameObject skipButton;
 
 		private int selectedRoomType; // 0 = combat 1 = parkour 2 = shop 3 = arena
 
@@ -64,6 +66,7 @@ namespace Room {
 		}
 
 		private void Start() {
+			skipButton.SetActive(false);
 			GameManager.Instance.isInRoomSelector = true;
 			GameManager.Instance.inRoom           = false;
 			selectedRoomConfiguration             = GeneratedRoomConfig();
@@ -142,6 +145,7 @@ namespace Room {
 
 
 		private IEnumerator SpinWheelEffect() {
+			skipButton.SetActive(true);
 			var currentWheelSpinningTimer = wheelSpinningTime;
 			var uiChangeAmount            = uiChangeTime;
 			var currentUiChangeAmount     = 0f;
@@ -177,6 +181,7 @@ namespace Room {
 				if (skipWheel) break;
 				yield return null;
 			}
+			skipButton.SetActive(false);
 
 			selectedRoomConfiguration = GeneratedRoomConfig();
 			roomName.text             = selectedRoomConfiguration.name;

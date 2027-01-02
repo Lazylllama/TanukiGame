@@ -6,43 +6,10 @@ using UnityEngine;
 
 namespace Player.Combat {
 	public static class PlayerCombatUpgrades {
-		public static IEnumerator ParryBarActivate() {
-			const float effectDuration = 5f;
-			var         effectTimer    = effectDuration;
-			const float flatSpeed      = 5f;
-			const float flatDamage     = 1f;
-
-			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
-				flat    = flatSpeed,
-				percent = 1f,
-				stat    = Stat.MoveSpeed
-			});
-			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
-				flat    = flatDamage,
-				percent = 1f,
-				stat    = Stat.MeleeDamage
-			});
-
-			while (effectTimer > 0) {
-				effectTimer                            -= Time.deltaTime;
-				PlayerCombat.Instance.IsParryBarActive =  true;
-				GameUIManager.Instance.UpdateParryBottle(effectTimer / effectDuration);
-				yield return null;
-			}
-
-			GameUIManager.Instance.UpdateParryBottle(0f);
-			PlayerCombat.Instance.IsParryBarActive = false;
-
-			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
-				flat    = -flatSpeed,
-				percent = 1f,
-				stat    = Stat.MoveSpeed
-			});
-			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
-				flat    = -flatDamage,
-				percent = 1f,
-				stat    = Stat.MeleeDamage
-			});
+		public static IEnumerator ParryBarEffectActivate() {
+			var loseHeart = (Random.Range(1, 3) == 1 ? true : false);
+			if (loseHeart) GameManager.Instance.DamagePlayer(1, "Gambling");
+			yield return null;
 		}
 
 		public static IEnumerator MolotovDamage(EnemyHealth enemyHealth) {

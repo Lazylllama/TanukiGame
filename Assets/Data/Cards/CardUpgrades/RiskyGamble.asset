@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2cb3ebce1af68644f8ad18b53af27c83, type: 3}
-  m_Name: ParryBar
+  m_Name: RiskyGamble
   m_EditorClassIdentifier: Assembly-CSharp::Cards.CardData
-  cardName: Parry bar
-  cardDescription: Cool parry bar
+  cardName: Risky Gamble
+  cardDescription: 'Every time you activate you''re parry bar you might lose a heart or recive one.
+
+'
   cardHoloDescription: 
   cardImage: {fileID: 6937817954938267909, guid: 1b05903201f45e84ebf63cc4fae96ab0, type: 3}
   cardType: 0

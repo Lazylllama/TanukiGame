@@ -55,7 +55,7 @@ namespace Player {
 		[SerializeField] private GameObject slashVFX;
 		[SerializeField] private Camera     mainCamera;
 		[SerializeField] public  GameObject throwObject;
-		
+
 		[Header("FMOD")]
 		[SerializeField] private EventReference meleeSound, throwSound;
 
@@ -116,7 +116,7 @@ namespace Player {
 			playerRb       = GetComponent<Rigidbody2D>();
 			playerInput    = GetComponent<PlayerInput>();
 		}
-		
+
 
 		private void Update() {
 			UpdateAim();
@@ -203,7 +203,9 @@ namespace Player {
 
 		private void ActivateParryBar() {
 			if (!Mathf.Approximately(GameUIManager.Instance.parryBarValue, 1)) return;
-			StartCoroutine(PlayerCombatUpgrades.ParryBarActivate());
+			StartCoroutine(ActivateParryBarIEnumerator());
+			if (GameManager.Instance.PlayerStats.HasUpgrade(Upgrade.RiskyGamble))
+				StartCoroutine(PlayerCombatUpgrades.ParryBarEffectActivate());
 		}
 
 		private void UpdateAim() {
@@ -223,7 +225,7 @@ namespace Player {
 			if (!(throwTimer <= 0f) || !throwReady) return;
 			throwAttackCoroutine ??= StartCoroutine(ThrowAttackIEnumerator());
 		}
-		
+
 		private IEnumerator ThrowAttackIEnumerator() {
 			currentThrowForce = throwMinForce;
 			var inAriTimeSlowTimer = inAirTimeSlowLength;
@@ -318,6 +320,45 @@ namespace Player {
 				StartCoroutine(ExtraForce(parryRecoilForce, Vector2.up, parryRecoilDuration));
 
 			yield return null;
+		}
+
+		private IEnumerator ActivateParryBarIEnumerator() {
+			const float effectDuration = 5f;
+			var         effectTimer    = effectDuration;
+			const float flatSpeed      = 5f;
+			const float flatDamage     = 1f;
+
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = flatSpeed,
+				percent = 1f,
+				stat    = Stat.MoveSpeed
+			});
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = flatDamage,
+				percent = 1f,
+				stat    = Stat.MeleeDamage
+			});
+
+			while (effectTimer > 0) {
+				effectTimer                            -= Time.deltaTime;
+				PlayerCombat.Instance.IsParryBarActive =  true;
+				GameUIManager.Instance.UpdateParryBottle(effectTimer / effectDuration);
+				yield return null;
+			}
+
+			GameUIManager.Instance.UpdateParryBottle(0f);
+			PlayerCombat.Instance.IsParryBarActive = false;
+
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = -flatSpeed,
+				percent = 1f,
+				stat    = Stat.MoveSpeed
+			});
+			GameManager.Instance.PlayerStats.AddStatModifier(new StatModifier() {
+				flat    = -flatDamage,
+				percent = 1f,
+				stat    = Stat.MeleeDamage
+			});
 		}
 
 		#endregion
