@@ -11,6 +11,8 @@ public class CrawlEnemy : MonoBehaviour {
 
 	private void FixedUpdate() {
 		MovementHandler();
+
+		transform.Rotate(0, 0, 2);
 	}
 
 	private void MovementHandler() {
@@ -35,7 +37,7 @@ public class CrawlEnemy : MonoBehaviour {
 	private void OnTriggerEnter2D(Collider2D other) {
 		if (!other.gameObject.CompareTag("Player")) return;
 		Lib.Combat.CollisionDamage();
-		
+
 		other.gameObject.GetComponent<PlayerController>()
 		     .StartCoroutine(Lib.Combat.PreformedKnockback(other.gameObject.GetComponent<Rigidbody2D>(),
 		                                                   other.gameObject,

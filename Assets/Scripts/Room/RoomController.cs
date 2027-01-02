@@ -48,6 +48,7 @@ namespace Room {
 		private bool isOnCombat = true;
 		private bool isOnParkour;
 		private bool isOnShop;
+		private bool skipWheel;
 
 		// private coroutines 
 		private Coroutine wheelSpinningCoroutine;
@@ -81,13 +82,7 @@ namespace Room {
 			    isRerolling                            || isStarting) return;
 			GameManager.Instance.rerollAmount--;
 
-			selectedRoomConfiguration =   GeneratedRoomConfig();
-			wheelSpinningCoroutine    ??= StartCoroutine(SpinWheelEffect());
-
-			roomName.text        = selectedRoomConfiguration.name;
-			roomDescription.text = selectedRoomConfiguration.description;
-			roomIcon.texture     = selectedRoomConfiguration.roomIcon;
-			rerollAmount.text    = GameManager.Instance.rerollAmount.ToString();
+			wheelSpinningCoroutine ??= StartCoroutine(SpinWheelEffect());
 		}
 
 		public void OnStartGame() {
@@ -179,8 +174,17 @@ namespace Room {
 					roomIcon.texture     = selectedRoomConfiguration.roomIcon;
 				}
 
+				if (skipWheel) break;
 				yield return null;
 			}
+
+			selectedRoomConfiguration = GeneratedRoomConfig();
+			roomName.text             = selectedRoomConfiguration.name;
+			roomDescription.text      = selectedRoomConfiguration.description;
+			roomIcon.texture          = selectedRoomConfiguration.roomIcon;
+			rerollAmount.text         = GameManager.Instance.rerollAmount.ToString();
+
+			skipWheel = false;
 
 			isRerolling = false;
 
@@ -238,6 +242,11 @@ namespace Room {
 			}
 
 			return nextRoom;
+		}
+
+		public void SkipWheel() {
+			if (!isRerolling) return;
+			skipWheel = true;
 		}
 
 		public void OnEnemyDeath(Vector3 position) {
